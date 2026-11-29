@@ -127,7 +127,109 @@ Een korte cursus over de netwerken van onze drie plekken: **Zarlardinge** (thuis
 
 ---
 
-## 6. Waar vind je wat?
+## 6. Een eigen router voor de woning
+
+Je wilt je eigen netwerk kunnen beheren: het wifi-wachtwoord veranderen, een extra netwerk aanmaken (bv. voor gasten), zien welke toestellen verbonden zijn. Dat kan, maar **niet op de Telenet-modem**. Die kan heel weinig: geen extra netwerken, geen vaste adressen uitdelen (DHCP-reservering), en inloggen gaat via mijn Telenet-account met itsme.
+
+De oplossing is dezelfde als in de schuur: **een eigen router achter de Telenet-modem.** Daarop ben jij de baas.
+
+### 6.1 Hoe het eruitziet
+
+```
+ Internet ── Telenet-modem (192.168.0.1, kastje inkomhal)
+                │
+                ├── kabel ── Asus in de schuur ── mijn netwerk 192.168.0.x
+                │                                       + gedeelde controllers
+                │
+                └── kabel ── JOUW ROUTER ── jouw netwerk 192.168.10.x
+                                │                  jouw wifi, jouw wachtwoord
+                                └── gsm's, laptops, tv, Céline, de meisjes
+```
+
+- **Mijn netwerk** (`192.168.0.x`) blijft zoals het is. Daar staan de controllers van de schuur en de **gedeelde controllers**: de ECO-boiler, Smart Energy in jouw inkomhal en de HVAC in de kelder.
+- **Jouw netwerk** (`192.168.10.x`) is nieuw en helemaal van jou. Wat je daar verandert, kan mijn netwerk niet storen. En omgekeerd.
+
+Vergelijk het met een appartementsgebouw: de Telenet-modem is de voordeur van het gebouw, jouw router is de voordeur van jouw appartement. Binnen kies je zelf de sloten en wie een sleutel krijgt.
+
+### 6.2 Wat jij op je eigen router kunt
+
+| Wat | Kan het? |
+|---|---|
+| Wifi-naam en wachtwoord veranderen | ja |
+| Een extra netwerk aanmaken (gasten, kinderen) | ja, bij de meeste routers ("gastnetwerk") |
+| Zien welke toestellen verbonden zijn | ja |
+| Een toestel altijd hetzelfde adres geven (DHCP-reservering) | ja, dat kan de Telenet-modem niet |
+| Ouderlijk toezicht, schema's voor de kinderen | bij veel routers wel (kijk na bij aankoop) |
+| Inloggen | met een eigen wachtwoord, via een webpagina of een app; geen itsme nodig |
+
+### 6.3 Wat heb je nodig?
+
+- **Een router die "routermodus" kent** (bijna elke gewone router: Asus, TP-Link, Netgear…). Let op: een *mesh-systeem* of *repeater* zet je **wel** in routermodus, niet in "access point" of "bridge".
+- **Een netwerkkabel** van de Telenet-modem naar je router. De modem staat in jouw inkomhal, dus dat is kort.
+- Is er geen vrije poort meer op de modem? Dan een kleine **switch** (±15 euro) in het kastje.
+
+### 6.4 Instellen, stap voor stap
+
+Ik help je hierbij; we doen het de eerste keer samen.
+
+1. **Kabel:** van een vrije poort van de Telenet-modem naar de poort **WAN** (of "Internet") van jouw router.
+2. **WAN-kant** (de kant naar de Telenet-modem): vast adres **`192.168.0.3`**, masker `255.255.255.0`, gateway `192.168.0.1`, DNS `192.168.0.1`. Zo weet ik altijd welk toestel jouw router is.
+3. **LAN-kant** (jouw eigen netwerk): routeradres **`192.168.10.1`**. DHCP aan, bv. van `.100` tot `.250`.
+4. **Wifi:** een eigen naam en wachtwoord. Kies een **ander wifikanaal** dan de Telenet-modem, dan storen ze elkaar minder.
+5. **Toestellen overzetten:** gsm's, laptops en tv verbinden met jouw nieuwe wifi.
+6. **Testen:** open vanop je gsm (op jouw wifi) `http://192.168.0.71` (ECO-boiler). Zie je de pagina, dan werkt alles.
+
+**Waarom `10`?** Thuis is `0`, de Sjalay is `50`, Ysermonde wordt `20` (zie §2). Met `10` zie je meteen aan het adres dat een toestel op jouw netwerk zit, en het botst nergens mee.
+
+### 6.5 Wat blijft op mijn netwerk?
+
+Sommige toestellen staan in jouw huis maar moeten **op mijn netwerk** blijven, omdat het Dashboard en de RPi ze uitlezen:
+
+| Toestel | Adres | Waar |
+|---|---|---|
+| ECO-boiler-controller | `192.168.0.71` | boiler boven bij jou |
+| Smart Energy | `192.168.0.73` | kastje in jouw inkomhal |
+| HVAC | `192.168.0.70` | kelder van de schuur |
+
+Die blijven verbonden met de **wifi van de Telenet-modem**. Zet die wifi dus **niet** uit, ook al gebruik je hem zelf niet meer.
+
+Twee twijfelgevallen, die beslissen we samen:
+
+- **Jouw ventilatiecontroller** (`pwmtest.local`): wil je hem later in het Dashboard of in Google Home via mijn bridge, laat hem dan op mijn netwerk (een vast adres tussen `.85` en `.99`, eerst afspreken).
+- **Een Google-hub** (Nest Mini, Nest Hub): wil je mijn Matter-bridge gebruiken (zie [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md) §3), dan moet de hub op mijn netwerk. Met een eigen RPi (optie B) mag alles op jouw netwerk.
+
+### 6.6 Wat werkt over de grens, en wat niet?
+
+Jouw router laat alles **naar buiten** door, maar niets **naar binnen**. Dat is goed: zo is jouw netwerk beschermd.
+
+| Van jouw netwerk naar mijn netwerk | Werkt? |
+|---|---|
+| Een controller openen op adres, bv. `http://192.168.0.73` | ja |
+| Het portaal `http://192.168.0.50:3000` | ja |
+| Een controller openen op naam, bv. `http://eetplaats.local/` | **nee**: namen met `.local` gaan niet door een router. Gebruik het adres. |
+
+| Van mijn netwerk naar jouw netwerk | Werkt? |
+|---|---|
+| Het Dashboard of de RPi leest een toestel van jou | **nee** (daarom blijven de gedeelde controllers op mijn netwerk) |
+
+**Van buitenaf** (Tailscale) kom je zoals nu aan alles op mijn netwerk. Aan je eigen toestellen thuis kom je van buitenaf pas als je zelf een Tailscale-toestel in je netwerk zet (bv. een eigen RPi). Dat is voor later.
+
+### 6.7 En de Telenet-modem zelf?
+
+Die heb je na deze stap bijna nooit meer nodig. Toch moet iemand er in nood aan kunnen, ook als ik er niet ben. Daarvoor zoeken we een oplossing met Telenet: een **wachtwoord-login** naast itsme, veilig bewaard, of het abonnement op **jouw naam**. Dat wachtwoord komt nooit in deze repo.
+
+**Opgelet:** de netwerken `20` en `50` uit dit document zijn **Ysermonde en de Sjalay**, niet thuis. Thuis bestaan (na deze stap) alleen `192.168.0.x` (mijn netwerk) en `192.168.10.x` (jouw netwerk).
+
+### 6.8 Afspraken
+
+1. Op **jouw** netwerk (`10.x`) beslis jij alles. Je hoeft niets te vragen.
+2. Op **mijn** netwerk (`0.x`): geen vaste adressen gebruiken zonder afspraak. `.50–.84` is voor de schuur, `.2` en `.3` voor de Asus en jouw router.
+3. De **wifi van de Telenet-modem** blijft aan, want de gedeelde controllers hangen eraan.
+4. Verander je iets aan **jouw router** dat mij raakt (het WAN-adres `.3`, de kabel), zeg het even.
+
+---
+
+## 7. Waar vind je wat?
 
 | Wat | Waar |
 |---|---|
