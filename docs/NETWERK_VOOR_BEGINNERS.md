@@ -1,6 +1,6 @@
 # Netwerkbeheer voor beginners
 
-*Voor Maarten, van papa (FiDel) — 29 november 2026*
+*Voor Maarten, van FiDel — 29 november 2026*
 
 Een korte cursus over de netwerken van onze drie plekken: **Zarlardinge** (thuis), **de Sjalay** (Recht) en **Ysermonde** (Nieuwpoort). Wat de woorden betekenen, hoe elk netwerk in elkaar zit, welke toestellen een vast adres hebben, en wat je doet als iets onbereikbaar is.
 
@@ -108,7 +108,7 @@ Een korte cursus over de netwerken van onze drie plekken: **Zarlardinge** (thuis
 
 ## 4. Veilig werken
 
-- **Wachtwoorden** (Wi-Fi, routers, logins) staan **nooit** op GitHub: de repo's zijn openbaar. Papa bewaart ze apart.
+- **Wachtwoorden** (Wi-Fi, routers, logins) staan **nooit** op GitHub: de repo's zijn openbaar. Ik bewaar ze apart.
 - **Port forwarding** alleen naar een toestel **met login**, en liefst met een ongewone poort (8080, 8081…). Thuis en in de Sjalay gebruiken we in de plaats daarvan Tailscale: veiliger, er staat niets open.
 - **Geen poort 80 openzetten** naar het internet.
 - **Toestellen van huurders** zitten op hetzelfde Wi-Fi. Daarom vragen de controllers van de vakantiehuizen een login voor alles behalve de gewone bediening (lampen, temperatuur).
@@ -237,4 +237,4 @@ Die heb je na deze stap bijna nooit meer nodig. Toch moet iemand er in nood aan 
 | Instellingen per vakantiehuis | repo **VAKANTIEHUIZEN** → `README.md` (tabel), `docs/SJALAY.md`, `docs/YSERMONDE.md` |
 | Controller vervangen | `docs/CONTROLLER_VERVANGEN.md` in **ESP32C6_ROOMS** en in **VAKANTIEHUIZEN** |
 | Routers | Mijn Telenet / Telenet-app (thuis, Ysermonde), `http://192.168.50.1/` (Sjalay) |
-| Tailscale | de Tailscale-app; beheer op login.tailscale.com (papa's account) |
+| Tailscale | de Tailscale-app; beheer op login.tailscale.com (mijn account) |
