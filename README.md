@@ -12,7 +12,7 @@ Dit is de **overkoepelende repo**: hier begint wie het geheel wil begrijpen. Elk
 |---|---|
 | Het geheel begrijpen in 10 minuten | [`docs/ARCHITECTUUR.md`](docs/ARCHITECTUUR.md) |
 | Leren hoe het werkt en zelf beginnen (voor Maarten) | [`docs/UITLEG_VOOR_MAARTEN.md`](docs/UITLEG_VOOR_MAARTEN.md) |
-| Netwerken thuis, Sjalay en Ysermonde: adressen, DHCP of vast IP, problemen oplossen (voor Maarten) | [`docs/NETWERK_VOOR_BEGINNERS.md`](docs/NETWERK_VOOR_BEGINNERS.md) (ook als [PDF](docs/Netwerkbeheer_voor_beginners.pdf)) |
+| Netwerken thuis, Sjalay en Ysermonde: adressen, DHCP of vast IP, een eigen router voor de woning, problemen oplossen (voor Maarten) | [`docs/NETWERK_VOOR_BEGINNERS.md`](docs/NETWERK_VOOR_BEGINNERS.md) (ook als [PDF](docs/Netwerkbeheer_voor_beginners.pdf)) |
 | Alle technische details (pinnen, `/json`, regels, versies) | [`docs/Zarlar_Master_Overnamedocument.md`](docs/Zarlar_Master_Overnamedocument.md) |
 | Nieuwe software op een controller of de RPi zetten | [`docs/DEPLOY.md`](docs/DEPLOY.md) |
 | De Raspberry Pi: portaal, Apple Home, energie | [`docs/Zarlar_Portal_Plan.md`](docs/Zarlar_Portal_Plan.md) |
@@ -49,7 +49,7 @@ README.md                    dit overzicht
 docs/
   ARCHITECTUUR.md            hoe het geheel in elkaar zit
   UITLEG_VOOR_MAARTEN.md     uitleg en eerste stappen voor beginners
-  NETWERK_VOOR_BEGINNERS.md  netwerkcursus: drie netwerken, vaste adressen, DHCP (+ PDF)
+  NETWERK_VOOR_BEGINNERS.md  netwerkcursus: drie netwerken, vaste adressen, DHCP, eigen router (+ PDF)
   Zarlar_Master_Overnamedocument.md   de technische referentie van het hele systeem
   Zarlar_Portal_Plan.md      RPi-portaal, Apple Home-bridge, energie
   DEPLOY.md                  nieuwe software op een ESP32 of de RPi zetten
