@@ -30,7 +30,7 @@ Een korte cursus over de netwerken van onze drie plekken: **Zarlardinge** (thuis
 | | **Zarlardinge** (thuis) | **Sjalay** (Recht) | **Ysermonde** (Nieuwpoort) |
 |---|---|---|---|
 | Internet | Telenet (kabel) | 4G (Telenet ONE data-sim) | Telenet (kabel) |
-| Router | Telenet-modem, kastje inkomhal | TP-Link Archer MR600 | Telenet-modem |
+| Router | Telenet-modem **CH8568LG**, kastje inkomhal | TP-Link Archer MR600 | Telenet-modem |
 | Netwerk | **`192.168.0.x`** | **`192.168.50.x`** | nu `192.168.0.x` → wordt **`192.168.20.x`** |
 | Adres router | `192.168.0.1` | `192.168.50.1` | `192.168.20.1` (na de wijziging) |
 | Automatische adressen (DHCP) | hoog, ±.200 en hoger | `.100–.199` | hoog, ±.200 en hoger |
@@ -52,6 +52,7 @@ Een korte cursus over de netwerken van onze drie plekken: **Zarlardinge** (thuis
   Tailscale)
 ```
 
+- **De Telenet-modem:** type **CH8568LG** (DOCSIS 3.1, met wifi), MAC-adres `34:2C:C4:ED:E1:52`, in het kastje in jouw inkomhal. Instellingen alleen via Mijn Telenet of de Telenet-app.
 - **Eén netwerk** voor woning en schuur: alle toestellen zien elkaar rechtstreeks.
 - **Vaste adressen (in de controller zelf ingesteld):** .50 RPi · .60 Dashboard · .70 HVAC · .71 ECO · .72 (gereserveerd) · .73 Smart Energy · .75 B&B · .76 Badkamer · .77 Inkom · .78 Keuken · .79 Wasplaats · .80 Eetplaats · .81 Zitplaats · .82–.84 ACCESS1–3. Volledige lijst: [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md).
 - **Niet vast (DHCP):** gsm's, laptops, tv, de Tesla-proxy (vind hem op naam: `tesla-key-esp32.local`), en je eigen toestellen.

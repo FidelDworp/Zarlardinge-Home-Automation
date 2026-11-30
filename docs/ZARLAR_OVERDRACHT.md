@@ -45,7 +45,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 
 ## 2. Het systeem in het kort
 
-**Eén netwerk** achter de Telenet-router: woning en schuur zien elkaar rechtstreeks. Geen DHCP-reservering mogelijk: vaste IP's staan in de controller zelf. Bereik **.50–.84 is voor de schuur**.
+**Eén netwerk** achter de Telenet-modem (CH8568LG, DOCSIS 3.1, MAC `34:2C:C4:ED:E1:52`, kastje inkomhal woning): woning en schuur zien elkaar rechtstreeks. Geen DHCP-reservering mogelijk: vaste IP's staan in de controller zelf. Bereik **.50–.84 is voor de schuur**.
 
 | Controller | Adres | Repo | Versie (23/11) |
 |---|---|---|---|
