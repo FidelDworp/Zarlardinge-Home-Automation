@@ -66,7 +66,7 @@ Een paar slimme keuzes die we onderweg leerden:
 
 ### Eén netwerk achter de Telenet-router
 
-De woning en de schuur delen **één wifi-netwerk** achter dezelfde **Telenet-router** (in het kastje in jouw inkomhal). Alle toestellen krijgen een adres `192.168.0.x`, staan in de lijst van die router en kunnen **rechtstreeks met elkaar praten**:
+De woning en de schuur delen **één wifi-netwerk** achter dezelfde **Telenet-router** (een modem CH8568LG, in het kastje in jouw inkomhal). Alle toestellen krijgen een adres `192.168.0.x`, staan in de lijst van die router en kunnen **rechtstreeks met elkaar praten**:
 
 - Thuis kun je met je gsm of laptop elke controller in de schuur gewoon openen, bv. `http://192.168.0.71`. Tailscale heb je alleen nodig als je **niet** thuis bent.
 - Omgekeerd ziet de schuur jouw toestellen ook, zoals je ventilatiecontroller (`pwmtest.local`).
