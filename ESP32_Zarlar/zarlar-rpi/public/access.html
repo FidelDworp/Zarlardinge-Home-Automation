@@ -14,6 +14,8 @@
   Dag/nacht: van ACCESS1 (luxsensor); anders van de eerste controller die online is.
   Oude links /access.html?id=N blijven werken: id kiest welke controller onderaan in het venster staat.
   Onderaan (zoals room/hvac/eco): Controller UI in een iframe, met knopjes 1/2/3 en een link naar een nieuw venster.
+  Beweging: m<zone> = PIR-triggers in de laatste 10 min (ACCESS v0.3.3, 4/12): rood bolletje met
+  het aantal op het grondplan, "N/10 min" op de tegels. Geen live PIR-status (bewust, FiDel 4/12).
   Grondplan: zelfde tekening en plaatsen als de landingspagina van de ACCESS-sketch (landing.h).
   Deuren staan nog niet in /json (ACCESS v0.5): daarom hier nog niet.
 -->
@@ -149,7 +151,11 @@ function bouw() {
     gr.appendChild(ns('path', { d: z.p, 'class': 'zl', stroke: '#3a4a58', id: 'pl' + c }));
     gr.appendChild(ns('circle', { cx: z.x, cy: z.y, r: 14, fill: '#111620', stroke: '#6b7f8e', 'stroke-width': 1.5, id: 'pc' + c }));
     const t = ns('text', { x: z.x, y: z.y + 4, 'text-anchor': 'middle', 'font-size': 12, fill: '#e8eef4' }); t.textContent = c; gr.appendChild(t);
-    gr.appendChild(ns('circle', { cx: z.x + 12, cy: z.y - 12, r: 4.5, fill: '#ff4555', id: 'pm' + c, visibility: 'hidden' }));
+    // Beweging in het venster (ACCESS v0.3.3: 10 min): rood bolletje met het aantal
+    const pm = ns('g', { id: 'pm' + c, visibility: 'hidden' });
+    pm.appendChild(ns('circle', { cx: z.x + 13, cy: z.y - 13, r: 7, fill: '#ff4555' }));
+    const pt = ns('text', { x: z.x + 13, y: z.y - 10, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 600, fill: '#fff', id: 'pn' + c });
+    pm.appendChild(pt); gr.appendChild(pm);
     g.appendChild(gr);
   }
   let h = '';
@@ -192,9 +198,10 @@ function toon() {
     $('pc' + c).setAttribute('fill', aan ? `rgba(255,176,48,${a * 0.6})` : '#111620');
     $('pc' + c).setAttribute('stroke', aan ? '#ffb030' : '#6b7f8e');
     $('pm' + c).setAttribute('visibility', mv > 0 ? 'visible' : 'hidden');
+    $('pn' + c).textContent = mv > 99 ? '99' : mv;
     $('t' + c).className = 'tegel' + (aan ? ' aan' : '') + (ok ? '' : ' weg');
     $('d' + c).className = 'mdot' + (mv > 0 ? ' mov' : '');
-    $('s' + c).textContent = !n ? 'geen controller' : !ok ? `A${n} · offline` : `A${n} · ${aan ? l + ' %' : 'uit'} · ${mv}/min`;
+    $('s' + c).textContent = !n ? 'geen controller' : !ok ? `A${n} · offline` : `A${n} · ${aan ? l + ' %' : 'uit'} · ${mv}/10 min`;
     const r = $('r' + c); r.disabled = !ok;
     if (document.activeElement !== r) r.value = l;
   }

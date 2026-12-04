@@ -56,7 +56,7 @@ zarlar-rpi/
     ├── eco.html            ← ECO Boiler NIVO 2
     ├── hvac.html           ← HVAC NIVO 2
     ├── room.html           ← Room NIVO 2 (Eetplaats)
-    ├── access.html         ← Buitenverlichting NIVO 2: alle zones van ACCESS1–3 op één grondplan (12/11); onderaan Controller UI met keuze 1/2/3 (?id=N kiest)
+    ├── access.html         ← Buitenverlichting NIVO 2: alle zones van ACCESS1–3 op één grondplan (12/11); onderaan Controller UI met keuze 1/2/3 (?id=N kiest); beweging = rood bolletje met aantal en "N/10 min" (ACCESS v0.3.3, 4/12)
     ├── outside.html        ← Buitensensor
     ├── matrix.html         ← 16×16 matrix replica (Dashboard)
     ├── 12x4_matrix.html    ← S-ENERGY matrix replica
