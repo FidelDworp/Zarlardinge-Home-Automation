@@ -63,7 +63,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 
 **Kernregels:** controllers posten zelf niets (alleen het Dashboard logt, elke 5 min) · geen Matter op de ESP32's (alleen de RPi is bridge naar Apple Home, woning "Zarlardinge") · van buitenhuis via Tailscale naar de RPi.
 
-**Sheets:** R-ROOMS Log `1UiaexdpgpL3XjPWHNdMEbJ18_H9yp1w_VN8VBdVCpY0` · S-ECO `1nn_GBmLhS9zZhp5On_3r-LRLonetSjnHCuHZiNOc4Q0` · S-HVAC `1LL7swNRIVl2qfREHxAU7nCq9fH9zTUxa37s0IduHTXY`. Lezen via de Google Sheets-koppeling (`get_values`); uptime staat met punten als duizendtal-scheiding.
+**Sheets:** R-ROOMS Log `1UiaexdpgpL3XjPWHNdMEbJ18_H9yp1w_VN8VBdVCpY0` · S-ECO `1nn_GBmLhS9zZhp5On_3r-LRLonetSjnHCuHZiNOc4Q0` · S-HVAC `1LL7swNRIVl2qfREHxAU7nCq9fH9zTUxa37s0IduHTXY` · ACCESS (ACCESS1–3, loggen zelf sinds v0.3.5) `1Yj3PyC-pSa7QXXIoZ4t436vczCC3Wo2fEtxHjJFttSw`. Lezen via de Google Sheets-koppeling (`get_values`); uptime staat met punten als duizendtal-scheiding.
 
 ## 3. Repo's en hun overdracht
 
