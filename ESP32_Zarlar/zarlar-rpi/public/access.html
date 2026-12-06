@@ -186,7 +186,7 @@ function toon() {
   const bron = [1,2,3].find(n => data[n]);
   const dn = bron && data[bron];
   $('dagnacht').textContent = !dn ? '—' :
-    (dn.nt ? '☾ Nacht' : '☀ Dag') + (dn.lux >= 0 ? ` · ${dn.lux} lux` : (dn.lb < 0 ? ' · vast' : '')) + (bron !== 1 ? ` · bron A${bron}` : '');
+    (dn.nt ? '☾ Nacht' : '☀ Dag') + (dn.lux >= 0 ? ` · ${dn.lux} lux` : ({'-1': ' · vast', '1': ' · ACCESS', '2': ' · zon'}[String(dn.lb)] || '')) + (bron !== 1 ? ` · bron A${bron}` : '');
 
   for (const c in ZONES) {
     const n = eigenaar[c], d = n && data[n], ok = actief(c);
