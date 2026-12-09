@@ -301,6 +301,7 @@ Je mag elke AI gebruiken om sketches te begrijpen of aan te passen. Wat telt, is
 - **Werk alleen met lage spanning** (5 V, 10 V, 12 V). Aan **230 V** komen we niet: dat blijft binnen de toestellen of gaat via gekeurde relais en een elektricien.
 - **Een ESP32-pin verdraagt maximaal 3,3 V.** Een sensor op 5 V kan het bordje kapotmaken. Meet eerst met de multimeter.
 - **Dubbelcheck GND (min) en plus** voor je de voeding aansluit.
+- **Let op in de schuur:** in de dikke voedingsleidingen (6 mm²) is **zwart de plus** en **groen-geel de min**, niet de aarding. Maak een groen-gele ader daar nooit los en gebruik ze nooit als aarding. Zie [ARCHITECTUUR §5](ARCHITECTUUR.md#dc-verdeling-in-de-schuur-5-v-12-v-24-v).
 - Twijfel je? Vraag het, of vraag het aan Claude: die kent dit hele systeem.
 
 ## 11. Woordenlijst

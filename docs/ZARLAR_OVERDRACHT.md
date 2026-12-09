@@ -51,6 +51,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 4. **Apple Home: aparte toestellen met eigen naam** (plugin v0.9.1, B&B v0.10) wanneer onderdelen een naam nodig hebben: Apple toont de labels van onderdelen van een samengesteld toestel niet (Portal Plan, lessen F4).
 5. **Zwevende ingang** (sensor nog niet aangesloten) = valse beweging en lampen die blijven branden: zone zonder sensor uitschakelbaar maken met interne pull-down (ACCESS v0.3.9 "PIR: nee").
 6. **Eenheden in `/json` gelijk over alle controllers** (heap in KB, zoals ROOM); bij een nieuwe sketch nakijken.
+7. **DC-stijgleidingen: zwart = +, groen-geel = − (min), niet de aarding** (restkabel zonnepanelen, 6 mm²). Bij elke kast zichtbare stukken rood/zwart maken en groen-geel labelen "DC − (min), GEEN aarding". Verdeling en afspraak: [ARCHITECTUUR §5](ARCHITECTUUR.md#dc-verdeling-in-de-schuur-5-v-12-v-24-v).
 
 ## 2. Het systeem in het kort
 
