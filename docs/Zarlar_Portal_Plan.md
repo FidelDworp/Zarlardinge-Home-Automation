@@ -1152,6 +1152,7 @@ Dashboard  ◄──────────────────────
 **Lessen F4 (17/10):**
 - **Losse toestellen of één samengesteld toestel?** Elk apart toestel achter de bridge heeft een eigen naam (de nickname komt automatisch mee), maar geeft een losse tegel. Een samengesteld toestel (één accessoire met onderdelen, zoals de ESP32 zelf) geeft één tegel met in Apple de keuze "Toon als afzonderlijke tegels", maar **Apple toont geen namen voor de onderdelen**: ze heten allemaal zoals het toestel. Gekozen: samengesteld, onderdelen één keer zelf hernoemen (AP29).
 - **Apple negeert het Matter-label (FixedLabel)** voor de naam van een onderdeel (getest met v0.6). De labels blijven staan voor Google Home (F10). Een label is maximaal 16 tekens.
+- **Keuze sinds 9/12 (buitenlichten, plugin v0.9.1): aparte toestellen** wanneer de onderdelen elk een eigen naam nodig hebben. Ze krijgen meteen hun naam en per toestel "geen reactie" als hun eigen controller offline is. Een samengesteld toestel (rooms, HVAC, ECO) moet je één keer met de hand hernoemen.
 - De ESP32 stuurt zelf ook geen namen voor zijn onderdelen: de namen in "Matter Home" staan in Apple, niet in de room.
 - Nieuwe tegels verschenen deze keer ook zonder herstart van de woninghub. Bij een wissel van losse tegels naar één toestel was de herstart wel nuttig.
 - `room80` staat bewust op **Weg** (thermostaat "Uit").
