@@ -111,6 +111,7 @@ Alle controllers hebben een **vast IP-adres** in het thuisnetwerk.
   1. langs de **zuidmuur naar de westmuur**, tot in de **noordwesthoek van de B&B** (ACCESS2);
   2. **onder de badkamervloer naar de oostmuur**, tot **boven de buitendeur van de B&B** (kast met de B&B-room en ACCESS3).
 - **⚠️ Kleuren:** de 6 mm²-leidingen zijn restkabel van de zonnepaneleninstallatie: **zwart = + (5, 12 of 24 V)** en **groen-geel = − (min, GND)**, **niet de aarding**. Niet conform de AREI (groen-geel is enkel voor de aarding), maar de leidingen zitten vast in het gebouw. **Afspraak:** bij elke kast de zichtbare stukken vervangen door **rood (+) en zwart (−)** via een lusterklem; elk overblijvend groen-geel uiteinde krijgt een label **"DC − (min), GEEN aarding"**. **Nooit** zo'n groen-gele ader losmaken of als aarding gebruiken.
+- **Waar de kasten zitten:** de meeste room-controllers zitten in een kast zoals die van de B&B, op de muur rond de schuur, achter de beplanking. Bereikbaar door enkele planken los te schroeven en de eiken planken weg te nemen. Zolang alles stabiel werkt, is dat zelden nodig: bijna alles gebeurt via het netwerk (OTA, `/settings`, configbestand).
 - **Per kast:** eigen zekeringen per lichtkring en voor de controllers. Details en schema van de B&B-kast: [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md). Tekeningen en foto's van de verdeling volgen.
 
 ## 6. Gemeenschappelijke software
