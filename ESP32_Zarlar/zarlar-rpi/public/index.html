@@ -1015,6 +1015,11 @@ function tab(id, btn) {
 }
 
 // ═══ KLEURHELPERS ═════════════════════════════════════════════════════════════
+// Rooms op de portal (9/12): [id, korte naam, volledige naam]. ROOMS_ESP = al op de ESP32 (offline = rood);
+// de andere staan nog op de Photon (grijs). Bij de uitrol enkel het id aan ROOMS_ESP toevoegen.
+const ROOMS_PORTAL = [['75','B&B','Bed & Breakfast'], ['76','Badkamer','Badkamer'], ['77','Inkomhal','Inkomhal'],
+  ['78','Keuken','Keuken'], ['79','Wasplaats','Wasplaats'], ['80','Eetplaats','Eetplaats'], ['81','Zitplaats','Zitplaats']];
+const ROOMS_ESP = ['75', '80'];
 // ROOM v3.5+: kamertemperatuur zoals de room zelf: DS18B20 (f), DHT22 (e), SCD41 (al, ≠ 0), anders null (ROOM v3.7.1)
 function roomTemp(r) {
   for (const k of ['f', 'e', 'al']) {
@@ -1134,52 +1139,22 @@ function bouwSyn(s) {
         return `${sol}W zon · ${ct}ct${sim}`;
       }
     },
-    // Rooms (7 stuks)
-    {
-      naam: 'B&B', link: '/room.html?id=75&name=Bed%20%26%20Breakfast', kl: 'dim',
-      icon: () => drawhome(40, '#6b7f8e'),
-      val: () => '—',
-      sub: () => 'room 75'
-    },
-    {
-      naam: 'Badkamer', link: '/room.html?id=76&name=Badkamer', kl: 'dim',
-      icon: () => drawhome(40, '#6b7f8e'),
-      val: () => '—',
-      sub: () => 'room 76'
-    },
-    {
-      naam: 'Inkomhal', link: '/room.html?id=77&name=Inkomhal', kl: 'dim',
-      icon: () => drawhome(40, '#6b7f8e'),
-      val: () => '—',
-      sub: () => 'room 77'
-    },
-    {
-      naam: 'Keuken', link: '/room.html?id=78&name=Keuken', kl: 'dim',
-      icon: () => drawhome(40, '#6b7f8e'),
-      val: () => '—',
-      sub: () => 'room 78'
-    },
-    {
-      naam: 'Wasplaats', link: '/room.html?id=79&name=Wasplaats', kl: 'dim',
-      icon: () => drawhome(40, '#6b7f8e'),
-      val: () => '—',
-      sub: () => 'room 79'
-    },
-    {
-      naam: 'Eetplaats', link: '/room.html?id=80&name=Eetplaats', kl: room.online ? 'ok' : 'err',
-      icon: () => {
-        const t = roomTemp(room);   // ROOM v3.5+: DS18B20, anders DHT22, anders null
-        return drawhome(40, t === null ? '#6b7f8e' : tc(t));
-      },
-      val: () => room.online ? (roomTemp(room) === null ? '–' : `${roomTemp(room).toFixed(1)}°C`) : '—',
-      sub: () => room.online ? `${parseInt(room.h)||0}% vocht` : 'offline'
-    },
-    {
-      naam: 'Zitplaats', link: '/room.html?id=81&name=Zitplaats', kl: 'dim',
-      icon: () => drawhome(40, '#6b7f8e'),
-      val: () => '—',
-      sub: () => 'room 81'
-    },
+    // Rooms (7 stuks) — één tegel voor alle rooms (9/12): levend zodra de room op de ESP32 staat
+    ...ROOMS_PORTAL.map(([id, naam, volledig]) => {
+      const r = s['room' + id] || {};
+      const esp = ROOMS_ESP.includes(id);
+      const t = roomTemp(r);
+      const px = String(r.t || '').replace('P=', '');
+      const aan = (px.match(/1/g) || []).length;
+      return {
+        naam, link: `/room.html?id=${id}&name=${encodeURIComponent(volledig)}`,
+        kl: r.online ? 'ok' : esp ? 'err' : 'dim',
+        icon: () => drawhome(40, r.online && t !== null ? tc(t) : '#6b7f8e'),
+        val: () => r.online ? (t === null ? '–' : `${t.toFixed(1)}°C`) : '—',
+        sub: () => !r.online ? (esp ? 'offline' : `room ${id}`)
+                 : parseInt(r.h) > 0 ? `${parseInt(r.h)}% vocht` : `${aan}/${px.length} lampen aan`
+      };
+    }),
     // ACCESS-controllers, buitenverlichting: één kaart voor ACCESS1–3 (server.js v2.13)
     (() => {
       const lijst = [1,2,3].map(n => s['access'+n] || {}).filter(a => a.online);
