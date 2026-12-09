@@ -156,7 +156,7 @@ fetch('/api/poll/eco')
 | `/api/poll/:naam` | GET | Poll ESP32 `/json` |
 | `/api/capabilities/:naam` | GET | Controller capabilities (cache 6u) |
 | `/api/set/:naam` | POST | Commando naar controller. Rooms (v2.9): `sw1`/`sw2`/`sw3` (gevraagde toestand, niet togglen), `pN` (pixel N togglen), `setpoint`, `home` of `hm`, `r`/`g`/`b`. ACCESS (v2.13): `{z: zonecode, v: 1\|0, b: 0-100}` → `/set_zone` |
-| `/api/access-apple` | GET | (v2.14) Buitenlicht voor Apple Home: 7 vaste zones (code, naam) en per ACCESS online, `au` en zijn zones uit `/json`. `/api/set/accessN` neemt ook `{auto:1}`: terug naar AUTO via `/set_zone v=0` op een zone die uit is. |
+| `/api/access-apple` | GET | (v2.14) Buitenlichten voor Apple Home (plugin v0.9.1: 7 lampen + 3 "Auto ACCESSn" als aparte toestellen, want Apple toont de labels van onderdelen niet): 7 vaste zones (code, naam) en per ACCESS online, `au` en zijn zones uit `/json`. `/api/set/accessN` neemt ook `{auto:1}`: terug naar AUTO via `/set_zone v=0` op een zone die uit is. |
 | `/api/status` | GET | Status alle controllers |
 | `/api/scenes` | GET/POST/DELETE | Scènes beheren |
 | `/api/scenes/:naam/run` | POST | Scène uitvoeren |

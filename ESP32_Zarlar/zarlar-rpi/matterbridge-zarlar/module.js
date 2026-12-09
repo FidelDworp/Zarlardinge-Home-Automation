@@ -1,5 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// matterbridge-zarlar v0.9 — Zarlar Photon-knoppen, rooms, HVAC, ECO-boiler en buitenlichten in Apple Home
+// matterbridge-zarlar v0.9.1 — Zarlar Photon-knoppen, rooms, HVAC, ECO-boiler en buitenlichten in Apple Home
+// v0.9.1 (9/12/2026): buitenlichten als 10 APARTE toestellen i.p.v. onderdelen van één toestel:
+//   Apple toont de labels van onderdelen niet (zoals HVAC, oktober). Nu toestellen met hun eigen naam:
+//   id "buiten-d" … "buiten-e" ("Voordeur (D)" …) en "buiten-auto1..3" ("Auto ACCESS1" …).
+//   Elk toestel "geen reactie" als zijn eigen controller offline is. Toestel "buiten" van v0.9 verdwijnt.
 // v0.9 (9/12/2026): buitenlichten (ACCESS1–3) als één toestel "Buitenlicht" (server.js ≥ v2.14).
 //   - Gegevens uit GET /api/access-apple (7 vaste zones, welke controller welke zone heeft).
 //   - Onderdelen: 7 dimbare lampen (vaste id "Zone D" …, label "Voordeur (D)" …) en 3 schakelaars
@@ -80,7 +84,7 @@ import { MatterbridgeDynamicPlatform, MatterbridgeEndpoint, onOffLight, onOffPlu
 import { OnOff, LevelControl, ColorControl, Thermostat, RelativeHumidityMeasurement, OccupancySensing,
          BridgedDeviceBasicInformation, TemperatureMeasurement, FanControl } from 'matterbridge/matter/clusters';
 
-const VERSIE  = '0.9.0';
+const VERSIE  = '0.9.1';
 const POLL_MS = 10000;   // R5: rooms elke 10 s opvragen
 const PORTAL  = 'http://192.168.0.50:3000';
 const wacht   = ms => new Promise(r => setTimeout(r, ms));
@@ -142,7 +146,7 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
     this.rooms      = [];          // [{ id, naam, mov2, n (aantal pixels), tegels: {soort → endpoint} }]
     this.hvac       = null;        // { id, naam, toestel, tegels: {sleutel → endpoint}, online } (v0.7)
     this.eco        = null;        // { id, naam, eqMax, toestel, tegels, online } (v0.8)
-    this.buiten     = null;        // { id, toestel, lampen: {code → endpoint}, auto: {n → endpoint}, eigenaar, wacht } (v0.9)
+    this.buiten     = null;        // { lampen: {code → endpoint}, auto: {n → endpoint}, eigenaar, wacht, bereik } (v0.9.1)
     this.pollTimer  = null;
     this.gestopt    = false;
     this.log.info(`Zarlar v${VERSIE} — portal ${this.portal}`);
@@ -835,43 +839,39 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
     // Geplande verdeling (ACCESS_STANDAARD); /json van de controllers overschrijft ze
     const eigenaar = { D: 1, W4: 1, S: 1, W1: 2, N1: 2, N2: 3, E: 3 };
     for (const c of b.ctrls || []) for (const z of c.zones || []) eigenaar[z] = c.n;
+    const nieuw = (type, id, naam, model) => new MatterbridgeEndpoint(type, { id })
+      .createDefaultIdentifyClusterServer()
+      .createDefaultBridgedDeviceBasicInformationClusterServer(kort(naam), 'ZARLAR-' + id, this.matterbridge.aggregatorVendorId, 'Delannoy', model, 1, VERSIE)
+      .createDefaultOnOffClusterServer(false);
 
-    const toestel = new MatterbridgeEndpoint([bridgedNode, powerSource], { id: b.id })
-      .createDefaultBridgedDeviceBasicInformationClusterServer(kort(b.naam), 'ZARLAR-' + b.id, this.matterbridge.aggregatorVendorId, 'Delannoy', 'Zarlar ACCESS', 1, VERSIE)
-      .createDefaultPowerSourceWiredClusterServer()
-      .addRequiredClusterServers();
-
+    // 7 zones: aparte dimbare lampen met hun eigen naam (v0.9.1)
     for (const z of b.zones) {
-      const d = toestel.addChildDeviceType(`Zone ${z.code}`, dimmableLight)
-        .createDefaultIdentifyClusterServer()
-        .createDefaultOnOffClusterServer(false)
+      const d = nieuw(dimmableLight, 'buiten-' + z.code.toLowerCase(), `${z.naam} (${z.code})`, 'Zarlar buitenlicht')
         .createDefaultLevelControlClusterServer(254)
-        .addRequiredClusterServers();
+        .createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
       const lvl = () => naarPct(d.getAttribute(LevelControl, 'currentLevel'));
       d.addCommandHandler('on',     () => this.buitenDim(z.code, { aan: true,  niveau: lvl() }));
       d.addCommandHandler('off',    () => this.buitenDim(z.code, { aan: false }));
       d.addCommandHandler('toggle', () => this.buitenDim(z.code, { aan: !d.getAttribute(OnOff, 'onOff'), niveau: lvl() }));
       d.addCommandHandler('moveToLevel',          ({ request: { level } }) => this.buitenDim(z.code, { aan: true, niveau: naarPct(level) }));
       d.addCommandHandler('moveToLevelWithOnOff', ({ request: { level } }) => this.buitenDim(z.code, level > 0 ? { aan: true, niveau: naarPct(level) } : { aan: false }));
-      await d.addFixedLabel('name', kort16(`${z.naam} (${z.code})`));
+      await this.registerDevice(d);
       lampen[z.code] = d;
     }
+    // 3 schakelaars "Auto ACCESSn"
     for (const n of [1, 2, 3]) {
-      const d = toestel.addChildDeviceType(`Auto A${n}`, onOffPlugInUnit)
-        .createDefaultIdentifyClusterServer()
-        .createDefaultOnOffClusterServer(false)
-        .addRequiredClusterServers();
+      const d = nieuw(onOffPlugInUnit, 'buiten-auto' + n, `Auto ACCESS${n}`, 'Zarlar ACCESS auto')
+        .createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
       d.addCommandHandler('on',     () => this.buitenAuto(n, true));
       d.addCommandHandler('off',    () => this.buitenAuto(n, false));
       d.addCommandHandler('toggle', () => this.buitenAuto(n, !d.getAttribute(OnOff, 'onOff')));
-      await d.addFixedLabel('name', kort16(`Auto ACCESS${n}`));
+      await this.registerDevice(d);
       auto[n] = d;
     }
 
-    await this.registerDevice(toestel);
-    this.buiten = { id: b.id, toestel, lampen, auto, eigenaar, wacht: new Map(), online: undefined };
+    this.buiten = { lampen, auto, eigenaar, wacht: new Map(), bereik: new Map() };   // bereik: endpoint → laatst gezet
     const aantal = (b.ctrls || []).filter(c => c.online).length;
-    this.log.info(`Buitenlicht: 1 toestel met ${b.zones.length} lampen en 3 Auto-schakelaars geregistreerd — ${aantal}/3 ACCESS online`);
+    this.log.info(`Buitenlicht: ${b.zones.length} lampen en 3 Auto-schakelaars als aparte toestellen geregistreerd — ${aantal}/3 ACCESS online`);
   }
 
   // Lamp: 400 ms verzamelen (Apple stuurt vaak on + moveToLevel kort na elkaar), dan één commando
@@ -923,27 +923,30 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
         return j && j.online !== false ? j : null;
       } catch { return null; }
     }));
-    const online = data.some(j => j);
-    if (bu.online !== online) {
-      bu.online = online;
-      await bu.toestel.setAttribute(BridgedDeviceBasicInformation, 'reachable', online, this.log).catch(() => {});
-      this.log.info(`Buitenlicht ${online ? 'online' : 'OFFLINE (alle ACCESS) — tegels "geen reactie"'}`);
-    }
-    if (!online) return;
-
-    const zet = async (dev, cl, attr, v) => {
-      if (dev && v !== undefined && v !== null && dev.getAttribute(cl, attr) !== v) await dev.setAttribute(cl, attr, v, this.log);
+    // Bereikbaar per toestel: volgt zijn eigen controller (v0.9.1)
+    const bereik = async (dev, ok, naam) => {
+      if (bu.bereik.get(dev) === ok) return;
+      bu.bereik.set(dev, ok);
+      await dev.setAttribute(BridgedDeviceBasicInformation, 'reachable', ok, this.log).catch(() => {});
+      this.log.info(`${naam} ${ok ? 'bereikbaar' : '"geen reactie" (controller offline)'}`);
     };
     data.forEach((j, i) => {                                        // werkelijke verdeling volgens /json
       if (j) for (const k of Object.keys(j)) if (/^l[a-z0-9]{1,3}$/.test(k) && k !== 'lux' && k !== 'lb') bu.eigenaar[k.slice(1).toUpperCase()] = i + 1;
     });
+    for (const [code, d] of Object.entries(bu.lampen)) await bereik(d, !!data[(bu.eigenaar[code] || 0) - 1], `Zone ${code}`);
+    for (const n of [1, 2, 3]) await bereik(bu.auto[n], !!data[n - 1], `Auto ACCESS${n}`);
+
+    const zet = async (dev, cl, attr, v) => {
+      if (dev && v !== undefined && v !== null && dev.getAttribute(cl, attr) !== v) await dev.setAttribute(cl, attr, v, this.log);
+    };
     for (const [code, d] of Object.entries(bu.lampen)) {
       const j = data[(bu.eigenaar[code] || 0) - 1];
-      const pct = j ? Math.max(0, Math.min(100, parseInt(j['l' + code.toLowerCase()]) || 0)) : 0;
+      if (!j) continue;                                             // offline: "geen reactie", toestand laten staan
+      const pct = Math.max(0, Math.min(100, parseInt(j['l' + code.toLowerCase()]) || 0));
       await zet(d, OnOff, 'onOff', pct > 0);
       if (pct > 0) await zet(d, LevelControl, 'currentLevel', naarLvl(pct));
     }
-    for (const n of [1, 2, 3]) await zet(bu.auto[n], OnOff, 'onOff', !!(data[n - 1] && data[n - 1].au));
+    for (const n of [1, 2, 3]) if (data[n - 1]) await zet(bu.auto[n], OnOff, 'onOff', !!data[n - 1].au);
   }
 
   async onShutdown(reason) {
