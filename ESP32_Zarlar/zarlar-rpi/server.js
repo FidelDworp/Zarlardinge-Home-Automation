@@ -1,7 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Zarlar Dashboard Server v2.13 — Raspberry Pi
+// Zarlar Dashboard Server v2.14 — Raspberry Pi
 // Node.js + Express — draait op poort 3000
 //
+// v2.14 (9 dec 2026): buitenlichten (ACCESS1–3) in Apple Home (plugin matterbridge-zarlar ≥ v0.9)
+//   - GET /api/access-apple → { id: "buiten", naam: "Buitenlicht", zones: [{code, naam}] (vast, 7),
+//     ctrls: [{n, online, au, zones: [codes uit /json]}] }. De verdeling volgt de l<zone>-keys.
+//   - POST /api/set/accessN {auto: 1} → controller terug naar AUTO: /set_zone v=0 op een zone die
+//     uit is (anders de eerste); zelfde contract als de portal (ACCESS_STANDAARD §3.1).
+//   - KNOPPEN Terras/Veldkant/Voordeur (Photon R8) blijven tot ACCESS1 geplaatst is (ACCESS v0.4).
 // v2.13 (12 nov 2026): ACCESS-controllers (buitenverlichting) in de portal
 //   - CONTROLLERS: access1 (.82, BURO), access2 (.83, B&B), access3 (.84, B&B).
 //     /api/status, /api/poll/accessN en /api/matrix nemen ze vanzelf mee.
@@ -725,6 +731,34 @@ app.get('/api/hvac-apple', async (req, res) => {
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// BUITENLICHTEN IN APPLE HOME (v2.14)  →  GET /api/access-apple
+// Vaste lijst van de 7 zones (zelfde namen als access.html en landing.h); welke controller
+// welke zone heeft, volgt uit de l<zone>-keys van zijn /json.
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const ACCESS_APPLE = { id: 'buiten', naam: 'Buitenlicht' };
+const ACCESS_ZONES = [
+  { code: 'D',  naam: 'Voordeur' },     { code: 'W4', naam: 'Veldkant' },   { code: 'S',  naam: 'Terras' },
+  { code: 'W1', naam: 'Parking' },      { code: 'N1', naam: 'Puntgevel R' }, { code: 'N2', naam: 'Puntgevel L' },
+  { code: 'E',  naam: 'Binnenplaats' },
+];
+function accessZones(j) {   // zonecodes uit /json (l<zone>, behalve lux en lb)
+  return Object.keys(j || {}).filter(k => /^l[a-z0-9]{1,3}$/.test(k) && k !== 'lux' && k !== 'lb').map(k => k.slice(1).toUpperCase());
+}
+
+app.get('/api/access-apple', async (req, res) => {
+  if (!isEigenNetwerk(req.socket.remoteAddress))
+    return res.status(403).json({ error: 'Alleen vanaf eigen netwerk' });
+  const ctrls = await Promise.all([1, 2, 3].map(async n => {
+    try {
+      const j = await (await fetch(CONTROLLERS['access' + n] + '/json', { timeout: 2000 })).json();
+      return { n, online: true, au: j.au ? 1 : 0, zones: accessZones(j) };
+    } catch { return { n, online: false, au: 0, zones: [] }; }
+  }));
+  res.json({ ...ACCESS_APPLE, zones: ACCESS_ZONES, ctrls });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // ECO IN APPLE HOME (v2.11)  →  GET /api/eco-apple
 // Vaste definitie; eqMax laat de plugin de vulling in % berekenen.
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -893,6 +927,19 @@ app.post('/api/set/:controller', async (req, res) => {
   // ─── ACCESS-CONTROLLERS (v2.13) ────────────────────────────────────────────
   // {z: zonecode, v: 1 (manueel aan) | 0 (uit, terug naar AUTO), b: 0-100 (optioneel)}
   if (naam.startsWith('access')) {
+    // v2.14: {auto:1} → terug naar AUTO via een zone die uit is (v=0 zet de hele controller op AUTO)
+    if (req.body && parseInt(req.body.auto) === 1) {
+      try {
+        const j = await (await fetch(baseUrl + '/json', { timeout: 3000 })).json();
+        const codes = accessZones(j);
+        if (!codes.length) return res.status(409).json({ error: 'Geen zones op deze controller' });
+        const zc = codes.find(c => !(parseInt(j['l' + c.toLowerCase()]) > 0)) || codes[0];
+        const r = await fetch(`${baseUrl}/set_zone?z=${encodeURIComponent(zc)}&v=0`, { timeout: 3000 });
+        return res.status(r.ok ? 200 : r.status).json({ ok: r.ok, zone: zc });
+      } catch(e) {
+        return res.status(503).json({ error: 'ACCESS commando mislukt', detail: e.message });
+      }
+    }
     const { z, v, b } = req.body || {};
     const vv = parseInt(v);
     if (typeof z !== 'string' || !/^[A-Za-z0-9]{1,3}$/.test(z) || (vv !== 0 && vv !== 1))

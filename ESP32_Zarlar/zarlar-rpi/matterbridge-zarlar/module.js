@@ -1,5 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// matterbridge-zarlar v0.8.1 — Zarlar Photon-knoppen, rooms, HVAC en ECO-boiler in Apple Home
+// matterbridge-zarlar v0.9 — Zarlar Photon-knoppen, rooms, HVAC, ECO-boiler en buitenlichten in Apple Home
+// v0.9 (9/12/2026): buitenlichten (ACCESS1–3) als één toestel "Buitenlicht" (server.js ≥ v2.14).
+//   - Gegevens uit GET /api/access-apple (7 vaste zones, welke controller welke zone heeft).
+//   - Onderdelen: 7 dimbare lampen (vaste id "Zone D" …, label "Voordeur (D)" …) en 3 schakelaars
+//     "Auto A1/A2/A3" (aan = die controller op AUTO).
+//   - Lamp aan/dimmen → POST /api/set/accessN {z, v:1, b} (controller naar MANUEEL voor de override-tijd);
+//     uit → {z, v:0} (zone uit, controller terug naar AUTO). 400 ms verzamelen zoals de dimmers.
+//   - Auto aan → {auto:1}; Auto uit doet niets (MANUEEL komt vanzelf bij aan/dimmen): springt terug.
+//   - Elke 10 s /api/poll/access1..3 → lampen en Auto bijwerken. Zone van een controller die offline is:
+//     uit. Toestel "geen reactie" als alle drie offline zijn. Geen bewegingssensoren (FiDel 9/12).
 // v0.8.1 (25/11/2026): kamertemperatuur valt ook terug op de SCD41 (al) als DS18B20 en DHT22 geen meting hebben (ROOM v3.7.1)
 // Filip Delannoy — Portal Plan §16.9 (F4a)
 //
@@ -71,7 +80,7 @@ import { MatterbridgeDynamicPlatform, MatterbridgeEndpoint, onOffLight, onOffPlu
 import { OnOff, LevelControl, ColorControl, Thermostat, RelativeHumidityMeasurement, OccupancySensing,
          BridgedDeviceBasicInformation, TemperatureMeasurement, FanControl } from 'matterbridge/matter/clusters';
 
-const VERSIE  = '0.8.0';
+const VERSIE  = '0.9.0';
 const POLL_MS = 10000;   // R5: rooms elke 10 s opvragen
 const PORTAL  = 'http://192.168.0.50:3000';
 const wacht   = ms => new Promise(r => setTimeout(r, ms));
@@ -133,6 +142,7 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
     this.rooms      = [];          // [{ id, naam, mov2, n (aantal pixels), tegels: {soort → endpoint} }]
     this.hvac       = null;        // { id, naam, toestel, tegels: {sleutel → endpoint}, online } (v0.7)
     this.eco        = null;        // { id, naam, eqMax, toestel, tegels, online } (v0.8)
+    this.buiten     = null;        // { id, toestel, lampen: {code → endpoint}, auto: {n → endpoint}, eigenaar, wacht } (v0.9)
     this.pollTimer  = null;
     this.gestopt    = false;
     this.log.info(`Zarlar v${VERSIE} — portal ${this.portal}`);
@@ -212,6 +222,7 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
     await this.maakRooms();
     await this.maakHvac();
     await this.maakEco();
+    await this.maakBuiten();
   }
 
   async onConfigure() {
@@ -227,7 +238,9 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
     await this.pollRooms();
     await this.pollHvac();
     await this.pollEco();
+    await this.pollBuiten();
     this.pollTimer = setInterval(() => {
+      this.pollBuiten().catch(e => this.log.warn(`Poll buiten: ${e.message}`));
       this.pollRooms().catch(e => this.log.warn(`Poll rooms: ${e.message}`));
       this.pollHvac().catch(e => this.log.warn(`Poll HVAC: ${e.message}`));
       this.pollEco().catch(e => this.log.warn(`Poll ECO: ${e.message}`));
@@ -799,10 +812,145 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
     await zet(t.pomp, OnOff, 'onOff', !!Number(j.o));
   }
 
+  // ═══ BUITENLICHTEN ACCESS1–3 (v0.9) ═════════════════════════════════════════
+
+  async haalBuiten() {
+    for (let poging = 1; !this.gestopt; poging++) {
+      try {
+        const r = await fetch(this.portal + '/api/access-apple', { signal: AbortSignal.timeout(15000) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return await r.json();
+      } catch (e) {
+        this.log.warn(`Buitenlicht niet opgehaald (poging ${poging}): ${e.message} — opnieuw over 10 s`);
+        await wacht(10000);
+      }
+    }
+    return null;
+  }
+
+  async maakBuiten() {
+    const b = await this.haalBuiten();
+    if (!b || !Array.isArray(b.zones)) return;
+    const lampen = {}, auto = {};
+    // Geplande verdeling (ACCESS_STANDAARD); /json van de controllers overschrijft ze
+    const eigenaar = { D: 1, W4: 1, S: 1, W1: 2, N1: 2, N2: 3, E: 3 };
+    for (const c of b.ctrls || []) for (const z of c.zones || []) eigenaar[z] = c.n;
+
+    const toestel = new MatterbridgeEndpoint([bridgedNode, powerSource], { id: b.id })
+      .createDefaultBridgedDeviceBasicInformationClusterServer(kort(b.naam), 'ZARLAR-' + b.id, this.matterbridge.aggregatorVendorId, 'Delannoy', 'Zarlar ACCESS', 1, VERSIE)
+      .createDefaultPowerSourceWiredClusterServer()
+      .addRequiredClusterServers();
+
+    for (const z of b.zones) {
+      const d = toestel.addChildDeviceType(`Zone ${z.code}`, dimmableLight)
+        .createDefaultIdentifyClusterServer()
+        .createDefaultOnOffClusterServer(false)
+        .createDefaultLevelControlClusterServer(254)
+        .addRequiredClusterServers();
+      const lvl = () => naarPct(d.getAttribute(LevelControl, 'currentLevel'));
+      d.addCommandHandler('on',     () => this.buitenDim(z.code, { aan: true,  niveau: lvl() }));
+      d.addCommandHandler('off',    () => this.buitenDim(z.code, { aan: false }));
+      d.addCommandHandler('toggle', () => this.buitenDim(z.code, { aan: !d.getAttribute(OnOff, 'onOff'), niveau: lvl() }));
+      d.addCommandHandler('moveToLevel',          ({ request: { level } }) => this.buitenDim(z.code, { aan: true, niveau: naarPct(level) }));
+      d.addCommandHandler('moveToLevelWithOnOff', ({ request: { level } }) => this.buitenDim(z.code, level > 0 ? { aan: true, niveau: naarPct(level) } : { aan: false }));
+      await d.addFixedLabel('name', kort16(`${z.naam} (${z.code})`));
+      lampen[z.code] = d;
+    }
+    for (const n of [1, 2, 3]) {
+      const d = toestel.addChildDeviceType(`Auto A${n}`, onOffPlugInUnit)
+        .createDefaultIdentifyClusterServer()
+        .createDefaultOnOffClusterServer(false)
+        .addRequiredClusterServers();
+      d.addCommandHandler('on',     () => this.buitenAuto(n, true));
+      d.addCommandHandler('off',    () => this.buitenAuto(n, false));
+      d.addCommandHandler('toggle', () => this.buitenAuto(n, !d.getAttribute(OnOff, 'onOff')));
+      await d.addFixedLabel('name', kort16(`Auto ACCESS${n}`));
+      auto[n] = d;
+    }
+
+    await this.registerDevice(toestel);
+    this.buiten = { id: b.id, toestel, lampen, auto, eigenaar, wacht: new Map(), online: undefined };
+    const aantal = (b.ctrls || []).filter(c => c.online).length;
+    this.log.info(`Buitenlicht: 1 toestel met ${b.zones.length} lampen en 3 Auto-schakelaars geregistreerd — ${aantal}/3 ACCESS online`);
+  }
+
+  // Lamp: 400 ms verzamelen (Apple stuurt vaak on + moveToLevel kort na elkaar), dan één commando
+  buitenDim(code, wens) {
+    const bu = this.buiten;
+    if (!bu) return;
+    const w = bu.wacht.get(code) || {};
+    if (wens.aan !== undefined) w.aan = wens.aan;
+    if (wens.niveau !== undefined) w.niveau = wens.niveau;
+    clearTimeout(w.timer);
+    w.timer = setTimeout(() => {
+      bu.wacht.delete(code);
+      const body = w.aan ? { z: code, v: 1, b: w.niveau ?? 100 } : { z: code, v: 0 };
+      this.buitenSet(bu.eigenaar[code], body);
+    }, 400);
+    bu.wacht.set(code, w);
+  }
+
+  buitenAuto(n, aan) {
+    if (aan) this.buitenSet(n, { auto: 1 });
+    else (async () => { await wacht(800); await this.pollBuiten(); })().catch(() => {});   // MANUEEL kan niet zo: terugspringen
+  }
+
+  buitenSet(n, body) {
+    (async () => {
+      const C = 'access' + n;
+      try {
+        const r = await fetch(`${this.portal}/api/set/${C}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body), signal: AbortSignal.timeout(10000),
+        });
+        if (r.ok) this.log.info(`${C} ← ${JSON.stringify(body)}`);
+        else      this.log.warn(`${C} ← ${JSON.stringify(body)} mislukt: HTTP ${r.status}`);
+      } catch (e) {
+        this.log.warn(`${C} ← ${JSON.stringify(body)}: portal niet bereikbaar (${e.message})`);
+      }
+      await wacht(800);
+      await this.pollBuiten();
+    })().catch(e => this.log.error(`buiten: ${e.message}`));
+  }
+
+  async pollBuiten() {
+    const bu = this.buiten;
+    if (!bu || bu.wacht.size) return;                               // gebruiker is aan het dimmen
+    const data = await Promise.all([1, 2, 3].map(async n => {
+      try {
+        const r = await fetch(`${this.portal}/api/poll/access${n}`, { signal: AbortSignal.timeout(5000) });
+        const j = r.ok ? await r.json() : null;
+        return j && j.online !== false ? j : null;
+      } catch { return null; }
+    }));
+    const online = data.some(j => j);
+    if (bu.online !== online) {
+      bu.online = online;
+      await bu.toestel.setAttribute(BridgedDeviceBasicInformation, 'reachable', online, this.log).catch(() => {});
+      this.log.info(`Buitenlicht ${online ? 'online' : 'OFFLINE (alle ACCESS) — tegels "geen reactie"'}`);
+    }
+    if (!online) return;
+
+    const zet = async (dev, cl, attr, v) => {
+      if (dev && v !== undefined && v !== null && dev.getAttribute(cl, attr) !== v) await dev.setAttribute(cl, attr, v, this.log);
+    };
+    data.forEach((j, i) => {                                        // werkelijke verdeling volgens /json
+      if (j) for (const k of Object.keys(j)) if (/^l[a-z0-9]{1,3}$/.test(k) && k !== 'lux' && k !== 'lb') bu.eigenaar[k.slice(1).toUpperCase()] = i + 1;
+    });
+    for (const [code, d] of Object.entries(bu.lampen)) {
+      const j = data[(bu.eigenaar[code] || 0) - 1];
+      const pct = j ? Math.max(0, Math.min(100, parseInt(j['l' + code.toLowerCase()]) || 0)) : 0;
+      await zet(d, OnOff, 'onOff', pct > 0);
+      if (pct > 0) await zet(d, LevelControl, 'currentLevel', naarLvl(pct));
+    }
+    for (const n of [1, 2, 3]) await zet(bu.auto[n], OnOff, 'onOff', !!(data[n - 1] && data[n - 1].au));
+  }
+
   async onShutdown(reason) {
     this.gestopt = true;
     clearInterval(this.pollTimer);
     clearTimeout(this.hvac?.ventWacht?.timer);
+    for (const w of (this.buiten?.wacht?.values() ?? [])) clearTimeout(w.timer);
     for (const w of this.wachtrij.values()) clearTimeout(w.timer);
     await super.onShutdown(reason);
     this.log.info(`Stop (${reason ?? '-'})`);
