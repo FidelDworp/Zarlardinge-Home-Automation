@@ -1,7 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Zarlar Dashboard Server v2.14 — Raspberry Pi
+// Zarlar Dashboard Server v2.15 — Raspberry Pi
 // Node.js + Express — draait op poort 3000
 //
+// v2.15 (9 dec 2026): B&B (room75) in Apple Home met APARTE toestellen (plugin matterbridge-zarlar ≥ v0.10)
+//   - ROOMS_APPLE: room75 "B&B" met apart: true; /api/rooms-apple geeft "apart" mee.
+//   - POST /api/set/roomNN {lamp: i, aan: 0|1} → lamp i (index zoals in /json t, strook = laatste)
+//     aan of uit via /toggle_pixel (tik op de room, gedrag volgens de modus). Enkel tikken als de stand
+//     verschilt. Uit: na de tik opnieuw lezen; brandt hij nog en staat hij nu op "altijd aan" (u = 1),
+//     dan nog eens tikken (bewegingslamp die door beweging brandde → terug automatisch).
 // v2.14 (9 dec 2026): buitenlichten (ACCESS1–3) in Apple Home (plugin matterbridge-zarlar ≥ v0.9)
 //   - GET /api/access-apple → { id: "buiten", naam: "Buitenlicht", zones: [{code, naam}] (vast, 7),
 //     ctrls: [{n, online, au, zones: [codes uit /json]}] }. De verdeling volgt de l<zone>-keys.
@@ -216,6 +222,7 @@ const PHOTON_IDS = {
 // Vaste lijst: een room hier toevoegen = tegels in Apple Home. Nooit automatisch.
 const ROOMS_APPLE = [
   { id: 'room80', naam: 'Eetplaats' },
+  { id: 'room75', naam: 'B&B', apart: true },   // v2.15: elke lamp en sensor een apart toestel
 ];
 
 // ── HVAC in Apple Home (v2.10, §16.12) ───────────────────────────────────────
@@ -683,7 +690,7 @@ app.get('/api/rooms-apple', async (req, res) => {
     let online = false;
     try { online = (await fetch(CONTROLLERS[r.id] + '/json', { timeout: 2000 })).ok; } catch {}
     const info = await roomInfo(r.id);
-    return { id: r.id, naam: r.naam, online, mov2: info.mov2, pixels: info.pixels };
+    return { id: r.id, naam: r.naam, online, mov2: info.mov2, pixels: info.pixels, apart: !!r.apart };
   }));
   res.json(lijst);
 });
@@ -833,6 +840,26 @@ app.post('/api/set/:controller', async (req, res) => {
           }
         }
         results.push({ sw3: true, pixels: pixelStr.length - 2, toggled });
+      }
+
+      // v2.15: lamp i aan/uit (Apple Home, aparte toestellen) — enkel tikken als de stand verschilt
+      if (body.lamp !== undefined && body.aan !== undefined) {
+        const i = Math.max(0, Math.min(29, Number(body.lamp) | 0));
+        const doel = !!Number(body.aan);
+        const lees = async () => {
+          const j = await (await fetch(`${baseUrl}/json`, { timeout: 3000 })).json();
+          return { t: String(j.t || '').replace('P=', '')[i] === '1', u: String(j.u || '')[i] === '1' };
+        };
+        let st = await lees(), tikken = 0;
+        if (st.t !== doel) {
+          await get(`${baseUrl}/toggle_pixel?idx=${i}`); tikken++;
+          if (!doel) {
+            await new Promise(r => setTimeout(r, 300));
+            st = await lees();
+            if (st.t && st.u) { await get(`${baseUrl}/toggle_pixel?idx=${i}`); tikken++; }   // bewegingslamp: terug automatisch
+          }
+        }
+        results.push({ lamp: i, aan: doel, tikken });
       }
 
       // v2.9: pN = pixel N togglen (knoppen in index.html), zoals op de room zelf:

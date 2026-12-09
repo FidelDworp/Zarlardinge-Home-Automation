@@ -48,7 +48,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 1. **Vast IP → DNS = router + 8.8.8.8**, elke minuut nakijken (`WiFi.config(ip, gw, mask, gw, 8.8.8.8)` + `checkStaticDns()`; ROOM v3.13, ACCESS v0.3.6). Zonder dat faalt HTTPS naar Google (ACCESS: HTTP −1 na 12 s).
 2. **Klok zonder SNTP** (crash met HTTP op core 3.3.12, Vakantiehuizen): tijd uit de `Date`-header van `http://www.google.com/generate_204` (ACCESS v0.3.8, met zonsopgang/-ondergang voor Zarlardinge).
 3. **Zelf loggen naar Google Sheets** (zie §4): webapp-toegang **"Iedereen"**. Met "Alleen ikzelf" krijgt de controller óók 302 (aanmeldpagina) en meldt hij "OK", maar er komt geen rij. Het bewegingsvenster = het loginterval.
-4. **Apple Home: aparte toestellen met eigen naam** (plugin v0.9.1) wanneer onderdelen een naam nodig hebben: Apple toont de labels van onderdelen van een samengesteld toestel niet (Portal Plan, lessen F4).
+4. **Apple Home: aparte toestellen met eigen naam** (plugin v0.9.1, B&B v0.10) wanneer onderdelen een naam nodig hebben: Apple toont de labels van onderdelen van een samengesteld toestel niet (Portal Plan, lessen F4).
 5. **Zwevende ingang** (sensor nog niet aangesloten) = valse beweging en lampen die blijven branden: zone zonder sensor uitschakelbaar maken met interne pull-down (ACCESS v0.3.9 "PIR: nee").
 6. **Eenheden in `/json` gelijk over alle controllers** (heap in KB, zoals ROOM); bij een nieuwe sketch nakijken.
 
@@ -58,7 +58,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 
 | Controller | Adres | Repo | Versie (23/11) |
 |---|---|---|---|
-| RPi (portaal + Matter-bridge) | 192.168.0.50:3000 | deze repo, `ESP32_Zarlar/zarlar-rpi/` | server.js v2.14 (buitenlichten ACCESS1–3 in Apple Home, 9/12), matterbridge-zarlar v0.9.1 |
+| RPi (portaal + Matter-bridge) | 192.168.0.50:3000 | deze repo, `ESP32_Zarlar/zarlar-rpi/` | server.js v2.15 (buitenlichten ACCESS1–3 en B&B in Apple Home, 9/12), matterbridge-zarlar v0.10 |
 | Dashboard (matrix 16×16, logging) | 192.168.0.60 | deze repo, `ESP32_Zarlar/ESP32_C6_Zarlar_Dashboard_Matrix/` | v6.6 (wifi-herstel) |
 | HVAC | 192.168.0.70 | `ESP32C6_HVAC` | v2.2 (wifi-herstel, versie zichtbaar, OTA-herstart) |
 | ECO-boiler | 192.168.0.71 | `ESP32C6_ECO-boiler` | v2.1 (idem) |

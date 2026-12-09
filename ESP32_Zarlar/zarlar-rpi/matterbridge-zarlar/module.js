@@ -1,5 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// matterbridge-zarlar v0.9.1 — Zarlar Photon-knoppen, rooms, HVAC, ECO-boiler en buitenlichten in Apple Home
+// matterbridge-zarlar v0.10 — Zarlar Photon-knoppen, rooms, HVAC, ECO-boiler en buitenlichten in Apple Home
+// v0.10 (9/12/2026): rooms met "apart" (server.js ≥ v2.15, nu de B&B) als APARTE toestellen met eigen naam,
+//   zoals de buitenlichten (v0.9.1): id "<room>-thermo", "-vocht", "-mov1", "-mov2", "-co2", "-p0" … "-pN".
+//   - Lampen: één toestel per lamp (namen uit /capabilities, strook = laatste), aan/uit →
+//     POST /api/set/<room> {lamp, aan} (server tikt enkel als de stand verschilt). Vaste id per nummer.
+//   - Thermostaat (temp + setpoint, verwarmen = Thuis), vochtigheid, beweging MOV1 (+ MOV2).
+//   - CO2 (test): luchtkwaliteitssensor met CO2-waarde, enkel als deze Matterbridge dat kent.
+//   - Room offline → elk toestel "geen reactie". Rooms zonder "apart" (Eetplaats): ongewijzigd.
 // v0.9.1 (9/12/2026): buitenlichten als 10 APARTE toestellen i.p.v. onderdelen van één toestel:
 //   Apple toont de labels van onderdelen niet (zoals HVAC, oktober). Nu toestellen met hun eigen naam:
 //   id "buiten-d" … "buiten-e" ("Voordeur (D)" …) en "buiten-auto1..3" ("Auto ACCESS1" …).
@@ -83,8 +90,11 @@ import { MatterbridgeDynamicPlatform, MatterbridgeEndpoint, onOffLight, onOffPlu
          thermostat, humiditySensor, occupancySensor, bridgedNode, powerSource, temperatureSensor, fan } from 'matterbridge';
 import { OnOff, LevelControl, ColorControl, Thermostat, RelativeHumidityMeasurement, OccupancySensing,
          BridgedDeviceBasicInformation, TemperatureMeasurement, FanControl } from 'matterbridge/matter/clusters';
+// v0.10: optioneel (CO2-test) — via namespace, zodat een ontbrekend type de plugin niet doet crashen
+import * as MB from 'matterbridge';
+import * as MC from 'matterbridge/matter/clusters';
 
-const VERSIE  = '0.9.1';
+const VERSIE  = '0.10';
 const POLL_MS = 10000;   // R5: rooms elke 10 s opvragen
 const PORTAL  = 'http://192.168.0.50:3000';
 const wacht   = ms => new Promise(r => setTimeout(r, ms));
@@ -340,6 +350,7 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
   async maakRooms() {
     const lijst = await this.haalRooms();
     for (const room of lijst) {
+      if (room.apart) { await this.maakRoomApart(room); continue; }   // v0.10
       const R = room.id, n = (room.pixels || []).length, t = {};
       const naamPixel = i => kort(room.pixels[i] || `${room.naam} pixel ${i}`);
 
@@ -426,6 +437,102 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
     }
   }
 
+  // ═══ ROOM MET APARTE TOESTELLEN (v0.10) ═══════════════════════════════════
+  async maakRoomApart(room) {
+    const R = room.id, pixels = room.pixels || [], t = {}, lampen = [];
+    const nieuw = (type, sub, naam, model) => new MatterbridgeEndpoint(type, { id: `${R}-${sub}` })
+      .createDefaultIdentifyClusterServer()
+      .createDefaultBridgedDeviceBasicInformationClusterServer(kort(naam), `ZARLAR-${R}-${sub}`, this.matterbridge.aggregatorVendorId, 'Delannoy', model, 1, VERSIE);
+
+    // Thermostaat: temperatuur + setpoint; verwarmen = Thuis, uit = Weg
+    t.thermo = nieuw(thermostat, 'thermo', `${room.naam} thermostaat`, 'Zarlar room')
+      .createDefaultHeatingThermostatClusterServer(20, 20, 10, 30)
+      .createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
+    t.thermo.subscribeAttribute(Thermostat, 'occupiedHeatingSetpoint', (nw, oud, ctx) => {
+      if (ctx?.fabric === undefined) return;
+      this.roomSet(R, { setpoint: nw / 100 });
+    });
+    t.thermo.subscribeAttribute(Thermostat, 'systemMode', (nw, oud, ctx) => {
+      if (ctx?.fabric === undefined) return;
+      this.roomSet(R, { home: nw === Thermostat.SystemMode.Off ? 0 : 1 });
+    });
+    t.vocht = nieuw(humiditySensor, 'vocht', `${room.naam} vochtigheid`, 'Zarlar room')
+      .createDefaultRelativeHumidityMeasurementClusterServer(null)
+      .createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
+    t.mov1 = nieuw(occupancySensor, 'mov1', `${room.naam} beweging`, 'Zarlar room')
+      .createDefaultOccupancySensingClusterServer(false)
+      .createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
+    if (room.mov2) t.mov2 = nieuw(occupancySensor, 'mov2', `${room.naam} beweging 2`, 'Zarlar room')
+      .createDefaultOccupancySensingClusterServer(false)
+      .createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
+
+    // CO2 (test): enkel als deze Matterbridge een luchtkwaliteitssensor met CO2 kent
+    try {
+      if (MB.airQualitySensor) {
+        let d = nieuw(MB.airQualitySensor, 'co2', `${room.naam} CO2`, 'Zarlar room');
+        if (typeof d.createDefaultAirQualityClusterServer === 'function') d = d.createDefaultAirQualityClusterServer();
+        if (typeof d.createDefaultCarbonDioxideConcentrationMeasurementClusterServer === 'function') {
+          d = d.createDefaultCarbonDioxideConcentrationMeasurementClusterServer(null);
+          t.co2 = d.createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
+        }
+      }
+    } catch (e) { this.log.warn(`${R}: CO2-sensor niet aangemaakt (${e.message})`); t.co2 = undefined; }
+
+    // Lampen: één toestel per lamp, naam uit /capabilities
+    pixels.forEach((naam, i) => {
+      const d = nieuw(onOffLight, 'p' + i, naam || `${room.naam} lamp ${i}`, 'Zarlar lamp')
+        .createDefaultOnOffClusterServer(false)
+        .createDefaultPowerSourceWiredClusterServer().addRequiredClusters();
+      d.addCommandHandler('on',     () => this.roomSet(R, { lamp: i, aan: 1 }));
+      d.addCommandHandler('off',    () => this.roomSet(R, { lamp: i, aan: 0 }));
+      d.addCommandHandler('toggle', () => this.roomSet(R, { lamp: i, aan: d.getAttribute(OnOff, 'onOff') ? 0 : 1 }));
+      lampen.push(d);
+    });
+
+    const alle = [...Object.values(t), ...lampen];
+    for (const d of alle) await this.registerDevice(d);
+    this.rooms.push({ id: R, naam: room.naam, apart: true, mov2: !!room.mov2, tegels: t, lampen, alle });
+    this.log.info(`Room ${R} (${room.naam}): ${alle.length} aparte toestellen (${lampen.length} lampen${t.co2 ? ', CO2' : ''})${room.online ? '' : ' — room nu offline'}`);
+  }
+
+  async pollRoomApart(room, j) {
+    const online = !!(j && j.online !== false);
+    if (room.online !== online) {
+      room.online = online;
+      for (const d of room.alle) await d.setAttribute(BridgedDeviceBasicInformation, 'reachable', online, this.log).catch(() => {});
+      this.log.info(`Room ${room.id} ${online ? 'online' : 'OFFLINE — toestellen "geen reactie"'}`);
+    }
+    if (!online) return;
+    const t = room.tegels;
+    const zet = async (dev, cl, attr, v) => {
+      if (dev && v !== undefined && v !== null && dev.getAttribute(cl, attr) !== v) await dev.setAttribute(cl, attr, v, this.log);
+    };
+    const ds = Number(j.f), dht = Number(j.e), scd = Number(j.al);
+    const temp = ds > 0 ? ds : dht > 0 ? dht : scd > 0 ? scd : null;
+    if (temp !== null) await zet(t.thermo, Thermostat, 'localTemperature', Math.round(temp * 100));
+    if (Number(j.c) > 0) await zet(t.thermo, Thermostat, 'occupiedHeatingSetpoint', Math.round(Number(j.c) * 100));
+    await zet(t.thermo, Thermostat, 'systemMode', Number(j.v) ? Thermostat.SystemMode.Heat : Thermostat.SystemMode.Off);
+    const rs = t.thermo.getAttribute(Thermostat, 'thermostatRunningState');
+    if (rs && !!rs.heat !== !!Number(j.b)) await t.thermo.setAttribute(Thermostat, 'thermostatRunningState', { ...rs, heat: !!Number(j.b) }, this.log);
+    if (Number(j.h) > 0) await zet(t.vocht, RelativeHumidityMeasurement, 'measuredValue', Math.round(Number(j.h) * 100));
+    for (const [key, veld] of [['mov1', 'y'], ['mov2', 'z']]) {
+      const dev = t[key]; if (!dev) continue;
+      const bezet = !!Number(j[veld]);
+      const nu = dev.getAttribute(OccupancySensing, 'occupancy');
+      if (!nu || !!nu.occupied !== bezet) await dev.setAttribute(OccupancySensing, 'occupancy', { occupied: bezet }, this.log);
+    }
+    if (t.co2 && Number(j.k) > 0 && MC.CarbonDioxideConcentrationMeasurement) {
+      const ppm = Number(j.k);
+      await zet(t.co2, MC.CarbonDioxideConcentrationMeasurement, 'measuredValue', ppm).catch(() => {});
+      if (MC.AirQuality) {   // 1 goed … 5 zeer slecht (Matter AirQualityEnum)
+        const q = ppm < 800 ? 1 : ppm < 1000 ? 2 : ppm < 1400 ? 3 : ppm < 2000 ? 4 : 5;
+        await zet(t.co2, MC.AirQuality, 'airQuality', q).catch(() => {});
+      }
+    }
+    const px = String(j.t || '').replace('P=', '');
+    for (let i = 0; i < room.lampen.length; i++) await zet(room.lampen[i], OnOff, 'onOff', px[i] === '1');
+  }
+
   // Commando naar de room (niet afwachten in Matter), daarna meteen opnieuw pollen
   roomSet(R, body) {
     (async () => {
@@ -481,6 +588,7 @@ export class ZarlarPlatform extends MatterbridgeDynamicPlatform {
         const r = await fetch(`${this.portal}/api/poll/${room.id}`, { signal: AbortSignal.timeout(5000) });
         j = r.ok ? await r.json() : null;
       } catch { j = null; }
+      if (room.apart) { await this.pollRoomApart(room, j); continue; }   // v0.10
 
       const online = !!(j && j.online !== false);
       if (room.online !== online) {
