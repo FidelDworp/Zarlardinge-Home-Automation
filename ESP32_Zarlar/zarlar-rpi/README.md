@@ -1,6 +1,8 @@
 # ZARLAR Dashboard — RPi Installatie
 
-> **Bijwerken na de installatie:** `ssh -t fidel@192.168.0.50 'bash ~/update.sh'` zet portaal, webpagina's en Apple Home-plugin gelijk met GitHub. Eigen bestanden vanaf de Mac: `bash ~/deploy.sh "omschrijving"`. Uitleg: [`docs/DEPLOY.md`](../../docs/DEPLOY.md). Hieronder staat de eenmalige installatie.
+> **Bijwerken na de installatie:** `ssh -t fidel@192.168.0.50 'bash ~/update.sh'` zet portaal, webpagina's en Apple Home-plugin gelijk met GitHub. Eigen bestanden vanaf de Mac: `bash ~/deploy.sh "omschrijving"`. Uitleg: [`docs/DEPLOY.md`](../../docs/DEPLOY.md). Hieronder staat de **oorspronkelijke** eenmalige installatie (historisch: Homebridge-verwijdering, `4-static-ip.sh` met dhcpcd werkt niet meer op Debian 13 trixie).
+
+> **Pi opnieuw opbouwen?** Zie [`HEROPBOUWEN.md`](HEROPBOUWEN.md): inventaris van 12/12/2026, wat niet op GitHub staat, stappen. Eerste keuze blijft een SD-kloon.
 
 ## Voorbereiding op je Mac
 

@@ -96,6 +96,7 @@ Volledige, eenvoudige uitleg: [`DEPLOY.md`](DEPLOY.md). Kort (sinds 7/11/2026):
 - **Onderhoud (stand 12/12/2026):** *key expiry* uit voor alle toestellen (anders na 180 dagen onbereikbaar). **Automatisch bijwerken** aan: op de Pi's `sudo tailscale set --auto-update` (controle: `tailscale debug prefs | grep -A2 AutoUpdate` → `"Apply": true`); nieuwe versies komen geleidelijk, binnen uren tot dagen.
 - **Mac:** de app is de **losse versie** (van de Tailscale-website), niet die uit de App Store. De App Store-versie niet bijinstalleren: die komt ernaast als "Tailscale 2.app", vraagt een nieuwe login en geeft een nieuwe machine. Bijwerken: menubalk-icoon → *Check for Updates…*, of na een update de app afsluiten (*Quit*) en opnieuw starten. Het venster sluiten (rode knop, ⌘W) stopt Tailscale niet; *Quit* of ⌘Q wel. CLI: `/Applications/Tailscale.app/Contents/MacOS/Tailscale status` (lijst met `100.x`-adressen).
 - **SSH-tip:** eerst `ssh …`, wachten op de prompt (`…$`), pas dan de commando's plakken; anders gaan ze verloren of voert de Mac ze zelf uit.
+- **Pi opnieuw opbouwen:** [`ESP32_Zarlar/zarlar-rpi/HEROPBOUWEN.md`](../ESP32_Zarlar/zarlar-rpi/HEROPBOUWEN.md) (Sjalay-Pi: VAKANTIEHUIZEN `docs/SJALAY.md` §B2).
 - **Funnel staat uit sinds 12/12/2026** (`sudo tailscale funnel reset`; was voor toegang van een vriend tot de app). Controle: `tailscale funnel status` → "No serve config". Funnel zet een dienst open voor **het hele internet**: enkel bewust en tijdelijk aanzetten.
 
 ---
