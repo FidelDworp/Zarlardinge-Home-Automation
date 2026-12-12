@@ -80,9 +80,11 @@ Volledige, eenvoudige uitleg: [`DEPLOY.md`](DEPLOY.md). Kort (sinds 7/11/2026):
 
 | Apparaat | Tailscale IP | Status |
 |---|---|---|
-| RPi | `100.123.74.113` | ✅ Online, autostart |
+| RPi thuis (`rpi-raspberrypi-zarlar`) | `100.123.74.113` | ✅ Online, autostart, **subnet router** `192.168.0.0/24` |
+| RPi Sjalay (`rpi-fidel-sjalay`) | `100.77.122.107` | ✅ **subnet router** `192.168.50.0/24` (VAKANTIEHUIZEN `docs/SJALAY.md` §B2) |
 | MacBook | `100.89.205.22` | ✅ Online |
-| iPhone Filip + Mireille | `100.104.215.18` | ✅ Online |
+| iPhone 16 | `100.104.215.18` | ✅ Online |
+| iPhone XR | `100.109.1.1` | ✅ Online |
 | Maarten | — | ⬜ Nog uit te nodigen |
 | Céline | — | ⬜ Nog uit te nodigen |
 
@@ -90,6 +92,11 @@ Volledige, eenvoudige uitleg: [`DEPLOY.md`](DEPLOY.md). Kort (sinds 7/11/2026):
 - **Filip + Mireille** delen Apple account → beide iPhones automatisch verbonden
 - **Uitnodigen:** Tailscale dashboard → Add device → Share → e-mailadres
 - **Portal bereikbaar overal:** `http://100.123.74.113:3000`
+- **Wat is een `100.x`-adres?** Het vaste Tailscale-adres van een toestel binnen het eigen tailnet: overal hetzelfde (thuis, Sjalay, 4G), alleen bereikbaar voor eigen ingelogde toestellen. Niet hetzelfde als het lokale adres (`192.168.x.x`). "Subnets" in de console = die Pi geeft toegang tot zijn hele lokale netwerk (controllers, Shelly's) zonder Tailscale op die toestellen.
+- **Onderhoud (stand 12/12/2026):** *key expiry* uit voor alle toestellen (anders na 180 dagen onbereikbaar). **Automatisch bijwerken** aan: op de Pi's `sudo tailscale set --auto-update` (controle: `tailscale debug prefs | grep -A2 AutoUpdate` → `"Apply": true`); nieuwe versies komen geleidelijk, binnen uren tot dagen.
+- **Mac:** de app is de **losse versie** (van de Tailscale-website), niet die uit de App Store. De App Store-versie niet bijinstalleren: die komt ernaast als "Tailscale 2.app", vraagt een nieuwe login en geeft een nieuwe machine. Bijwerken: menubalk-icoon → *Check for Updates…*, of na een update de app afsluiten (*Quit*) en opnieuw starten. Het venster sluiten (rode knop, ⌘W) stopt Tailscale niet; *Quit* of ⌘Q wel. CLI: `/Applications/Tailscale.app/Contents/MacOS/Tailscale status` (lijst met `100.x`-adressen).
+- **SSH-tip:** eerst `ssh …`, wachten op de prompt (`…$`), pas dan de commando's plakken; anders gaan ze verloren of voert de Mac ze zelf uit.
+- **Funnel staat uit sinds 12/12/2026** (`sudo tailscale funnel reset`; was voor toegang van een vriend tot de app). Controle: `tailscale funnel status` → "No serve config". Funnel zet een dienst open voor **het hele internet**: enkel bewust en tijdelijk aanzetten.
 
 ---
 
@@ -147,7 +154,7 @@ fetch('/api/poll/eco')
 
 ## 3. server.js v2.9 — API endpoints
 
-> **Toegang (v2.3):** LAN (`192.168.0.x`) en Tailscale (`100.64.0.0/10`) zonder login. Via **Funnel** (komt binnen als `127.0.0.1`) is voor alles een login nodig (HTTP Basic Auth). Gegevens in `/home/fidel/zarlar-dashboard/auth.json` op de Pi, niet in GitHub. Zonder dat bestand is Funnel volledig geblokkeerd. 10 foute pogingen geven 15 min blokkade.
+> **Toegang (v2.3):** LAN (`192.168.0.x`) en Tailscale (`100.64.0.0/10`) zonder login. *(Funnel staat uit sinds 12/12/2026, zie §1.4; de login hieronder blijft voor als hij ooit weer aangaat.)* Via **Funnel** (komt binnen als `127.0.0.1`) is voor alles een login nodig (HTTP Basic Auth). Gegevens in `/home/fidel/zarlar-dashboard/auth.json` op de Pi, niet in GitHub. Zonder dat bestand is Funnel volledig geblokkeerd. 10 foute pogingen geven 15 min blokkade.
 
 | Endpoint | Methode | Functie |
 |---|---|---|
@@ -980,7 +987,7 @@ for (const room of onlineRooms) {
 - De ESP32's doen alleen nog I/O, lokale realtime-berekeningen, JSON serveren en de matrix aansturen, volgens de bestaande architectuurregel.
 - De RPi wordt de enige Matter-laag naar Apple Home, en later eventueel naar Google Home.
 - De 4 Aqara Opple 6-knops schakelaars (WXCJKG13LM, Zigbee 3.0) worden lokaal bruikbaar. De Chinese cloud-hub werkt niet meer.
-- Alles wat nu op de RPi draait blijft behouden: `zarlar.service`, Tailscale (+ Funnel) en desktop/VNC.
+- Alles wat nu op de RPi draait blijft behouden: `zarlar.service`, Tailscale (Funnel uit sinds 12/12/2026) en desktop/VNC.
 
 ### 16.2 Uitgangssituatie (uit overnamedocument 2 okt 2026)
 
