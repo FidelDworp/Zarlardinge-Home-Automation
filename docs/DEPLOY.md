@@ -60,7 +60,7 @@ Op de RPi (pas het IP en de bestandsnaam aan):
 ```
 curl -L -o /tmp/fw.bin https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/bin/ESP32_C6_ROOM_v3.5.ino.bin && ls -l /tmp/fw.bin
 curl -s http://192.168.0.80/reboot; sleep 30
-curl -F "update=@/tmp/fw.bin" http://192.168.0.80/update
+curl -H "Expect:" --max-time 300 -F "update=@/tmp/fw.bin" http://192.168.0.80/update
 rm /tmp/fw.bin; exit
 ```
 
