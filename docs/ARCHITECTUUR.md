@@ -139,7 +139,7 @@ Alle controllers hebben een **vast IP-adres** in het thuisnetwerk.
 | [`ESP32C6_Smart-Energy`](https://github.com/FidelDworp/ESP32C6_Smart-Energy) | Smart Energy-controller en Tesla-sturing |
 | [`PHOTON_ROOMS`](https://github.com/FidelDworp/PHOTON_ROOMS) | Oude Photon-sketches (nog in gebruik) |
 | [`HVAC_WONING`](https://github.com/FidelDworp/HVAC_WONING) | Ventilatie in de woning van Maarten |
-| [`SJALAY-YSERMONDE`](https://github.com/FidelDworp/SJALAY-YSERMONDE) | Vakantiewoning Sjalay in Recht |
+| [`VAKANTIEHUIZEN`](https://github.com/FidelDworp/VAKANTIEHUIZEN) | Vakantiehuizen Sjalay (Recht) en Ysermonde (Nieuwpoort) |
 | [`ESP32C6_Experiments`](https://github.com/FidelDworp/ESP32C6_Experiments) | Testsketches |
 
 Elke controller-repo heeft dezelfde indeling: `README.md` in de root, een sketchmap met dezelfde naam als het `.ino`-bestand (met `partitions.csv`), `bin/` (laatste `.bin` voor OTA), `GoogleScript/`, `docs/` (alle andere documenten, ook de overdracht voor een nieuw gesprek met Claude) en `old/`.

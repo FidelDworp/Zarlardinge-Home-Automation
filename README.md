@@ -38,7 +38,7 @@ Dit is de **overkoepelende repo**: hier begint wie het geheel wil begrijpen. Elk
 | Project | Repo |
 |---|---|
 | Ventilatie woning Maarten (PWM → 0–10 V) | [`HVAC_WONING`](https://github.com/FidelDworp/HVAC_WONING) |
-| Vakantiewoning Sjalay (Recht): verwarming, boiler, licht | [`SJALAY-YSERMONDE`](https://github.com/FidelDworp/SJALAY-YSERMONDE) |
+| Vakantiehuizen Sjalay (Recht) en Ysermonde (Nieuwpoort): verwarming, boiler, licht | [`VAKANTIEHUIZEN`](https://github.com/FidelDworp/VAKANTIEHUIZEN) |
 | Testsketches en proeven | [`ESP32C6_Experiments`](https://github.com/FidelDworp/ESP32C6_Experiments) |
 | 3D-ontwerpen (kapjes voor shield en RoomSense) | [`3D-design`](https://github.com/FidelDworp/3D-design) |
 
