@@ -10,7 +10,8 @@
   Gegevens: elke 5 s GET /api/poll/access1..3 (= /json van elke controller: m<zone>, l<zone>, au, lux, nt, lb).
   Welke zone bij welke controller hoort, volgt uit de l<zone>-keys in /json (geen vaste tabel nodig);
   voor een controller die offline is, toont de pagina de laatst gekende (of geplande) zones grijs.
-  Bediening: POST /api/set/accessN {z, v: 1|0, b} → /set_zone van de juiste controller.
+  Bediening: POST /api/set/accessN {z, v: 1|0, b} → /set_zone van de juiste controller (v=0 = zone uit tot de
+  override-tijd, ACCESS v0.3.10); {auto: 1} = controller terug naar AUTO.
   Dag/nacht: van ACCESS1 (luxsensor); anders van de eerste controller die online is.
   Oude links /access.html?id=N blijven werken: id kiest welke controller onderaan in het venster staat.
   Onderaan (zoals room/hvac/eco): Controller UI in een iframe, met knopjes 1/2/3 en een link naar een nieuw venster.
@@ -239,12 +240,10 @@ function dim(c, v) {
   if (!actief(c)) return;
   v = parseInt(v); stuur(eigenaar[c], v > 0 ? { z: c, v: 1, b: v } : { z: c, v: 0 });
 }
-// Terug naar AUTO: /set_zone v=0 zet die controller terug op AUTO (zone uit). Kies een brandende zone.
+// Terug naar AUTO: alle zones van die controller (ACCESS ≥ v0.3.10, server.js v2.16: {auto:1} → /set_zone?auto=1)
 function naarAuto(n) {
   const d = data[n]; if (!d || d.au) return;
-  const eigen = zonesUit(d); if (!eigen.length) return;
-  const c = eigen.find(c => (parseInt(d['l' + zl(c)]) || 0) > 0) || eigen[0];
-  stuur(n, { z: c, v: 0 });
+  stuur(n, { auto: 1 });
 }
 
 // Controller UI: knopjes 1/2/3; ?id=N (oude links) kiest de controller

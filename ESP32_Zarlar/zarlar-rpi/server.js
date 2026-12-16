@@ -1,7 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Zarlar Dashboard Server v2.15 — Raspberry Pi
+// Zarlar Dashboard Server v2.16 — Raspberry Pi
 // Node.js + Express — draait op poort 3000
 //
+// v2.16 (16 dec 2026): ACCESS ≥ v0.3.10: {auto:1} → /set_zone?auto=1 (v=0 zet de controller niet meer
+//   op AUTO maar houdt de zone uit tot de override-tijd; FiDel 16/12, keuze b).
 // v2.15 (9 dec 2026): B&B (room75) in Apple Home met APARTE toestellen (plugin matterbridge-zarlar ≥ v0.10)
 //   - ROOMS_APPLE: room75 "B&B" met apart: true; /api/rooms-apple geeft "apart" mee.
 //   - POST /api/set/roomNN {lamp: i, aan: 0|1} → lamp i (index zoals in /json t, strook = laatste)
@@ -954,15 +956,11 @@ app.post('/api/set/:controller', async (req, res) => {
   // ─── ACCESS-CONTROLLERS (v2.13) ────────────────────────────────────────────
   // {z: zonecode, v: 1 (manueel aan) | 0 (uit, terug naar AUTO), b: 0-100 (optioneel)}
   if (naam.startsWith('access')) {
-    // v2.14: {auto:1} → terug naar AUTO via een zone die uit is (v=0 zet de hele controller op AUTO)
+    // v2.16: {auto:1} → alle zones van deze controller terug naar AUTO (ACCESS ≥ v0.3.10)
     if (req.body && parseInt(req.body.auto) === 1) {
       try {
-        const j = await (await fetch(baseUrl + '/json', { timeout: 3000 })).json();
-        const codes = accessZones(j);
-        if (!codes.length) return res.status(409).json({ error: 'Geen zones op deze controller' });
-        const zc = codes.find(c => !(parseInt(j['l' + c.toLowerCase()]) > 0)) || codes[0];
-        const r = await fetch(`${baseUrl}/set_zone?z=${encodeURIComponent(zc)}&v=0`, { timeout: 3000 });
-        return res.status(r.ok ? 200 : r.status).json({ ok: r.ok, zone: zc });
+        const r = await fetch(`${baseUrl}/set_zone?auto=1`, { timeout: 3000 });
+        return res.status(r.ok ? 200 : r.status).json({ ok: r.ok });
       } catch(e) {
         return res.status(503).json({ error: 'ACCESS commando mislukt', detail: e.message });
       }

@@ -59,7 +59,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 
 | Controller | Adres | Repo | Versie (23/11) |
 |---|---|---|---|
-| RPi (portaal + Matter-bridge) | 192.168.0.50:3000 | deze repo, `ESP32_Zarlar/zarlar-rpi/` | server.js v2.15 (buitenlichten ACCESS1–3 en B&B in Apple Home, 9/12), matterbridge-zarlar v0.10 |
+| RPi (portaal + Matter-bridge) | 192.168.0.50:3000 | deze repo, `ESP32_Zarlar/zarlar-rpi/` | server.js v2.16 (buitenlichten ACCESS1–3 en B&B in Apple Home, 9/12), matterbridge-zarlar v0.10 |
 | Dashboard (matrix 16×16, logging) | 192.168.0.60 | deze repo, `ESP32_Zarlar/ESP32_C6_Zarlar_Dashboard_Matrix/` | v6.6 (wifi-herstel) |
 | HVAC | 192.168.0.70 | `ESP32C6_HVAC` | v2.2 (wifi-herstel, versie zichtbaar, OTA-herstart) |
 | ECO-boiler | 192.168.0.71 | `ESP32C6_ECO-boiler` | v2.1 (idem) |
