@@ -26,6 +26,7 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | ROOM Wasplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | 192.168.0.79 | Photon |
 | ROOM Eetplaats (testbord) | Eetplaats, op de bank aan de eettafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit. De echte ROOM Eetplaats draait nog op een Photon, in een wandkast op de westmuur | 192.168.0.80 | Test |
 | ROOM Zitplaats | In de tv-muur, links van de kachel | Muurspots en de RGB-strips achter de tv, met relais, en de sensoren van de zitplaats. Wordt vervangen door PowerPixels met de nieuwe controller | 192.168.0.81 | Photon |
+| R8-ACCESS | In mijn slaapkamer | Buitenlicht met bewegingsmelders, muren zuid en west, ook het terraslicht. Geeft de toestand van de muren door aan het Dashboard. Wordt vervangen door ACCESS1 | via de cloud | Photon |
 | ACCESS1 | Komt in de houten wand op de westmuur, achter de zithoek van de dressing, in de plaats van R8-ACCESS | Buitenlicht met bewegingsmelders, muren zuid en west. Nu doet de Photon R8-ACCESS in de slaapkamer dat | 192.168.0.82 | Gepland |
 | ACCESS2 | Noordwesthoek van de B&B | Buitenlicht met bewegingsmelder, muur noord | 192.168.0.83 | Gepland |
 | ACCESS3 | Kast boven de ingangsdeur van de B&B | Buitenlicht met bewegingsmelders, muur oost | 192.168.0.84 | Draait |
