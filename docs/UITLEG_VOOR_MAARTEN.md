@@ -15,24 +15,26 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | Telenet-modem | Kastje in jouw inkomhal (WONing) | Internet en Wi-Fi voor WONing en SCHuur samen | 192.168.0.1 | Draait |
 | Raspberry Pi (RPi) | Zitplaats | De Portal (webpagina’s), de Apple Home-bridge en de energiebeslissingen | 192.168.0.50 (Portal op :3000) | Draait |
 | Dashboard | Zitplaats | Bord van 16 × 16 lampjes: één rij per controller. Logt alles elke 5 minuten in Google Sheets | 192.168.0.60 | Draait |
-| HVAC | Mijn slaapkamer, op een testbord | Verwarmingskringen en ventilatie. De echte verwarming stuurt nog de oude Photon S-HVAC | 192.168.0.70 | Test |
 | S-HVAC | Nog in te vullen | Stuurt nog de echte verwarming, en kiest of de ECO-warmte naar de SCHuur of de WONing gaat. Wordt vervangen door HVAC | via de cloud (later 192.168.0.70) | Photon |
 | S-OUTSIDE | Nog in te vullen | Meet het zonlicht (lux) en zegt aan alle Photon-rooms of het dag of nacht is | via de cloud (192.168.0.72 gereserveerd) | Photon |
+| HVAC | Mijn slaapkamer, op een testbord | Verwarmingskringen en ventilatie. De echte verwarming stuurt nog de oude Photon S-HVAC | 192.168.0.70 | Test |
 | ECO-boiler | Mijn slaapkamer, op een bordje | Zonneboiler van 490 liter: pomp van de zonnecollector en warmte in de boiler | 192.168.0.71 | Draait |
 | Smart Energy | Mijn slaapkamer, op een bordje | Zonnepanelen, net, stroomprijs en het laden van de Tesla. Meet nog in simulatie | 192.168.0.73 | Test |
 | Tesla-bridge | Wasplaats, naast de lader | Praat via Bluetooth met de Tesla, op bevel van Smart Energy | wisselt; vind hem als tesla-key-esp32.local | Draait |
-| ROOM B&B | Kast boven de ingangsdeur van de B&B | Licht, verwarmingsvraag, ventilatie en sensoren van de B&B | 192.168.0.75 | Draait |
 | R2-BADK | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer | Licht en sensoren van de badkamer. Bedient ook de leeslampjes boven ons bed, de pixelstrips rond de slaapkamer, de strips onder het bed en de PixelMatrixes in de westplint | via de cloud (later 192.168.0.76) | Photon |
 | R3-INKOM | Wandkast op de oostmuur, bovenaan de trap bij de dressing | Licht en sensoren van de inkom: de spanlampen van de inkom, de RGB-strips onder de traptreden, de spanlampen van de dressing, de infrarood-lichtsluis die de kleerkasten beveiligt, en de elektrische weerstand van de ECO-boiler (nog niet geactiveerd) | via de cloud (later 192.168.0.77) | Photon |
 | R4-KEUK | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de keuken | via de cloud (later 192.168.0.78) | Photon |
 | R5-WASPL | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | via de cloud (later 192.168.0.79) | Photon |
 | R6-EETPL | Wandkast op de westmuur | Licht en sensoren van de eetplaats | via de cloud (later 192.168.0.80) | Photon |
-| ROOM Eetplaats (testbord) | Eetplaats, op de bank aan de eettafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit. De echte Eetplaats-controller is nog de Photon R6-EETPL | 192.168.0.80 | Test |
 | R7-ZITPL | In de tv-muur, links van de kachel | Muurspots en de RGB-strips achter de tv, met relais, en de sensoren van de zitplaats. Wordt vervangen door PowerPixels met de nieuwe controller | via de cloud (later 192.168.0.81) | Photon |
+| ROOM B&B | Kast boven de ingangsdeur van de B&B | Licht, verwarmingsvraag, ventilatie en sensoren van de B&B | 192.168.0.75 | Draait |
+| ROOM Eetplaats (testbord) | Eetplaats, op de bank aan de eettafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit. De echte Eetplaats-controller is nog de Photon R6-EETPL | 192.168.0.80 | Test |
 | R8-ACCESS | In mijn slaapkamer | Buitenlicht met bewegingsmelders, muren zuid en west, ook het terraslicht. Geeft de toestand van de muren door aan het Dashboard. Wordt vervangen door ACCESS1 | via de cloud | Photon |
 | ACCESS1 | Komt in de houten wand op de westmuur, achter de zithoek van de dressing, in de plaats van R8-ACCESS | Buitenlicht met bewegingsmelders, muren zuid en west. Nu doet de Photon R8-ACCESS in de slaapkamer dat | 192.168.0.82 | Gepland |
 | ACCESS2 | Noordwesthoek van de B&B | Buitenlicht met bewegingsmelder, muur noord | 192.168.0.83 | Gepland |
 | ACCESS3 | Kast boven de ingangsdeur van de B&B | Buitenlicht met bewegingsmelders, muur oost | 192.168.0.84 | Draait |
+
+In het Claude Doc zijn de rijen van de oude Photons roze en die van de nieuwe ESP32-controllers groen; hier zie je het aan de kolom Stand. Per groep (systemen, kamers, buitenlicht) staat eerst de Photon en daarna de ESP32 die hem vervangt.
 
 **Draait** = werkt echt. **Test** = werkt, maar nog in een testopstelling. **Gepland** = nog te bouwen of te plaatsen. **Photon** = draait nog op de oude controller en wordt vervangen door een ESP32-C6.
 
