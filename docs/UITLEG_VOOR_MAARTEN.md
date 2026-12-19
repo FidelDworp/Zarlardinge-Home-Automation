@@ -24,7 +24,7 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | ROOM Inkom | Wandkast op de oostmuur, bovenaan de trap bij de dressing | Licht en sensoren van de inkom: de spanlampen van de inkom, de RGB-strips onder de traptreden, de spanlampen van de dressing, de infrarood-lichtsluis die de kleerkasten beveiligt, en de elektrische weerstand van de ECO-boiler (nog niet geactiveerd) | 192.168.0.77 | Photon |
 | ROOM Keuken | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de keuken | 192.168.0.78 | Photon |
 | ROOM Wasplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | 192.168.0.79 | Photon |
-| ROOM Eetplaats (testbord) | Eetplaats, op tafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit | 192.168.0.80 | Test |
+| ROOM Eetplaats (testbord) | Eetplaats, op de bank aan de eettafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit. De echte ROOM Eetplaats draait nog op een Photon, in een wandkast op de westmuur | 192.168.0.80 | Test |
 | ROOM Zitplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de zitplaats | 192.168.0.81 | Photon |
 | ACCESS1 | Nog te bepalen | Buitenlicht met bewegingsmelders, muren zuid en west. Nu doet de Photon R8-ACCESS in de slaapkamer dat | 192.168.0.82 | Gepland |
 | ACCESS2 | Noordwesthoek van de B&B | Buitenlicht met bewegingsmelder, muur noord | 192.168.0.83 | Gepland |
@@ -335,7 +335,7 @@ Alles in detail, met het schema en de foto’s: [BANDB](https://github.com/Fidel
 | Keuken | 192.168.0.78 | Wandkast in de bureau/dressing, westmuur |
 | Wasplaats | 192.168.0.79 | Zelfde wandkast als de keuken |
 | Zitplaats | 192.168.0.81 | Zelfde wandkast als de keuken |
-| Eetplaats (testbord) | 192.168.0.80 | Op de tafel in de eetplaats; al op ESP32-C6, met alle sensoren om nieuwe versies te testen |
+| Eetplaats (testbord) | 192.168.0.80 | Op de bank aan de eettafel; al op ESP32-C6, met alle sensoren om nieuwe versies te testen. De echte Eetplaats-controller is nog een Photon, in een wandkast op de westmuur |
 
 Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de B&B. Welke lampen en sensoren er per kamer aan hangen, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md).
 
@@ -581,7 +581,7 @@ Je mag elke AI gebruiken om sketches te begrijpen of aan te passen. Wat telt, is
 - [ ] **B&B afwerken:** weerstand voor de ledstrip onder de mat, de 5 V nameten onder last, beslissen over de douche en het leeslampje in de mansarde.
 - [ ] **Buitenlicht ACCESS3 herstellen** (N2 en E1), samen, met de ladder.
 - [ ] **ACCESS1 plaatsen** en de Photon R8-ACCESS uitzetten; **ACCESS2 bouwen**.
-- [ ] **De andere kamers ombouwen** van Photon naar ESP32-C6: Badkamer, Inkom, Keuken, Wasplaats, Zitplaats.
+- [ ] **De andere kamers ombouwen** van Photon naar ESP32-C6: Badkamer, Inkom, Keuken, Wasplaats, Zitplaats en Eetplaats.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
 - [ ] **Noodkaarten per kast**, reserveonderdelen en een lijst van de accounts (zonder wachtwoorden), zoals in het [overnameplan](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md).
