@@ -10,6 +10,7 @@ Dit is de **overkoepelende repo**: hier begint wie het geheel wil begrijpen. Elk
 
 | Ik wil… | Lees |
 |---|---|
+| **Maarten: de SCHuur in één overzicht** (toestellen, licht zonder domotica, brandveiligheid, eerste hulp) | [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) (Claude Doc, work in progress) |
 | Het geheel begrijpen in 10 minuten | [`docs/ARCHITECTUUR.md`](docs/ARCHITECTUUR.md) |
 | Leren hoe het werkt en zelf beginnen (voor Maarten) | [`docs/UITLEG_VOOR_MAARTEN.md`](docs/UITLEG_VOOR_MAARTEN.md) |
 | Netwerken thuis, Sjalay en Ysermonde: adressen, DHCP of vast IP, een eigen router voor de woning, problemen oplossen (voor Maarten) | [`docs/NETWERK_VOOR_BEGINNERS.md`](docs/NETWERK_VOOR_BEGINNERS.md) (ook als [PDF](docs/Netwerkbeheer_voor_beginners.pdf)) |

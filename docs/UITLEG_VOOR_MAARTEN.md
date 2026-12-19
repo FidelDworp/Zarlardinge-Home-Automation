@@ -1,6 +1,8 @@
 # Thuisautomatisering in Zarlardinge — uitleg voor Maarten
 
-*Voor Maarten, van papa (FiDel) — 6 november 2026 (bijgewerkt: Google Home, Tailscale, waarom nog geen Home Assistant)*
+*Voor Maarten, van papa (FiDel) — 6 november 2026 (bijgewerkt 19 december 2026: MacBook en Terminal-oefeningen)*
+
+> **Begin hier:** [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) is het overzicht van de SCHuur: welke toestellen er zijn en waar, hoe je een lamp zonder domotica aanzet, brandveiligheid, eerste hulp per kast en wat nog moet gebeuren. **Dit document** is het leerdeel: hoe het werkt en hoe je zelf begint.
 
 Je hebt de ventilatietest gezien: een klein bordje met wifi, een schuifbalk op je gsm, en de ventilatie draait sneller of trager. Dat is precies hoe het hele systeem in de schuur werkt, alleen met meer van die bordjes. Dit document legt uit hoe het in elkaar zit en hoe je zelf kunt beginnen. Je hoeft niets te kennen om te starten.
 
@@ -74,37 +76,7 @@ De woning en de schuur delen **één wifi-netwerk** achter dezelfde **Telenet-ro
 
 **Afspraak:** de adressen hieronder (192.168.0.50 tot .84) zijn **voor de schuur gereserveerd**. Geef je eigen toestellen geen vast adres in dat bereik; laat ze een adres van de router krijgen (DHCP) of spreek een eigen reeks af met papa.
 
-Veel toestellen draaien nog in een **testopstelling**: op bordjes in papa's slaapkamer of in de zitplaats, nog niet op hun definitieve plaats. Ze werken wel echt en worden gelogd.
-
-**Actief (nog in testopstelling)**
-
-| IP-adres | Toestel | Wat | Waar nu |
-|---|---|---|---|
-| 192.168.0.50 | **RPi** (`:3000` = portaal) | Webpagina's, Matter-bridge (Apple Home), energiebeslissingen | Zitplaats |
-| 192.168.0.60 | **Dashboard** | 16×16 lampjesbord, logt elke 5 min naar Google Sheets | Zitplaats |
-| 192.168.0.70 | **HVAC** | Verwarmingskringen en ventilatie | Slaapkamer, bord met sensoren en relais |
-| 192.168.0.71 | **ECO-boiler** | Zonneboiler 490 L | Slaapkamer, op een bordje |
-| 192.168.0.73 | **Smart Energy** | Zonnepanelen, net, stroomprijs, Tesla | Slaapkamer, op een bordje |
-| 192.168.0.80 | ROOM **Eetplaats** (room80) | Experimenteerbord: een kamer met alle sensoren | Eetplaats, op tafel (tot de testen klaar zijn) |
-| 192.168.0.134 (kan wijzigen; vind hem op naam: `tesla-key-esp32.local`) | **Tesla bridge** | Aparte ESP32 die via Bluetooth met de Tesla Model 3 praat (laadstatus, laden sturen); gekoppeld met Smart Energy `.73` | Wasplaats, naast de parking en de lader van de Tesla |
-
-**Gepland, in volgorde van ombouw** (draaien nu nog op de oude **Photon**-controllers)
-
-| IP-adres | Toestel | Wat |
-|---|---|---|
-| 192.168.0.75 | ROOM **B&B** | Eerste ombouw, op basis van de room80-controller en -sketch |
-| 192.168.0.76 | ROOM **Badkamer** | Kamer |
-| 192.168.0.77 | ROOM **Inkom** | Kamer |
-| 192.168.0.78 | ROOM **Keuken** | Kamer |
-| 192.168.0.79 | ROOM **Wasplaats** | Kamer |
-| 192.168.0.81 | ROOM **Zitplaats** | Kamer |
-| 192.168.0.82 | **ACCESS1** | Nog te ontwerpen: buitenlichten met PIR, muren zuid en west (vandaag doet een Photon in de slaapkamer dat) |
-| 192.168.0.83 | **ACCESS2** | Nog te ontwerpen, in de B&B: buitenlicht met PIR, muur **noord** |
-| 192.168.0.84 | **ACCESS3** | Nog te ontwerpen, in de B&B: buitenlicht met PIR, muur **oost** |
-
-ACCESS1, 2 en 3 horen samen (zelfde sketch) en hebben daarom drie opeenvolgende adressen.
-
-*Alleen een idee:* **OUTSIDE** (`192.168.0.72`, gereserveerd): alle buitenmetingen op één plaats, waaronder zonlicht in lux. Niet dringend; licht meten kan nu al in elke kamer.
+Welk toestel op welk adres zit, waar het hangt en of het al echt draait of nog in test staat: zie de tabel "In het kort" in [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu). De technische lijst staat in [ARCHITECTUUR §3](ARCHITECTUUR.md).
 
 ## 3. Alles bedienen vanuit Google Home
 
@@ -243,9 +215,9 @@ Voor je ventilatie: board **ESP32 Dev Module**, en de updatepagina is `http://pw
 
 Op de **Raspberry Pi** gaat het anders: daar haalt een klein script (`update.sh`) de nieuwste versie van GitHub. Alles in detail, ook voor de RPi: [`DEPLOY.md`](DEPLOY.md).
 
-## 8. Werken op Windows, een Chromebook of Android
+## 8. Werken op een Mac, Windows, een Chromebook of Android
 
-Papa werkt op een Mac, jij op een pc, een Chromebook (Chrome) en een Android-gsm. Bijna alles werkt overal, maar soms net anders.
+Papa werkt op een Mac. Jij hebt nu ook een **MacBook**, naast je pc, een Chromebook (Chrome) en een Android-gsm. Op de MacBook kun je alles precies zoals papa. Bijna alles werkt overal, maar soms net anders.
 
 ### Wat overal hetzelfde is
 
@@ -266,7 +238,7 @@ ssh -t fidel@192.168.0.50 'bash ~/update.sh'
 
 | Toestel | Waar vind je een terminal? | `ssh` | `git` |
 |---|---|---|---|
-| **Mac** (papa) | app *Terminal* | ingebouwd | ingebouwd |
+| **Mac** (papa en jij) | app *Terminal* (Cmd + spatie, typ "Terminal") | ingebouwd | ingebouwd (de eerste keer vraagt de Mac om de *Command Line Tools* te installeren: zeg ja) |
 | **Windows-pc** | app *Terminal* of *PowerShell* (Startmenu → typ "Terminal") | ingebouwd in Windows 10/11 | eerst *Git for Windows* installeren (git-scm.com); dat geeft ook *Git Bash* |
 | **Chromebook** | *Instellingen → Over ChromeOS → Ontwikkelaars → Linux-ontwikkelomgeving* aanzetten; daarna de app *Terminal* | in Linux: `sudo apt install openssh-client` | in Linux: `sudo apt install git` |
 | **Android** | een app, bv. *Termux* (volledige terminal) of *Termius* / *JuiceSSH* (alleen ssh, eenvoudiger) | via de app | in Termux: `pkg install git` |
@@ -277,15 +249,70 @@ ssh -t fidel@192.168.0.50 'bash ~/update.sh'
 - **Paden:** op de Mac is je eigen map `~` (bv. `~/Downloads`), op Windows `C:\Users\Maarten\Downloads`.
 - De scripts `update.sh` en `deploy.sh` horen bij de RPi en de Mac van papa: die heb jij niet nodig.
 
+### Oefeningen in de Terminal (op je MacBook)
+
+Samen met een AI is de Terminal een superkracht: je vraagt Gemini wat je wilt, krijgt een commando, laat het uitleggen en ziet meteen het resultaat. Met **Ctrl + C** stop je altijd een commando dat blijft lopen. De oefeningen 2 tot 4 werken thuis, op hetzelfde netwerk als de schuur.
+
+**1. Rondkijken.** Typ ze een voor een en vraag Gemini wat ze doen.
+
+```
+pwd
+ls
+cd ~/Downloads
+ls -l
+cd ~
+```
+
+**2. Leeft de zonneboiler?** Elke regel is een antwoord van de controller, met de tijd in milliseconden.
+
+```
+ping 192.168.0.71
+```
+
+**3. De gegevens van een controller lezen.** Dit haalt dezelfde `/json` op die het Dashboard elke 5 minuten ophaalt.
+
+```
+curl http://192.168.0.71/json
+```
+
+Plak het resultaat in Gemini en vraag: "Dit komt van de controller van een zonneboiler. Wat zou elke waarde kunnen betekenen?" Vergelijk daarna met de README van [`ESP32C6_ECO-boiler`](https://github.com/FidelDworp/ESP32C6_ECO-boiler).
+
+**4. Live meekijken.** Elke 10 seconden opnieuw, tot je Ctrl + C drukt.
+
+```
+while true; do date; curl -s http://192.168.0.71/json; echo; sleep 10; done
+```
+
+Vraag Gemini daarna: "Pas dit aan zodat het elke minuut alleen de tijd en één waarde naar een bestand schrijft." Zo heb je in drie regels je eigen logboek.
+
+**5. Een repo op je eigen Mac.**
+
+```
+cd ~
+git clone https://github.com/FidelDworp/ESP32C6_ROOMS.git
+cd ESP32C6_ROOMS
+grep -rn "SCD41" docs
+```
+
+`grep` zoekt in een paar seconden door alle documenten; vervang `SCD41` door elk woord dat je wilt. Met `git pull` haal je later de nieuwste versie op.
+
+**6. De Raspberry Pi van binnen** (samen met papa). Met `ssh` werk je op de RPi alsof je ervoor zit. Kijk rond met `uptime` (hoe lang draait hij al?) en `df -h` (hoeveel plaats is er nog?).
+
+**Spelregels met AI in de Terminal**
+- **Begrijp eerst, voer dan uit.** Vraag altijd: "Wat doet dit commando precies?"
+- **Kijken mag altijd** (`ls`, `cat`, `ping`, `curl`, `grep`). Voorzichtig met wat iets wist of verandert: `rm`, `sudo`, of `/settings` en `/update` op een controller van de schuur.
+- **Twijfel?** Stuur papa het commando eerst.
+
 ### Sketches compileren en uploaden
 
 | Toestel | Arduino IDE | Uploaden naar een ESP32 |
 |---|---|---|
+| **MacBook** | Arduino IDE 2 voor macOS: werkt volledig, net zoals bij papa | via USB of via `/update` |
 | **Windows-pc** | Arduino IDE 2 voor Windows: werkt volledig | via USB (soms eerst een USB-stuurprogramma installeren, bv. "CP210x" voor het bordje van je ventilatie) of via `/update` |
 | **Chromebook** | de *Arduino Cloud Editor* in Chrome kan compileren voor een ESP32, maar **niet uploaden** naar een ESP32 | gebruik de `.bin` uit `bin/` en `/update` (manier A), of installeer de Arduino IDE in de Linux-omgeving (gevorderd) |
 | **Android** | geen | alleen via `/update` met een `.bin` |
 
-**Kort:** om zelf te programmeren gebruik je best de **Windows-pc**. Om een nieuwe versie op een controller te zetten, volstaat elk toestel met een browser.
+**Kort:** om zelf te programmeren gebruik je best je **MacBook** (of de Windows-pc). Om een nieuwe versie op een controller te zetten, volstaat elk toestel met een browser.
 
 ## 9. Hulp van AI: Gemini of Claude
 
@@ -335,7 +362,8 @@ Je mag elke AI gebruiken om sketches te begrijpen of aan te passen. Wat telt, is
 
 | Wat | Waar |
 |---|---|
-| Overzicht van alles | [`Zarlardinge-Home-Automation`](https://github.com/FidelDworp/Zarlardinge-Home-Automation) (deze repo) |
+| **De SCHuur in één overzicht (begin hier)** | [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) |
+| Overzicht van alle repo's | [`Zarlardinge-Home-Automation`](https://github.com/FidelDworp/Zarlardinge-Home-Automation) (deze repo) |
 | Hoe het geheel in elkaar zit | [`docs/ARCHITECTUUR.md`](ARCHITECTUUR.md) |
 | Software op een toestel zetten | [`docs/DEPLOY.md`](DEPLOY.md) |
 | Al mijn repo's | [github.com/FidelDworp](https://github.com/FidelDworp) |
