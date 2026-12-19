@@ -53,6 +53,12 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 6. **Eenheden in `/json` gelijk over alle controllers** (heap in KB, zoals ROOM); bij een nieuwe sketch nakijken.
 7. **DC-stijgleidingen: zwart = +, groen-geel = − (min), niet de aarding** (restkabel zonnepanelen, 6 mm²). Bij elke kast zichtbare stukken rood/zwart maken en groen-geel labelen "DC − (min), GEEN aarding". Verdeling en afspraak: [ARCHITECTUUR §5](ARCHITECTUUR.md#dc-verdeling-in-de-schuur-5-v-12-v-24-v).
 
+### Documentatie voor Maarten (afspraak 19/12/2026)
+
+- **Eén document voor Maarten:** het Claude Doc [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) is de **originele versie**. [`UITLEG_VOOR_MAARTEN.md`](UITLEG_VOOR_MAARTEN.md) is er een markdown-kopie van.
+- **Na elke wijziging in het doc** de kopie bijwerken: het doc exporteren naar markdown, de beeldplaatshouders vervangen door echte links (schakelaartjes in `docs/fotos/`, B&B-foto's uit `ESP32C6_ROOMS/docs/fotos/`) en pushen. Nooit alleen de kopie aanpassen.
+- Technische documenten (voor FiDel en AI) blijven in hun eigen repo.
+
 ## 2. Het systeem in het kort
 
 **Eén netwerk** achter de Telenet-router: woning en schuur zien elkaar rechtstreeks. Geen DHCP-reservering mogelijk: vaste IP's staan in de controller zelf. Bereik **.50–.84 is voor de schuur**.
