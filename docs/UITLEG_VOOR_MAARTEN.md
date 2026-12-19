@@ -1,10 +1,8 @@
 # SCHuur: hoe ze slim werkt
 
-*Van papa (Filip, FiDel) — bijgewerkt 19 december 2026.*
+*Van papa (Filip, FiDel). Dit is een kopie in de repo van het Claude Doc [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu). Het doc is de originele versie; deze kopie wordt bijgewerkt als het doc verandert.*
 
-*Dit is een kopie in de repo van het Claude Doc [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu). Het doc is de originele versie; deze kopie wordt bijgewerkt als het doc verandert.*
-
-> **Work in progress.** De SCHuur is nog lang niet af. Veel toestellen draaien nog in een testopstelling of op de oude Photon-controllers. Ik werk dit document bij telkens als er iets verandert.
+> **Work in progress.** De SCHuur is nog lang niet af. Veel toestellen draaien nog in een testopstelling of op de oude Photon-controllers. Ik werk dit document bij telkens als er iets verandert. Ik maak het voor jou en mama (Mireille), zodat het systeem onderhoudbaar blijft, ook als ik er niet meer zelf aan kan werken.
 
 Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toestellen er zijn, waar ze zitten, waarom ik het zo gebouwd heb, en wat je doet als er iets hapert. Je hoeft niets van domotica te kennen om het te lezen. De technische details staan in mijn repo’s op GitHub; de links vind je onderaan.
 
@@ -169,6 +167,50 @@ Je hoort vaak: “koop een Raspberry Pi 5 en installeer Home Assistant”. Dat i
 - **Geen tweede systeem om te onderhouden.** Home Assistant is een volledig apart systeem met eigen updates en back-ups. En om in Google Home te komen, heeft het zelf ook weer een Matter-bridge nodig.
 - **Kostprijs.** Een RPi 5 met voeding, behuizing en SSD kost al gauw 200 à 250 euro. Voor een Matter-bridge volstaat een RPi 3B+.
 - **Doorgroeien kan altijd.** Wil je later veel toestellen van andere merken combineren, of camera’s, dan kijken we samen opnieuw.
+
+## De webpagina’s: alle links
+
+Elk toestel heeft een eigen webpagina. Je hebt geen app nodig: een browser op je gsm, MacBook of Chromebook volstaat. Thuis werken alle links hieronder meteen. Van buitenaf gaat het via Tailscale (zie Bediening), en de Portal vraagt dan een login.
+
+### De Portal op de Raspberry Pi: alles samen
+
+Begin hier. De Portal haalt de gegevens van alle controllers op en toont ze samen.
+
+| Pagina | Link | Wat je ziet |
+| --- | --- | --- |
+| Startpagina | <http://192.168.0.50:3000> | Overzicht van alle controllers, met een tegel per systeem en per kamer |
+| Verwarming (HVAC) | [/hvac.html](http://192.168.0.50:3000/hvac.html) | Kringen, pompen, ventilatie |
+| Zonneboiler (ECO) | [/eco.html](http://192.168.0.50:3000/eco.html) | Temperaturen in de boiler, collector, pomp |
+| Energie en stroomprijs | [/epex-grafiek.html](http://192.168.0.50:3000/epex-grafiek.html) | Stroomprijzen voor 48 uur, zon, net en de kost per dag |
+| Energie-matrix | [/12x4\_matrix.html](http://192.168.0.50:3000/12x4_matrix.html) | Het lampjesbord van Smart Energy, op je scherm |
+| Verlichting | [/verlichting.html](http://192.168.0.50:3000/verlichting.html) | Alle lampen van de kamers samen |
+| Buitenlicht (ACCESS) | [/access.html](http://192.168.0.50:3000/access.html) | De buitenlichten en bewegingsmelders per muur |
+| Een kamer | via een tegel op de startpagina | Temperatuur, vocht, CO2, lampen van die kamer |
+| Dashboard-matrix | [/matrix.html](http://192.168.0.50:3000/matrix.html) | Het 16 × 16 lampjesbord, op je scherm |
+| Matter-bridge | <http://192.168.0.50:8283> | De koppeling met Apple Home en Google Home: koppelcode, gekoppelde apps, log |
+
+### De pagina van elke controller: rechtstreeks
+
+Werkt de Portal niet, dan open je de controller zelf. Elke controller heeft dezelfde soort pagina’s:
+
+- **`/`** de gewone pagina, om te kijken en te bedienen;
+- **`/settings`** de instellingen (alleen aanpassen als je weet wat je doet);
+- **`/json`** alle meetwaarden als tekst (zie de Terminal-oefeningen);
+- **`/update`** een nieuwe versie opladen.
+
+| Controller | Gewone pagina | Extra |
+| --- | --- | --- |
+| Dashboard | <http://192.168.0.60> |  |
+| HVAC | <http://192.168.0.70> | [/settings](http://192.168.0.70/settings) |
+| ECO-boiler | <http://192.168.0.71> | [/charts](http://192.168.0.71/charts): grafieken van het laatste uur |
+| Smart Energy | <http://192.168.0.73> | [/tesla](http://192.168.0.73/tesla): de Tesla laden of stoppen |
+| ROOM B&B | <http://192.168.0.75> | [/advanced](http://192.168.0.75/advanced): alle lampen, verwarming en ventilatie in detail |
+| ROOM Eetplaats (testbord) | <http://192.168.0.80> of [eetplaats.local](http://eetplaats.local) | [/advanced](http://192.168.0.80/advanced) |
+| ACCESS3 (buitenlicht oost) | <http://192.168.0.84> |  |
+
+De andere kamers (.76 tot .79 en .81) en ACCESS1 en 2 krijgen hun pagina zodra ze op een ESP32-C6 draaien. Tot dan zie je ze alleen op de Portal.
+
+**Tip:** zet de Portal en de pagina van de B&B als bladwijzer op je gsm, of als icoon op je startscherm.
 
 ## De systemen, één per één
 
