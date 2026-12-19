@@ -16,6 +16,8 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | Raspberry Pi (RPi) | Zitplaats | De Portal (webpagina’s), de Apple Home-bridge en de energiebeslissingen | 192.168.0.50 (Portal op :3000) | Draait |
 | Dashboard | Zitplaats | Bord van 16 × 16 lampjes: één rij per controller. Logt alles elke 5 minuten in Google Sheets | 192.168.0.60 | Draait |
 | HVAC | Mijn slaapkamer, op een testbord | Verwarmingskringen en ventilatie. De echte verwarming stuurt nog de oude Photon S-HVAC | 192.168.0.70 | Test |
+| S-HVAC | Nog in te vullen | Stuurt nog de echte verwarming, en kiest of de ECO-warmte naar de SCHuur of de WONing gaat. Wordt vervangen door HVAC | via de cloud (later 192.168.0.70) | Photon |
+| S-OUTSIDE | Nog in te vullen | Meet het zonlicht (lux) en zegt aan alle Photon-rooms of het dag of nacht is | via de cloud (192.168.0.72 gereserveerd) | Photon |
 | ECO-boiler | Mijn slaapkamer, op een bordje | Zonneboiler van 490 liter: pomp van de zonnecollector en warmte in de boiler | 192.168.0.71 | Draait |
 | Smart Energy | Mijn slaapkamer, op een bordje | Zonnepanelen, net, stroomprijs en het laden van de Tesla. Meet nog in simulatie | 192.168.0.73 | Test |
 | Tesla-bridge | Wasplaats, naast de lader | Praat via Bluetooth met de Tesla, op bevel van Smart Energy | wisselt; vind hem als tesla-key-esp32.local | Draait |
