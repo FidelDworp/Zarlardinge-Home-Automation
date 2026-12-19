@@ -25,7 +25,7 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | ROOM Keuken | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de keuken | 192.168.0.78 | Photon |
 | ROOM Wasplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | 192.168.0.79 | Photon |
 | ROOM Eetplaats (testbord) | Eetplaats, op de bank aan de eettafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit. De echte ROOM Eetplaats draait nog op een Photon, in een wandkast op de westmuur | 192.168.0.80 | Test |
-| ROOM Zitplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de zitplaats | 192.168.0.81 | Photon |
+| ROOM Zitplaats | In de tv-muur, links van de kachel | Muurspots en de RGB-strips achter de tv, met relais, en de sensoren van de zitplaats. Wordt vervangen door PowerPixels met de nieuwe controller | 192.168.0.81 | Photon |
 | ACCESS1 | Nog te bepalen | Buitenlicht met bewegingsmelders, muren zuid en west. Nu doet de Photon R8-ACCESS in de slaapkamer dat | 192.168.0.82 | Gepland |
 | ACCESS2 | Noordwesthoek van de B&B | Buitenlicht met bewegingsmelder, muur noord | 192.168.0.83 | Gepland |
 | ACCESS3 | Kast boven de ingangsdeur van de B&B | Buitenlicht met bewegingsmelders, muur oost | 192.168.0.84 | Draait |
@@ -334,7 +334,7 @@ Alles in detail, met het schema en de foto’s: [BANDB](https://github.com/Fidel
 | Inkom | 192.168.0.77 | Wandkast op de oostmuur, bovenaan de trap bij de dressing |
 | Keuken | 192.168.0.78 | Wandkast in de bureau/dressing, westmuur |
 | Wasplaats | 192.168.0.79 | Zelfde wandkast als de keuken |
-| Zitplaats | 192.168.0.81 | Zelfde wandkast als de keuken |
+| Zitplaats | 192.168.0.81 | In de tv-muur, links van de kachel. Stuurt de muurspots en de RGB-strips achter de tv nog met relais; dat worden PowerPixels met de nieuwe controller |
 | Eetplaats (testbord) | 192.168.0.80 | Op de bank aan de eettafel; al op ESP32-C6, met alle sensoren om nieuwe versies te testen. De echte Eetplaats-controller is nog een Photon, in een wandkast op de westmuur |
 
 Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de B&B. Welke lampen en sensoren er per kamer aan hangen, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md).
