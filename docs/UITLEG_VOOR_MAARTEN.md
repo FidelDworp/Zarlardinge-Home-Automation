@@ -20,7 +20,7 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | Smart Energy | Mijn slaapkamer, op een bordje | Zonnepanelen, net, stroomprijs en het laden van de Tesla. Meet nog in simulatie | 192.168.0.73 | Test |
 | Tesla-bridge | Wasplaats, naast de lader | Praat via Bluetooth met de Tesla, op bevel van Smart Energy | wisselt; vind hem als tesla-key-esp32.local | Draait |
 | ROOM B&B | Kast boven de ingangsdeur van de B&B | Licht, verwarmingsvraag, ventilatie en sensoren van de B&B | 192.168.0.75 | Draait |
-| ROOM Badkamer | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer | Licht en sensoren van de badkamer | 192.168.0.76 | Photon |
+| ROOM Badkamer | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer | Licht en sensoren van de badkamer. Bedient ook de leeslampjes boven ons bed, de pixelstrips rond de slaapkamer, de strips onder het bed en de PixelMatrixes in de westplint | 192.168.0.76 | Photon |
 | ROOM Inkom | Wandkast op de oostmuur, bovenaan de trap bij de dressing | Licht en sensoren van de inkom | 192.168.0.77 | Photon |
 | ROOM Keuken | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de keuken | 192.168.0.78 | Photon |
 | ROOM Wasplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | 192.168.0.79 | Photon |
