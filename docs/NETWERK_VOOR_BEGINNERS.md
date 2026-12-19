@@ -196,7 +196,7 @@ Die blijven verbonden met de **wifi van de Telenet-modem**. Zet die wifi dus **n
 Twee twijfelgevallen, die beslissen we samen:
 
 - **Jouw ventilatiecontroller** (`pwmtest.local`): wil je hem later in het Dashboard of in Google Home via mijn bridge, laat hem dan op mijn netwerk (een vast adres tussen `.85` en `.99`, eerst afspreken).
-- **Een Google-hub** (Nest Mini, Nest Hub): wil je mijn Matter-bridge gebruiken (zie [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md) §3), dan moet de hub op mijn netwerk. Met een eigen RPi (optie B) mag alles op jouw netwerk.
+- **Een Google-hub** (Nest Mini, Nest Hub): wil je mijn Matter-bridge gebruiken (zie [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md), "Bediening"), dan moet de hub op mijn netwerk. Met een eigen RPi (optie B) mag alles op jouw netwerk.
 
 ### 6.6 Wat werkt over de grens, en wat niet?
 
@@ -233,7 +233,7 @@ Die heb je na deze stap bijna nooit meer nodig. Toch moet iemand er in nood aan 
 
 | Wat | Waar |
 |---|---|
-| Alle vaste adressen thuis | [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md) §2 |
+| Alle vaste adressen thuis | [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md), "In het kort" |
 | Instellingen per vakantiehuis | repo **VAKANTIEHUIZEN** → `README.md` (tabel), `docs/SJALAY.md`, `docs/YSERMONDE.md` |
 | Controller vervangen | `docs/CONTROLLER_VERVANGEN.md` in **ESP32C6_ROOMS** en in **VAKANTIEHUIZEN** |
 | Routers | Mijn Telenet / Telenet-app (thuis, Ysermonde), `http://192.168.50.1/` (Sjalay) |

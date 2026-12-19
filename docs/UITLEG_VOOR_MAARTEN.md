@@ -1,259 +1,408 @@
-# Thuisautomatisering in Zarlardinge — uitleg voor Maarten
+# SCHuur: hoe ze slim werkt
 
-*Voor Maarten, van papa (FiDel) — 6 november 2026 (bijgewerkt 19 december 2026: MacBook en Terminal-oefeningen)*
+*Van papa (Filip, FiDel) — bijgewerkt 19 december 2026.*
 
-> **Begin hier:** [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) is het overzicht van de SCHuur: welke toestellen er zijn en waar, hoe je een lamp zonder domotica aanzet, brandveiligheid, eerste hulp per kast en wat nog moet gebeuren. **Dit document** is het leerdeel: hoe het werkt en hoe je zelf begint.
+*Dit is een kopie in de repo van het Claude Doc [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu). Het doc is de originele versie; deze kopie wordt bijgewerkt als het doc verandert.*
 
-Je hebt de ventilatietest gezien: een klein bordje met wifi, een schuifbalk op je gsm, en de ventilatie draait sneller of trager. Dat is precies hoe het hele systeem in de schuur werkt, alleen met meer van die bordjes. Dit document legt uit hoe het in elkaar zit en hoe je zelf kunt beginnen. Je hoeft niets te kennen om te starten.
+> **Work in progress.** De SCHuur is nog lang niet af. Veel toestellen draaien nog in een testopstelling of op de oude Photon-controllers. Ik werk dit document bij telkens als er iets verandert.
 
----
+Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toestellen er zijn, waar ze zitten, waarom ik het zo gebouwd heb, en wat je doet als er iets hapert. Je hoeft niets van domotica te kennen om het te lezen. De technische details staan in mijn repo’s op GitHub; de links vind je onderaan.
 
-## 1. De bouwstenen
+## In het kort
 
-### Het computertje: de ESP32
+Elke kamer en elke installatie heeft een eigen klein computertje, een **controller**. Die meet, regelt en heeft een eigen webpagina. Twee centrale toestellen halen de gegevens van alle controllers op: het **Dashboard** en de **Raspberry Pi**. Alles hangt aan hetzelfde netwerk als jouw WONing.
 
-Een **ESP32** is een computertje zo groot als een luciferdoosje, met wifi, voor een paar euro. Het heeft **pinnen** waarop je sensoren en schakelaars aansluit. Je programmeert het op je laptop en zet het programma erop via een USB-kabel. Daarna draait het programma altijd, ook na een stroomonderbreking.
+| Toestel | Waar | Wat het doet | IP-adres | Stand |
+| --- | --- | --- | --- | --- |
+| Telenet-modem | Kastje in jouw inkomhal (WONing) | Internet en Wi-Fi voor WONing en SCHuur samen | 192.168.0.1 | Draait |
+| Raspberry Pi (RPi) | Zitplaats | De Portal (webpagina’s), de Apple Home-bridge en de energiebeslissingen | 192.168.0.50 (Portal op :3000) | Draait |
+| Dashboard | Zitplaats | Bord van 16 × 16 lampjes: één rij per controller. Logt alles elke 5 minuten in Google Sheets | 192.168.0.60 | Draait |
+| HVAC | Mijn slaapkamer, op een testbord | Verwarmingskringen en ventilatie. De echte verwarming stuurt nog de oude Photon S-HVAC | 192.168.0.70 | Test |
+| ECO-boiler | Mijn slaapkamer, op een bordje | Zonneboiler van 490 liter: pomp van de zonnecollector en warmte in de boiler | 192.168.0.71 | Draait |
+| Smart Energy | Mijn slaapkamer, op een bordje | Zonnepanelen, net, stroomprijs en het laden van de Tesla. Meet nog in simulatie | 192.168.0.73 | Test |
+| Tesla-bridge | Wasplaats, naast de lader | Praat via Bluetooth met de Tesla, op bevel van Smart Energy | wisselt; vind hem als tesla-key-esp32.local | Draait |
+| ROOM B&B | Kast boven de ingangsdeur van de B&B | Licht, verwarmingsvraag, ventilatie en sensoren van de B&B | 192.168.0.75 | Draait |
+| ROOM Badkamer | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer | Licht en sensoren van de badkamer | 192.168.0.76 | Photon |
+| ROOM Inkom | Wandkast op de oostmuur, bovenaan de trap bij de dressing | Licht en sensoren van de inkom | 192.168.0.77 | Photon |
+| ROOM Keuken | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de keuken | 192.168.0.78 | Photon |
+| ROOM Wasplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | 192.168.0.79 | Photon |
+| ROOM Eetplaats (testbord) | Eetplaats, op tafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit | 192.168.0.80 | Test |
+| ROOM Zitplaats | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de zitplaats | 192.168.0.81 | Photon |
+| ACCESS1 | Nog te bepalen | Buitenlicht met bewegingsmelders, muren zuid en west. Nu doet de Photon R8-ACCESS in de slaapkamer dat | 192.168.0.82 | Gepland |
+| ACCESS2 | Noordwesthoek van de B&B | Buitenlicht met bewegingsmelder, muur noord | 192.168.0.83 | Gepland |
+| ACCESS3 | Kast boven de ingangsdeur van de B&B | Buitenlicht met bewegingsmelders, muur oost | 192.168.0.84 | Draait |
 
-In de schuur gebruiken we de **ESP32-C6**. Je ventilatiebordje is een iets ouder model (de "klassieke" ESP32), maar het idee is hetzelfde.
+**Draait** = werkt echt. **Test** = werkt, maar nog in een testopstelling. **Gepland** = nog te bouwen of te plaatsen. **Photon** = draait nog op de oude controller en wordt vervangen door een ESP32-C6.
 
-### Sensoren: meten
+De adressen 192.168.0.50 tot .84 zijn voor de SCHuur gereserveerd. Geef je eigen toestellen geen vast adres in dat bereik. Thuis open je elke controller gewoon in je browser, bv. `http://192.168.0.71`.
 
-| Sensor | Meet | Waar |
-|---|---|---|
-| DS18B20 | Temperatuur (heel nauwkeurig, meerdere op één draad) | Kamers, leidingen, boiler |
-| DHT22 | Temperatuur en luchtvochtigheid | Kamers |
-| SCD41 | CO2 (hoe "muf" de lucht is) | Slaapkamers, zithoek |
-| PIR | Beweging | Kamers, buiten |
-| LDR | Licht (is het dag of nacht?) | Kamers |
+## Waar ik fier op ben
 
-### Actuatoren: doen
+De SCHuur is geen systeem uit een doos. Ik heb het stap voor stap zelf ontworpen, met een paar keuzes waar ik nog altijd achter sta.
 
-| Wat | Hoe |
-|---|---|
-| Verlichting | Adresseerbare leds, of **Powerpixels** (eigen uitvinding: een led-chip die zware lampen schakelt) |
-| Ventilatie | Een **PWM**-signaal, omgezet naar 0–10 V (zoals bij jouw ventilatie) |
-| Pompen, kleppen | Relais |
+- **Lokaal, zonder cloud.** Alles draait in huis: de controllers, het Dashboard en de Raspberry Pi. Geen fabrikant kan zijn dienst stopzetten en zo je licht of verwarming uitschakelen. Dat heb ik geleerd van de Aqara-hub en de Particle Cloud.
+- **Elke controller werkt ook alleen.** Valt het netwerk, de RPi of het Dashboard uit, dan blijft elke kamer gewoon regelen.
+- **Eén ROOM-sketch voor alle kamers.** Wat per kamer verschilt (naam, lampen, sensoren), stel je in op de pagina `/settings`. Zo moet er maar één programma onderhouden worden, in plaats van een variant per kamer zoals in de Photon-tijd.
+- **Geen 230 V aan de lampen.** De verlichting en de controllers werken op 5, 12 en 24 V gelijkstroom, uit drie voedingen in de kelder. Dat is veilig om aan te raken, ook voor gasten in de B&B.
+- **Faalveilige schakelaars.** Jouw gewone schakelaars in de B&B hangen parallel over de lampuitgang. Werkt de controller of de Wi-Fi niet, dan doet de schakelaar het nog altijd. Elke lamp op een PowerPixel kan zo overbrugd worden (zie verder).
+- **PowerPixels, mijn eigen ontwerp.** Een printje dat je aanstuurt zoals een gewoon ledje in een ledstrip, maar dat zware lampen of kleurenstrips schakelt en dimt. Eén datadraad stuurt zo een hele reeks lichtkringen.
+- **Brandveilig gemonteerd.** De elektronica zit op Trespa, de stroomverdeling op aluminium, met een zekering per lichtkring (zie het volgende hoofdstuk).
+- **Alles wordt gelogd.** Het Dashboard schrijft elke 5 minuten alle meetwaarden in Google Sheets. Wordt een kamer te koud, te vochtig of te benauwd, of zwijgt een controller, dan komt er een mail.
+- **Apple Home op je gsm.** Een Matter-bridge op de RPi zet de lampen en sensoren in Apple Home. Dezelfde bridge kan ook in Google Home (zie Bediening).
+- **Van overal bereikbaar met Tailscale.** Een privé-tunnel, zonder poorten open te zetten in de router.
+- **Updates zonder kabel.** Een nieuwe versie zet je via de browser op `/update` van de controller. Je hoeft de kast niet open te doen.
+- **Alles staat op GitHub.** Elke controller heeft een eigen repo met uitleg, schema’s, foto’s en een overdrachtsdocument. Zo kan iemand anders, of een AI zoals Gemini of Claude, verder zonder dat alles in mijn hoofd zit.
 
-### Het programma: een "sketch"
+## Brandveiligheid: zo heb ik het risico klein gemaakt
 
-Een programma voor een ESP32 heet een **sketch**. Het is geschreven in C++ en je maakt het in de gratis **Arduino IDE**. Een sketch doet bijna altijd hetzelfde, telkens opnieuw:
+Ik weet dat je bang bent voor brand. Dat neem ik ernstig. Ik heb 36 jaar bij Honda in de automotive engineering gewerkt, en in een auto zit precies hetzelfde: veel elektronica op 12 V, dicht bij elkaar, en het mag nooit vuur vatten. Die manier van werken heb ik hier toegepast.
 
-1. sensoren lezen,
-2. beslissen (is het te koud? is er beweging?),
-3. iets aansturen (verwarming aan, licht aan),
-4. de toestand tonen op een webpagina.
+| Maatregel | Wat het doet |
+| --- | --- |
+| **Aluminium kast rond elke installatie**, geplooid uit één plaat | Metaal brandt niet. Gaat er binnenin toch iets mis, dan blijft het in de kast en raakt het het hout van de wand niet. |
+| **Alles gemonteerd op een Trespa-plaat** | Een harde, brandvertragende plaat in plaats van hout of karton. De printjes, drivers en klemmen zitten erop vast. |
+| **Een zekering per lichtkring, en voor de controllers** | Autozekeringen, zoals in elke wagen, berekend op 1,25 à 1,5 keer de stroom van die kring (minstens 2 A). Bij een kortsluiting of een te zware lamp springt de zekering lang voor een draad warm kan worden. |
+| **Lage spanning, beperkte stroom per kring** | Elke lichtkring trekt maar enkele ampère. Er is geen enkele plaats waar alle stroom samen door één dun draadje loopt. |
+| **Geen 230 V in de kamers** | De 230 V blijft in de kelder, in drie metalen voedingskastjes, achter één hoofdschakelaar in de zekeringkast aan de keldertrap. |
+| **Elke draad gelabeld en nagemeten** | Voor het opstarten meet ik elke kring op kortsluiting, ook tegen de aluminium plaat. Na een uur branden voel ik of er iets warm wordt en trek ik de klemmen na. |
 
-## 2. Hoe alles samenwerkt
+Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervangen. Springt er een, vervang ze dan door een van **dezelfde waarde**, nooit zwaarder. Springt ze opnieuw, laat ze dan uit en zoek de oorzaak.
 
-In de schuur heeft **elke installatie een eigen ESP32**: de verwarming (HVAC), de zonneboiler (ECO), de energiemeter (Smart Energy) en elke kamer (ROOM). Elk heeft een vast adres in het netwerk, bv. `192.168.0.71` voor de zonneboiler.
+## Licht zonder domotica: de PowerPixel overbruggen
 
-```
-  [ kamer ]  [ boiler ]  [ verwarming ]  [ energie ]     ← elk een ESP32
-       \          |            |             /
-        \         |            |            /      ze vragen allemaal "/json" op
-         ▼        ▼            ▼           ▼
-   [ Dashboard ESP32 ]            [ Raspberry Pi ]
-    lichtjesbord + logt            mooie webpagina's
-    naar Google Sheets             + Apple Home op je gsm
-```
+Dit is het belangrijkste hoofdstuk voor wie de domotica niet vertrouwt: **elke lamp die via een PowerPixel brandt, kun je ook zonder controller, zonder Wi-Fi en zonder software aanzetten.** Je verbindt gewoon twee klemmen met elkaar. Zo werken jouw schakelaars in de B&B nu al.
 
-- **`/json`** is een webadres op elke controller met al zijn meetwaarden in een kort tekstformaat. Typ in de schuur maar eens `http://192.168.0.71/json` in je browser: je ziet de gegevens van de zonneboiler.
-- **Het Dashboard** is een ESP32 met een bord van 16×16 lampjes. Elke rij is een controller, elke kleur een toestand. Het schrijft ook elke 5 minuten alles weg in een Google Sheet, zodat we grafieken kunnen maken en fouten kunnen terugvinden.
-- **De Raspberry Pi** is een iets grotere computer. Hij toont alles op mooie pagina's en zorgt via de **Matter-bridge** dat de toestellen in de **Apple Woning-app** op papa's gsm verschijnen. Dezelfde bridge kan ze ook in **Google Home** zetten (zie §3).
+### Hoe een PowerPixel werkt
 
-Een paar slimme keuzes die we onderweg leerden:
-- **Elke controller werkt ook alleen.** Valt het netwerk weg, dan blijft de verwarming gewoon regelen.
-- **Controllers sturen zelf niets naar het internet.** Dat vraagt te veel geheugen. Het Dashboard doet het voor hen.
-- **Eén sketch voor alle kamers.** Wat verschilt per kamer (naam, aantal lampen, welke sensoren), stel je in op een webpagina. Zo moet er maar één programma onderhouden worden.
+Een PowerPixel is een printje dat ik zelf ontworpen heb. Voor de controller lijkt het een gewoon ledje in een ledstrip: hij stuurt er een kleur naartoe over één datadraad. Maar in plaats van een ledje zitten er drie zware schakelaars op (MOSFET’s), die een lamp tot enkele ampère aan of uit zetten, of dimmen.
 
-### Eén netwerk achter de Telenet-router
-
-De woning en de schuur delen **één wifi-netwerk** achter dezelfde **Telenet-router** (in het kastje in jouw inkomhal). Alle toestellen krijgen een adres `192.168.0.x`, staan in de lijst van die router en kunnen **rechtstreeks met elkaar praten**:
-
-- Thuis kun je met je gsm of laptop elke controller in de schuur gewoon openen, bv. `http://192.168.0.71`. Tailscale heb je alleen nodig als je **niet** thuis bent.
-- Omgekeerd ziet de schuur jouw toestellen ook, zoals je ventilatiecontroller (`pwmtest.local`).
-- De controllers van de schuur hebben een **vast IP-adres** (ingesteld in de controller zelf). Zo weten het Dashboard en de RPi altijd waar ze moeten zoeken.
-
-**Afspraak:** de adressen hieronder (192.168.0.50 tot .84) zijn **voor de schuur gereserveerd**. Geef je eigen toestellen geen vast adres in dat bereik; laat ze een adres van de router krijgen (DHCP) of spreek een eigen reeks af met papa.
-
-Welk toestel op welk adres zit, waar het hangt en of het al echt draait of nog in test staat: zie de tabel "In het kort" in [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu). De technische lijst staat in [ARCHITECTUUR §3](ARCHITECTUUR.md).
-
-## 3. Alles bedienen vanuit Google Home
-
-Papa bedient de schuur vanuit **Apple Home**. Jij wilt hetzelfde, maar dan in **Google Home**. Daarvoor is alles al in huis.
-
-### De Matter-bridge op de Raspberry Pi
-
-**Matter** is een standaard die Apple, Google, Amazon en Samsung samen afspraken. Een toestel dat "Matter spreekt", werkt met al die apps.
-
-Onze ESP32's spreken zelf geen Matter (dat kostte te veel geheugen). Daarom draait op de Raspberry Pi 3B+ in de schuur **Matterbridge**: een programma dat de controllers "vertaalt" naar Matter. Voor Apple Home lijken het dan gewone slimme toestellen.
-
-Het mooie aan Matter: **één bridge mag aan meerdere apps tegelijk gekoppeld zijn** (dat heet *multi-admin*). Dezelfde bridge die nu in papa's Apple Home zit, kan dus ook in **jouw Google Home**. Er hoeft niets dubbel gebouwd te worden.
+De lamp hangt zo:
 
 ```
- [ controllers ] ─ /json ─> [ RPi + Matterbridge ] ─ Matter ─┬─> Apple Home (papa)
-                                                              └─> Google Home (jij)
+ +12 V ──── LAMP ──── OUT ┐
+                          │  PowerPixel: verbindt OUT met GND
+                          │  als de controller "aan" zegt
+   min (GND) ──────────────┘
 ```
 
-Wat je nodig hebt:
-- De **Google Home-app** op je gsm.
-- Een **Google-hub** in huis die Matter ondersteunt, bv. een **Nest Mini (2e generatie)**, een **Nest Hub** of een **Google TV Streamer**. Google laat Matter-toestellen alleen via zo'n hub werken. Heb je er al een, dan kost dit niets extra.
-- Een koppelcode: papa maakt die aan vanuit de bridge, jij voegt hem toe in Google Home met *Toestel toevoegen → Matter*.
+- De **plus** (+12 V) gaat altijd rechtstreeks naar de lamp, via de zekering van die kring.
+- De PowerPixel zit aan de **min-kant**. Als de controller “aan” zegt, verbindt hij **OUT met GND** en brandt de lamp.
+- Een klein ledje op de print toont of het kanaal aan staat.
 
-Goed om te weten: Google Home toont niet elk Matter-type even mooi als Apple Home (een thermostaat of lamp wel, uitzonderlijke dingen soms niet). Dat testen we samen uit.
+### Overbruggen: de lamp aanzetten zonder controller
 
-### Jouw keuze: onze bridge of een eigen RPi
+Wat de PowerPixel doet, kan elk contact doen: **verbind OUT met GND, en de lamp brandt op volle kracht.** Daar is geen controller, geen Wi-Fi en geen software voor nodig. Alleen de 12V-voeding en de zekering van die kring moeten in orde zijn.
 
-Een bridge leest alleen de `/json` van de controllers uit en vertaalt die naar Matter. Twee bridges mogen dezelfde controller dus gewoon tegelijk uitlezen. Daardoor kun je kiezen, en later wisselen zonder iets aan je controllers te veranderen.
+Zo kun je:
 
-| | **A. De bridge in de schuur gebruiken** | **B. Een eigen RPi 3B+ met Matterbridge** |
-|---|---|---|
-| Starten | Meteen: papa geeft een koppelcode, klaar | Matterbridge installeren + een eigen plugin voor jouw controllers (een uitgeklede kopie van die van papa) |
-| Wat zie je | Wat in papa's bridge zit (eventueel alleen jouw deel, als aparte "child bridge") | Alleen jouw eigen toestellen |
-| Afhankelijkheid | Herstart of storing van papa's RPi = ook bij jou even weg | Volledig onafhankelijk |
-| Onderhoud | Papa | Jij (met hulp) |
-| Kost | Niets | Een RPi 3B+, goedkoop en ruim genoeg: papa's bridge draait er ook op |
+- **een lamp testen:** een draadje tussen OUT en GND. Brandt de lamp, dan zijn lamp, kabel en zekering goed en ligt het probleem bij de PowerPixel of de controller.
+- **een gewone schakelaar plaatsen:** parallel over OUT en GND. Dat is wat er in de B&B gebeurt met jouw schakelaars S1, S2 en S3.
+- **een ander toestel laten schakelen:** elk toestel met een droog contact (een relais) mag erover, bv. een tijdschakelaar of een slimme relaismodule die rechtstreeks in Google Home zit.
 
-**Voorstel:** begin met A, dan werkt het meteen en zie je hoe Matter werkt. Stap over naar B zodra je meer eigen toestellen hebt of zelf wilt leren sleutelen. In beide gevallen heb je een Google-hub nodig, en je eigen RPi kan ook in papa's Tailscale-netwerk.
+Goed om te weten:
+
+- Het is altijd **of-of**: de lamp brandt als de controller óf de schakelaar aan staat. Staat de schakelaar aan, dan kan de controller de lamp niet uitzetten of dimmen.
+- De controller **ziet niet** dat een lamp via de schakelaar brandt. Het ledje op de PowerPixel brandt wel.
+- Het contact moet de stroom van de kring aankunnen: tot 5 A voor de badkamer van de B&B. Een gewone lichtschakelaar kan dat ruim.
+- Het blijft 12 V: geen gevaar voor een schok. Verbind wel nooit OUT met **+12 V**: dat is een kortsluiting en de zekering springt.
+
+### Voorstel: noodschakelaartjes op elke kast
+
+Nu hebben alleen de drie B&B-lampen met een schakelaar zo’n uitweg. Ik stel voor om **op elke kast, bij elke PowerPixel, een klein schakelaartje** te plaatsen over OUT en GND, met een label per lichtkring. De PowerPixel heeft daar al een aansluiting voor. Zo kan iedereen in geval van nood elke lamp aanzetten, ook als er in die kamer geen muurschakelaar is en de gsm niets doet.
+
+**Welk schakelaartje:** een **miniatuur-tuimelschakelaar** (toggle), zoals hieronder. Die kan ongeveer 5 A bij 28 V gelijkstroom aan, ruim genoeg voor een lichtkring. Elk schakelaartje komt in een gat van ongeveer 6 mm, en ik zet er 8 naast elkaar in een aluminium strip, met een label per lichtkring. Ik heb er een reeks van in voorraad.
+
+![Miniatuur-tuimelschakelaar met schroefdraad om in een plaat te monteren](fotos/toggle_mcmaster.png)
+
+*Een miniatuur-tuimelschakelaar zoals bij [McMaster-Carr](https://mcmaster.com/products/miniature-toggle-switches). Met de schroefdraad en de moer zet je hem vast in een geboorde alu-strip.*
+
+![Miniatuur-tuimelschakelaar van E-Switch met moeren en sluitringen](fotos/toggle_eswitch.png)
+
+*Een gelijkaardig type van [E-Switch](https://e-switch.com/product-catalog/power-rated), met de moeren en sluitringen voor de montage.*
+
+Staat zo’n schakelaartje op “aan”, dan brandt de lamp voluit en kan de controller ze niet uitzetten. Daarom krijgt de strip een duidelijk label: **normaal alle schakelaars UIT**.
+
+## Bediening
+
+Je bedient de SCHuur op vier manieren. Je gewone schakelaars blijven daarnaast altijd werken.
+
+| Manier | Waar | Wat je ermee doet | Stand |
+| --- | --- | --- | --- |
+| De pagina van een controller | `http://192.168.0.75` (B&B), `.70` (HVAC), enz. | Alles zien en instellen voor die ene kamer of installatie. Instellingen via `/settings` | Werkt |
+| De Portal op de RPi | `http://192.168.0.50:3000` | Alle controllers samen op mooie pagina’s, met grafieken van energie en stroomprijzen | Werkt |
+| Apple Home | De Woning-app op mijn iPhone | Lampen, thermostaat, vocht, beweging en CO2 van de B&B, plus de buitenlichten | Werkt, B&B sinds 9/12 |
+| Google Home | De Google Home-app op jouw Android | Hetzelfde als Apple Home, via dezelfde bridge | Nog te koppelen en te testen |
+
+### Google Home, eerlijk uitgelegd
+
+Ik weet dat je liever Google gebruikt dan Apple. Daarom heb ik veel werk gestoken in **Matter**: een standaard die Apple, Google, Amazon en Samsung samen afspraken. Op de RPi draait **Matterbridge**, een programma dat onze controllers vertaalt naar Matter.
+
+- **Eén bridge, twee apps.** Een Matter-toestel mag aan meerdere apps tegelijk gekoppeld zijn. Dezelfde bridge die in mijn Apple Home zit, kan dus ook in jouw Google Home. Niets hoeft dubbel gebouwd te worden.
+- **Je hebt een Google-hub nodig.** Google laat Matter-toestellen alleen werken via een hub in huis die Matter kent, bv. een Nest Mini (2e generatie), een Nest Hub of een Google TV Streamer. Die hub moet op hetzelfde netwerk als de SCHuur.
+- **Koppelen gaat zo:** ik maak een koppelcode aan op de bridge, jij kiest in Google Home *Toestel toevoegen → Matter* en tikt die code in.
+- **Wat (nog) niet zeker is:** Google Home toont niet elk soort Matter-toestel even mooi als Apple Home. Een lamp en een thermostaat wel; een CO2-meter of iets ongewoons soms niet of maar half. Ik heb het nog niet met Google getest. Dat doen we samen.
+- **Altijd een uitweg.** Wat Google Home niet toont, zie je wel op de Portal of op de pagina van de controller, in elke browser.
 
 ### Van buitenaf: Tailscale
 
-**Tailscale** is een soort privé-tunnel over het internet. Alle toestellen die op hetzelfde Tailscale-account inloggen, zien elkaar alsof ze thuis op de wifi zitten, waar ze ook zijn. Zo kan papa onderweg de pagina's van de RPi en van elke controller openen.
+Thuis zit je op hetzelfde netwerk en open je alles rechtstreeks. Onderweg gebruik je **Tailscale**: een privé-tunnel waarmee je gsm of laptop doet alsof hij thuis op de Wi-Fi zit. Installeer de app (Android, Windows en ChromeOS) en ik geef je toegang tot mijn Tailscale-netwerk.
 
-Jij zit thuis al op hetzelfde wifi-netwerk. Voor toegang **van buiten** installeer je de Tailscale-app op je gsm en log je in op papa's Tailscale (papa geeft je toegang). Dan heb je dezelfde toegang als hij. Céline heeft dit niet nodig.
+### Jouw keuze: mijn bridge of een eigen RPi
+
+Een bridge leest alleen de `/json` van de controllers en vertaalt die naar Matter. Twee bridges mogen dezelfde controller dus tegelijk uitlezen. Je kunt kiezen, en later wisselen zonder iets aan de controllers te veranderen.
+
+|  | A. De bridge in de SCHuur gebruiken | B. Een eigen RPi 3B+ met Matterbridge |
+| --- | --- | --- |
+| Starten | Meteen: ik geef je een koppelcode | Matterbridge installeren en een uitgeklede kopie van mijn plugin |
+| Wat je ziet | Wat in mijn bridge zit (eventueel alleen jouw deel) | Alleen jouw eigen toestellen |
+| Afhankelijk van | Mijn RPi: herstart die, dan is het bij jou ook even weg | Niets: volledig onafhankelijk |
+| Onderhoud | Ik | Jij (met hulp) |
+| Kost | Niets | Een RPi 3B+, goedkoop en ruim genoeg |
+
+**Mijn voorstel:** begin met A, dan werkt het meteen en zie je hoe Matter werkt. Stap over naar B als je meer eigen toestellen hebt of zelf wilt sleutelen.
 
 ### Waarom (nog) geen Home Assistant?
 
-Je hoort vaak: "koop een Raspberry Pi 5 en installeer **Home Assistant**". Dat is een sterk programma, maar **voor jou is het nu een omweg**:
+Je hoort vaak: “koop een Raspberry Pi 5 en installeer Home Assistant”. Dat is een sterk programma, maar voor jou is het nu een omweg:
 
-- **Het werk is al gedaan.** De Matterbridge op de RPi 3B+ draait en is getest met Apple Home. Google Home is een extra koppeling, geen nieuw systeem.
-- **Geen tweede systeem om te onderhouden.** Met Home Assistant krijg je er een volledig apart systeem bij (updates, back-ups, integraties), naast wat er in de schuur al draait. En om in Google Home te komen, heeft Home Assistant zelf ook weer een Matter-bridge nodig.
-- **Kostprijs.** Een RPi 5 met voeding, behuizing en SSD kost nu al gauw **200 à 250 euro**. Voor een Matter-bridge volstaat een **RPi 3B+**, en via de bridge in de schuur kan het zelfs gratis.
-- **Doorgroeien kan altijd.** Wil je later meer, bv. **camera's en video**, dan stap je over naar een zwaardere RPi. Je controllers en wat je geleerd hebt, neem je gewoon mee.
-- **Zelfde manier van werken als de schuur.** Wat je leert over `/json`, de controllers en de bridge, is precies hoe de rest van Zarlar werkt. Zo kunnen we elkaar helpen.
+- **Het werk is al gedaan.** De Matterbridge draait en is getest met Apple Home. Google Home is een extra koppeling, geen nieuw systeem.
+- **Geen tweede systeem om te onderhouden.** Home Assistant is een volledig apart systeem met eigen updates en back-ups. En om in Google Home te komen, heeft het zelf ook weer een Matter-bridge nodig.
+- **Kostprijs.** Een RPi 5 met voeding, behuizing en SSD kost al gauw 200 à 250 euro. Voor een Matter-bridge volstaat een RPi 3B+.
+- **Doorgroeien kan altijd.** Wil je later veel toestellen van andere merken combineren, of camera’s, dan kijken we samen opnieuw.
 
-Later, als je veel toestellen van andere merken wilt combineren of ingewikkelde automatisaties wilt maken, kan Home Assistant wél zinvol worden. Dan kijken we samen opnieuw.
+## De systemen, één per één
 
-## 4. Jouw ventilatiecontroller als voorbeeld
+### HVAC: verwarming en ventilatie
 
-Je ventilatie (Begetube 350 R) heeft een ingang van **0 tot 10 V**: hoe hoger de spanning, hoe harder ze draait.
+De HVAC-controller is de **uitvoerder** van de verwarming. Hij vraagt elke 10 seconden aan elke kamer wat ze nodig heeft, en aan de ECO-boiler hoeveel warmte er in de boiler zit. Dan zet hij de juiste relais aan of uit.
 
-```
- [ gsm ] ─ wifi ─> [ ESP32 ] ─ PWM ─> [ AnaBoX ] ─ 0–10 V ─> [ ventilatie ]
-```
+- **7 verwarmingskringen**, elk met een eigen relais. Een kring gaat aan als de kamer erom vraagt, of als een gewone muurthermostaat erom vraagt.
+- **2 pompen:** één voor de SCHuur en één voor de WONing.
+- **Ventilatie:** de Begetube-unit krijgt een snelheid via een PWM-signaal, dat een AnaBoX omzet naar 0–10 V. Net zoals bij jouw ventilatie thuis.
 
-1. **De ESP32** maakt een webpagina met een schuifbalk (`http://pwmtest.local`).
-2. **PWM** betekent dat de ESP32 zijn uitgang duizenden keren per seconde aan en uit zet. Hoe langer "aan", hoe hoger de stand.
-3. **De AnaBoX** maakt daar een rustige spanning van 0–10 V van.
+**Stand:** testopstelling op een bord in mijn slaapkamer. De **echte verwarming wordt nog gestuurd door de oude Photon S-HVAC**. Pas als de nieuwe controller weken zonder fouten draait, neemt hij het over.
 
-Een belangrijke eigenaardigheid: **0 V betekent bij deze unit volle kracht.** Daarom start de sketch meteen in een veilige stand en gaat hij nooit onder 0,3 V.
+### ECO-boiler: de zonneboiler
 
-Alles over deze controller (aansluitingen, pagina's, metingen) staat in de repo [`HVAC_WONING`](https://github.com/FidelDworp/HVAC_WONING).
+Een boiler van 490 liter krijgt warmte van de zonnecollector op het dak en van de twee houtkachels.
 
-Later kan deze ventilatiecontroller ook in de Matter-bridge, zodat je hem vanuit Google Home bedient.
+- De controller meet de collector op het dak en 6 lagen in de boiler. Daaruit berekent hij hoeveel energie (kWh) er in de boiler zit.
+- Is de collector warmer dan de onderkant van de boiler, dan zet hij de pomp aan, sneller naarmate het verschil groter is. ‘s Nachts en zonder winst blijft de pomp uit.
+- **Veiligheid:** wordt de collector 90 °C of heter, dan draait de pomp altijd op volle kracht, wat er ook gebeurt.
+- De houtkachels hebben hun eigen pompen; die hangen niet aan deze controller.
 
-## 5. Zelf beginnen: een leerpad
+**Stand:** draait echt, sinds begin 2026.
 
-Neem gerust je tijd per stap. Elke stap werkt op zich.
+### Smart Energy: zon, net en de Tesla
 
-**Stap 1 — Spelen met wat er al is**
-- Open `http://pwmtest.local` en probeer de knoppen en de schuifbalk. Bekijk `/settings`: daar zie je de firmwareversie, het vrije geheugen en waarom hij laatst herstartte.
+Onze zonnepanelen leveren gemiddeld bijna 12.000 kWh per jaar, voor WONing en SCHuur samen. Smart Energy moet ervoor zorgen dat we die stroom zo slim mogelijk zelf gebruiken.
 
-**Stap 2 — De Arduino IDE installeren**
-- Download de **Arduino IDE 2** (gratis, arduino.cc).
-- Voeg de ESP32-borden toe: *Instellingen → Additional boards manager URLs* met het adres van Espressif, daarna in de *Boards Manager* "esp32" installeren.
-- Board kiezen: "ESP32 Dev Module" voor jouw bordje, "ESP32C6 Dev Module" voor de bordjes uit de schuur.
+- **Meten:** pulsen (S0) van de zonne-installatie en het net, en later de **P1-poort** van de digitale meter in jouw WONing, via een HomeWizard P1-dongle.
+- **Prijzen:** de dynamische stroomprijzen (EPEX), per kwartier.
+- **Sturen:** de Tesla laden als de zon schijnt of de stroom goedkoop is. Dat gaat via de **Tesla-bridge**, een apart bordje in de wasplaats dat via Bluetooth met de auto praat.
 
-**Stap 3 — Een eerste eigen sketch**
-- Begin met het voorbeeld *Blink* (een led laten knipperen): *Bestand → Voorbeelden → Basics → Blink*.
-- Daarna een sensor lezen. In de repo [`ESP32C6_Experiments`](https://github.com/FidelDworp/ESP32C6_Experiments) staan kleine testsketches, bv. een temperatuursensor (DS18B20) uitlezen.
-- Open de **Serial Monitor** (115200 baud) om te zien wat de ESP32 vertelt.
+**Stand:** de controller draait, maar de meting staat **in simulatie**. Zolang de oude teller terugdraait, is het net een gratis batterij. Met de digitale meter (gepland rond 2028) wordt slim verbruik echt geld waard: dan schakel ik over naar echte metingen. Meer: [Smart Energy voor Maarten](https://github.com/FidelDworp/ESP32C6_Smart-Energy/blob/main/docs/Smart_Energy_Zarlardinge_Maarten.md).
 
-**Stap 4 — Een sketch van GitHub openen**
-- Haal de repo binnen (zie §6) en open de **map** met dezelfde naam als het `.ino`-bestand (bv. `ESP32_PWM_Test/`). Alles wat de sketch nodig heeft, staat in die map.
+### ACCESS: de buitenverlichting
 
-**Stap 5 — Iets kleins aanpassen en draadloos uploaden (OTA)**
-- Verander bv. een tekst op de webpagina van je ventilatiesketch.
-- Zet de nieuwe versie op de controller zonder kabel (zie §7, manier B).
+Rond het huis hangen buitenlichten met bewegingsmelders. Drie ACCESS-controllers krijgen elk een stuk van de muren, met dezelfde sketch.
 
-**Stap 6 — Verder kijken**
-- Hoe ziet de `/json` van een controller in de schuur eruit? Wat betekenen de sleutels? (Zie de README van die controller.)
-- Koppel de Matter-bridge aan je **Google Home** en bedien de schuur vanaf je gsm (zie §3).
+| Controller | Muren | Lichten | Stand |
+| --- | --- | --- | --- |
+| ACCESS1 | West en zuid | Voordeur, veldkant, terras | Nog te plaatsen. Nu doet de oude Photon R8-ACCESS in mijn slaapkamer dat |
+| ACCESS2 | Noord | Buitenlicht noord van de B&B | Nog te bouwen |
+| ACCESS3 | Oost | N2, E1, E2 boven en naast de B&B-deur | Werkt, in de B&B-kast |
 
-## 6. Mijn repo's bekijken en gebruiken
+De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de controller kan dimmen. Bij ACCESS3 werkte op 18/11 alleen E2 goed: N2 gaf geen licht en E1 hapert. Dat moeten we samen herstellen, met een ladder.
 
-Al mijn projecten staan op **GitHub**, op [github.com/FidelDworp](https://github.com/FidelDworp). Elk project is een **repo**: een online map met alle bestanden en de volledige geschiedenis. Ze zijn openbaar: je kunt alles bekijken zonder account.
+### Dashboard en Raspberry Pi
 
-**Bekijken**
-- Elke repo opent met de **README**: wat het project doet, de stand van zaken, de bestanden. Begin daar.
-- Klik op een map of bestand om het te lezen. Sketches (`.ino`) en documenten (`.md`) toont GitHub meteen.
-- Bij elke map met een sketch staat een **`bin/`**-map met de laatste versie, klaar om op een controller te zetten.
-- In **Commits** (bovenaan de bestandenlijst, met het klokje) zie je wat er wanneer veranderde.
+**Het Dashboard** (in de zitplaats) is een ESP32 met een bord van 16 × 16 lampjes. Elke rij is een controller, elke kleur een toestand: groen is goed, rood is een probleem. Elke 5 minuten schrijft het van alle controllers een rij in een **Google Sheet**. Die Sheets sturen een mail als iets misloopt, bv. een kamer die te koud of te vochtig wordt, of een controller die niets meer stuurt.
 
-**Downloaden**
-- **Eén bestand:** open het en klik op **Download raw file** (pijltje rechtsboven).
-- **Een hele repo:** groene knop **Code → Download ZIP**, uitpakken. Eenvoudig, maar het is een momentopname: bij een nieuwe versie download je opnieuw.
-- **Altijd de laatste versie:** installeer **GitHub Desktop** (gratis) en kies *Clone repository* met het adres van de repo. Met *Fetch/Pull* haal je later de nieuwste versie op.
+**De Raspberry Pi** (ook in de zitplaats) is een kleine Linux-computer. Hij doet drie dingen:
 
-**Gebruiken voor je eigen projecten**
-- Neem gerust stukken over: een sketch als vertrekpunt, een webpagina, de manier waarop een sensor gelezen wordt.
-- Werk in **je eigen kopie**, niet in mijn bestanden. Wil je zelf ook op GitHub werken, maak dan een gratis account en klik in mijn repo op **Fork**: je krijgt een eigen kopie waarin je vrij kunt veranderen. Mijn repo blijft ongewijzigd.
-- Pas aan wat voor jouw toestel anders is: naam, WiFi, IP-adres (de meeste controllers laten dat in `/settings` instellen) en de pinnen als je hardware anders is.
-- Tip: geef Claude het adres van een repo en vraag uitleg over een sketch of hulp bij een aanpassing.
+1. de **Portal** op poort 3000: alle controllers op mooie pagina’s;
+2. de **Matter-bridge** naar Apple Home en (straks) Google Home;
+3. de **energiebeslissingen**: hij geeft Smart Energy de opdracht om de Tesla te laden.
 
-## 7. Software op een toestel zetten (deployen)
+Valt de RPi uit, dan werken alle controllers gewoon verder. Alleen Apple Home en de Portal zijn dan weg.
 
-Kort gezegd zijn er drie manieren om een nieuwe versie op een ESP32 te zetten:
+### De kamers (rooms)
 
-| | Manier | Wanneer |
-|---|---|---|
-| **A** | Het **`.bin`-bestand uit de repo** (map `bin/`) downloaden en uploaden op `http://<controller>/update` | gewone update, geen software nodig, ook vanaf je gsm |
-| **B** | Zelf compileren in de Arduino IDE (*Sketch → Export Compiled Binary*) en het bestand `….ino.bin` uploaden op `/update` | als je zelf iets aanpaste |
-| **C** | Met de **USB-kabel** vanuit de Arduino IDE (*Upload*) | de allereerste keer, of als de controller niet meer opstart |
+Elke kamer heeft een **ROOM-controller**. Allemaal draaien ze dezelfde sketch, en doen ze hetzelfde:
 
-Voor je ventilatie: board **ESP32 Dev Module**, en de updatepagina is `http://pwmtest.local/update`.
+- **meten:** temperatuur, vocht, CO2, beweging en licht;
+- **verwarming vragen** aan de HVAC als het te koud is, en ventilatie vragen als de lucht te benauwd wordt;
+- **vocht bewaken:** dreigt er condens, dan vraagt de kamer net genoeg warmte om dat te voorkomen;
+- **licht schakelen:** elke lamp heeft een eigen modus: met de hand, op beweging, of als nachtlampje.
 
-Op de **Raspberry Pi** gaat het anders: daar haalt een klein script (`update.sh`) de nieuwste versie van GitHub. Alles in detail, ook voor de RPi: [`DEPLOY.md`](DEPLOY.md).
+#### Waarom ik met Photons begon, en ze nu vervang
 
-## 8. Werken op een Mac, Windows, een Chromebook of Android
+Eind 2015, elf jaar geleden, bouwde ik mijn eerste kamers met de **Particle Photon**: een klein Wi-Fi-bordje met een gratis cloud erbij. Je kon het meteen van overal bedienen, zonder iets aan je router te doen. Dat was toen ideaal.
 
-Papa werkt op een Mac. Jij hebt nu ook een **MacBook**, naast je pc, een Chromebook (Chrome) en een Android-gsm. Op de MacBook kun je alles precies zoals papa. Bijna alles werkt overal, maar soms net anders.
+Na jaren kwamen de nadelen boven:
 
-### Wat overal hetzelfde is
+- **Afhankelijk van de cloud:** alles loopt via de servers van Particle. Stopt Particle of verandert het de regels, dan ligt alles stil. De Photon is intussen een verouderd toestel.
+- **Een eigen sketch per kamer:** elke Photon kreeg zijn eigen variant. Eén fout verbeteren betekende acht keer hetzelfde doen.
+- **Weinig geheugen en weinig pinnen** voor wat ik nu wil: CO2, meer lampen, Apple en Google Home.
 
-- **GitHub** bekijken en bestanden downloaden: gewoon in de browser (Chrome), ook op je gsm.
-- **Een `.bin` op een controller zetten** (manier A in §7): een gedownload bestand kiezen op `http://<controller>/update`. Dat lukt in elke browser, ook op Android en op een Chromebook.
-- **De webpagina's van de controllers** en het **portaal** (`http://192.168.0.50:3000`) openen.
-- **Google Home** op je Android-gsm, en **Tailscale** (er is een app voor Android, Windows en ChromeOS).
+De ESP32-C6 is goedkoper, heeft meer geheugen, werkt helemaal lokaal, en draait één sketch voor alle kamers. Daarom vervang ik de Photons één voor één. Tot dan haalt het Dashboard de gegevens van de Photons op via een tussenstation (een Cloudflare Worker), zodat ze toch mee gelogd worden.
 
-### De Terminal: wat is dat?
+#### B&B (192.168.0.75): de eerste nieuwe kamer
 
-De **Terminal** is een venster waarin je commando's typt in plaats van te klikken. Papa gebruikt ze bv. om de RPi bij te werken:
+De B&B is de eerste kamer die van de Photon naar de ESP32-C6 overging. De controller zit in de **kast boven de ingangsdeur**, onder het dak, op dezelfde plaat als ACCESS3. Hij draait sinds half december.
 
-```
-ssh -t fidel@192.168.0.50 'bash ~/update.sh'
-```
+| Nr | Lichtkring (12 V) | Jouw schakelaar | Modus | Zekering |
+| --- | --- | --- | --- | --- |
+| 0 | Mansardelampjes | — | met de hand | 2 A |
+| 1 | Badkamer: glasdallen en WC | S3, in de badkamer | met de hand | 5 A |
+| 2 | Tafelspot | S2, aan de ingangsdeur | met de hand | 2 A |
+| 3 | Bedlampjes en ledstrip onder de vloermat | — | nachtlampje | 2 A |
+| 4 | Spanlampen (5 spots op spandraad) | S1, aan de ingangsdeur | op beweging | 4 A |
+| strook | 11 gekleurde ledjes rond het podium | — | instelbaar | — |
 
-`ssh` betekent: maak verbinding met een ander toestel (hier de RPi) en voer daar iets uit.
+- Elke lichtkring hangt aan een eigen **PowerPixel** en een eigen zekering.
+- **Jouw drie schakelaars blijven werken**, ook zonder controller. Eén nadeel: de controller ziet niet dat een lamp via de schakelaar aan staat.
+- In de B&B meten een bewegingsmelder in de kamer, een tweede aan de trap, een CO2-sensor en een gewone thermostaat mee.
+- **Nog open:** de ledstrip onder de vloermat is te fel en krijgt een weerstand; de 5 V zakte op 9/12 even weg bij het schakelen (te meten); en we moeten nog beslissen wat er met de lijnen voor de douche en het leeslampje in de mansarde gebeurt.
 
-| Toestel | Waar vind je een terminal? | `ssh` | `git` |
-|---|---|---|---|
-| **Mac** (papa en jij) | app *Terminal* (Cmd + spatie, typ "Terminal") | ingebouwd | ingebouwd (de eerste keer vraagt de Mac om de *Command Line Tools* te installeren: zeg ja) |
-| **Windows-pc** | app *Terminal* of *PowerShell* (Startmenu → typ "Terminal") | ingebouwd in Windows 10/11 | eerst *Git for Windows* installeren (git-scm.com); dat geeft ook *Git Bash* |
-| **Chromebook** | *Instellingen → Over ChromeOS → Ontwikkelaars → Linux-ontwikkelomgeving* aanzetten; daarna de app *Terminal* | in Linux: `sudo apt install openssh-client` | in Linux: `sudo apt install git` |
-| **Android** | een app, bv. *Termux* (volledige terminal) of *Termius* / *JuiceSSH* (alleen ssh, eenvoudiger) | via de app | in Termux: `pkg install git` |
+![De B&B-kast op haar plaats boven de ingangsdeur](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_deur_2026-12-08.jpg)
 
-**Wat verschilt er?**
-- `ssh` en `git` werken overal **op dezelfde manier**: de commando's van papa kun je zo overnemen.
-- **Bestanden kopiëren of mappen openen** heet anders in PowerShell (Windows): `copy` in plaats van `cp`, `dir` in plaats van `ls`. In *Git Bash* en op een Chromebook (Linux) werken de Mac-commando's wel gewoon.
-- **Paden:** op de Mac is je eigen map `~` (bv. `~/Downloads`), op Windows `C:\Users\Maarten\Downloads`.
-- De scripts `update.sh` en `deploy.sh` horen bij de RPi en de Mac van papa: die heb jij niet nodig.
+*De kast boven de ingangsdeur van de B&B, onder het dak. Rechtsboven komen 5, 12 en 24 V binnen uit de kelder; links vertrekken de kabels naar de lichtkringen en het buitenlicht.*
 
-### Oefeningen in de Terminal (op je MacBook)
+![De bedradingskast van de B&B en ACCESS3 op tafel, met de tekening ervoor](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_klaar_2026-12-02.jpg)
 
-Samen met een AI is de Terminal een superkracht: je vraagt Gemini wat je wilt, krijgt een commando, laat het uitleggen en ziet meteen het resultaat. Met **Ctrl + C** stop je altijd een commando dat blijft lopen. De oefeningen 2 tot 4 werken thuis, op hetzelfde netwerk als de schuur.
+*Dezelfde kast op tafel, voor de montage. Bovenaan op het aluminium: de zekeringen, één per lichtkring, allemaal gelabeld. Onderaan op de Trespa-plaat, van links naar rechts: de drivers van het buitenlicht, ACCESS3 (blauw), de vijf PowerPixels en de B&B-controller. Ervoor ligt het schema.*
 
-**1. Rondkijken.** Typ ze een voor een en vraag Gemini wat ze doen.
+![De vijf PowerPixels van de B&B](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_powerpixels_2026-11-29.jpg)
+
+*De vijf PowerPixels, elk voor één lichtkring. Aan de witte klemmetjes hangen jouw drie schakelaars.*
+
+Alles in detail, met het schema en de foto’s: [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md).
+
+#### De andere kamers (nog op Photon)
+
+| Kamer | IP (later) | Waar zit de controller |
+| --- | --- | --- |
+| Badkamer | 192.168.0.76 | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer |
+| Inkom | 192.168.0.77 | Wandkast op de oostmuur, bovenaan de trap bij de dressing |
+| Keuken | 192.168.0.78 | Wandkast in de bureau/dressing, westmuur |
+| Wasplaats | 192.168.0.79 | Zelfde wandkast als de keuken |
+| Zitplaats | 192.168.0.81 | Zelfde wandkast als de keuken |
+| Eetplaats (testbord) | 192.168.0.80 | Op de tafel in de eetplaats; al op ESP32-C6, met alle sensoren om nieuwe versies te testen |
+
+Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de B&B. Welke lampen en sensoren er per kamer aan hangen, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md).
+
+## Onder de motorkap
+
+### Hoe de gegevens stromen
+
+1. **Een controller meet en regelt zelf.** De B&B leest zijn sensoren en beslist of hij warmte vraagt. Daar is geen netwerk voor nodig.
+2. **Hij zet zijn toestand klaar op `/json`**, een webadres met al zijn meetwaarden in een kort tekstformaat. Probeer maar eens `http://192.168.0.71/json`.
+3. **Het Dashboard haalt alle `/json` op**, kleurt zijn lampjes en schrijft elke 5 minuten een rij in Google Sheets.
+4. **De RPi haalt dezelfde `/json` op** voor de Portal en voor Apple Home. Een knop in Apple Home wordt een opdracht van de RPi aan de controller.
+5. **Van buitenhuis** gaat alles via Tailscale naar de RPi.
+
+De controllers sturen zelf niets naar het internet. Een beveiligde verbinding naar Google vraagt veel geheugen en gaf herstarts. Om dezelfde reden draait Matter alleen op de RPi en niet op de controllers.
+
+### De controller zelf
+
+Overal hetzelfde bordje: een **ESP32-C6**, op een eigen print, het **Zarlar shield**. Dat shield heeft de voeding (5 V, met zekering) en stekkers voor de sensoren en de lampen. Elke controller heeft een vast IP-adres, onthoudt zijn instellingen na een stroompanne, en krijgt nieuwe software via de browser.
+
+### Gelijkstroom: waarom, en wat je moet weten
+
+Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, en daarom zet ik hier eerlijk de voor- en nadelen op een rij.
+
+**Waarom ik het zo deed**
+
+- **Veel veiliger voor gasten en kinderen.** Aan een lamp, een schakelaar of een draad in de B&B staat nergens 230 V.
+- **Ledlampen werken van nature op gelijkstroom.** Een 230V-ledlamp heeft een ingebouwde voeding. Daarin gaat energie verloren als warmte, en meestal maakt ze de lamp ook moeilijk of niet dimbaar. Hier zit die voeding centraal in de kelder in plaats van in elke lamp. Zo zijn alle leds makkelijk en zuinig te dimmen.
+- **Dimmen en schakelen is eenvoudig, en veel goedkoper** met een PowerPixel. Er komt geen duur gekeurd 230V-relais of -dimmer per lamp aan te pas.
+
+**Waar je op moet letten**
+
+- **Lage spanning betekent hoge stroom.** Daarom lopen er dikke leidingen (6 mm²) van de kelder naar de DC-zekeringkast in de badkamer, en zit er op elke lichtkring een zekering. Een kortsluiting op 12 V geeft geen schok, maar kan wel een draad heet maken. De zekeringen en de brandveilige montage (Trespa en aluminium) zijn er precies daarvoor.
+- **Spanningsval:** op een lange kabel zakt 12 V merkbaar. Dat meet ik nog na, met alle lampen aan.
+- **Eén plaats voor alle voeding.** Valt de 12V-voeding in de kelder uit, dan valt alle verlichting op 12 V uit, ook via de gewone schakelaars. Een reservevoeding is dus belangrijk.
+- **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
+- **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent.
+
+Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen en schakelaars, dan kan dat per kamer. De controller blijft dan alleen meten en de verwarming vragen.
+
+## Als er iets misloopt
+
+Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn instellingen, ook na een stroompanne. Je gewone schakelaars in de B&B werken zolang er 12 V is.
+
+| Waar | Wat je merkt | Wat je doet |
+| --- | --- | --- |
+| Kastje inkomhal (Telenet-modem) | Niets bereikbaar, geen Wi-Fi in WONing en SCHuur | Stekker van de modem 10 s uit en weer in. Wacht 5 minuten: de controllers zoeken zelf opnieuw verbinding. |
+| Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel mij. |
+| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en mij bellen. |
+| Kast boven de B&B-deur | Eén lichtkring in de B&B blijft uit | Probeer de schakelaar. Werkt die ook niet: zekering van die kring nakijken. |
+| Kast boven de B&B-deur | Lampen reageren niet meer op Apple/Google Home of op beweging, schakelaars werken wel | De B&B-controller hangt. Open `http://192.168.0.75`. Opent die niet: de 5V-zekering van de controllers 10 s eruit en terug. |
+| Wandkasten van de Photon-rooms | Een oude kamer reageert niet meer | Meestal ligt het internet of de Particle Cloud plat; dat herstelt zich vanzelf. Anders de voeding van die Photon 10 s onderbreken. |
+| Mijn slaapkamer (HVAC, ECO, Smart Energy) | Rode rij op het Dashboard, of een alarmmail | Stekker van dat bordje 10 s uit en terug. De echte verwarming hangt nog niet van de HVAC af. |
+| Zitplaats (Dashboard en RPi) | Geen Apple Home, geen Portal, geen logging | Stekker van de RPi of het Dashboard 10 s uit en terug. Wacht 3 minuten. De kamers en de verwarming werken intussen gewoon verder. |
+| Overal | Een controller is echt kapot | Je kunt hem zelf vervangen zonder te programmeren: zie [Controller vervangen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md). |
+
+Twijfel je, laat alles staan en stuur me een berichtje. Ik kan van thuis uit meekijken.
+
+## Zelf leren en experimenteren
+
+Je hoeft de SCHuur niet te begrijpen om zelf te beginnen. Begin klein, op je eigen tafel, los van alles wat hier draait. Elke stap werkt op zich, en je kunt stoppen wanneer je wilt.
+
+### De bouwstenen
+
+Een **ESP32** is een computertje zo groot als een luciferdoosje, met Wi-Fi, voor een paar euro. Het heeft **pinnen** waarop je sensoren en schakelaars aansluit. Je schrijft een programma op je laptop en zet het er via een USB-kabel op. Daarna draait het altijd, ook na een stroompanne. In de SCHuur gebruik ik de **ESP32-C6**.
+
+| Sensor | Meet |
+| --- | --- |
+| DS18B20 | Temperatuur, heel nauwkeurig; meerdere op één draad |
+| DHT22 | Temperatuur en luchtvochtigheid |
+| SCD41 | CO2: hoe muf de lucht is |
+| PIR | Beweging |
+| LDR | Licht: is het dag of nacht? |
+
+| Actuator | Hoe |
+| --- | --- |
+| Verlichting | Ledstrips met adresseerbare ledjes, of PowerPixels voor zware lampen |
+| Ventilatie | Een PWM-signaal, omgezet naar 0–10 V |
+| Pompen en kleppen | Relais |
+
+Een programma voor een ESP32 heet een **sketch**. Je schrijft het in C++ in de gratis **Arduino IDE**. Een sketch doet bijna altijd hetzelfde, telkens opnieuw: sensoren lezen, beslissen, iets aansturen, en de toestand tonen op een webpagina.
+
+### Wat je nodig hebt
+
+- **Een ESP32-C6-DevKitM-1** (32 pinnen, 16 MB). Hetzelfde bordje als in de SCHuur, dus het past in mijn shield.
+- **Een Zarlar shield van mij.** Daarop zit de voeding met een zekering en zitten de stekkers al juist. Zo kun je weinig kapotmaken.
+- **Een USB-kabel** en je MacBook (of Windows-pc) met de gratis **Arduino IDE 2**.
+- Later: een **sense box** (temperatuur, vocht, beweging, licht), een **PowerPixel** met een 12V-ledlampje, en een kleine 12V-adapter. Vraag gerust wat ik in mijn werkplaats heb liggen: daar ligt een heel arsenaal.
+
+Alles op dat shield werkt op 5 of 12 V. Er komt geen 230 V aan te pas.
+
+### Een leerpad, stap voor stap
+
+1. **De Arduino IDE 2 installeren** (arduino.cc). Voeg de ESP32-borden toe: bij *Instellingen → Additional boards manager URLs* het adres van Espressif, daarna in de *Boards Manager* “esp32” installeren. Kies als board *ESP32C6 Dev Module*.
+2. **Een ledje laten knipperen:** *Bestand → Voorbeelden → Basics → Blink*, uploaden via USB. Open de *Serial Monitor* (115200) om te zien wat het bordje vertelt.
+3. **Een sensor lezen.** Steek de sense box in het shield en lees de temperatuur uit. In mijn repo [ESP32C6\_Experiments](https://github.com/FidelDworp/ESP32C6_Experiments) staan kleine voorbeelden.
+4. **Een eigen webpagina.** Laat het bordje een pagina tonen met de temperatuur, en open die op je gsm.
+5. **Een lamp schakelen.** Hang een PowerPixel met een 12V-lampje aan het shield en bedien het van op je webpagina: aan, uit, dimmen.
+6. **Updaten zonder kabel (OTA).** Voeg een pagina `/update` toe en zet een nieuwe versie op het bordje via de browser, zoals bij mijn controllers.
+7. **Verder kijken.** Lees de `/json` van een van mijn controllers, of pas iets aan in de sketch van je eigen ventilatie.
+
+### Je eigen ventilatie als voorbeeld
+
+Je ventilatie (Begetube 350 R) heeft een ingang van 0 tot 10 V: hoe hoger de spanning, hoe harder ze draait. Een ESP32 maakt een webpagina met een schuifbalk (`http://pwmtest.local`). Hij zet zijn uitgang duizenden keren per seconde aan en uit (PWM), en een AnaBoX maakt daar een rustige spanning van 0–10 V van.
+
+Een eigenaardigheid: **0 V betekent bij deze unit volle kracht.** Daarom start de sketch in een veilige stand en gaat hij nooit onder 0,3 V. Alles over deze controller staat in [HVAC\_WONING](https://github.com/FidelDworp/HVAC_WONING).
+
+### De Terminal op je MacBook
+
+Met je MacBook heb je nu dezelfde gereedschapskist als ik. Het krachtigste stuk is de **Terminal**: een venster waarin je commando’s typt in plaats van te klikken. Samen met Gemini is dat een superkracht: je vraagt wat je wilt, krijgt een commando, laat het uitleggen en ziet meteen het resultaat.
+
+Open de Terminal met **Cmd + spatie**, typ `Terminal` en druk op Enter. Met **Ctrl + C** stop je altijd een commando dat blijft lopen. Oefening 2 tot 4 werken thuis, op hetzelfde netwerk als de SCHuur.
+
+**Oefening 1: rondkijken.** Typ ze een voor een en vraag Gemini wat ze doen.
 
 ```
 pwd
@@ -263,29 +412,29 @@ ls -l
 cd ~
 ```
 
-**2. Leeft de zonneboiler?** Elke regel is een antwoord van de controller, met de tijd in milliseconden.
+**Oefening 2: leeft de zonneboiler?** Elke regel is een antwoord van de controller, met de tijd in milliseconden.
 
 ```
 ping 192.168.0.71
 ```
 
-**3. De gegevens van een controller lezen.** Dit haalt dezelfde `/json` op die het Dashboard elke 5 minuten ophaalt.
+**Oefening 3: de gegevens van een controller lezen.** Dit haalt dezelfde `/json` op die het Dashboard elke 5 minuten ophaalt.
 
 ```
 curl http://192.168.0.71/json
 ```
 
-Plak het resultaat in Gemini en vraag: "Dit komt van de controller van een zonneboiler. Wat zou elke waarde kunnen betekenen?" Vergelijk daarna met de README van [`ESP32C6_ECO-boiler`](https://github.com/FidelDworp/ESP32C6_ECO-boiler).
+Plak het resultaat in Gemini en vraag: “Dit komt van de controller van een zonneboiler. Wat zou elke waarde kunnen betekenen?” Vergelijk daarna met de README van [ESP32C6\_ECO-boiler](https://github.com/FidelDworp/ESP32C6_ECO-boiler).
 
-**4. Live meekijken.** Elke 10 seconden opnieuw, tot je Ctrl + C drukt.
+**Oefening 4: live meekijken.** Elke 10 seconden opnieuw, tot je Ctrl + C drukt.
 
 ```
 while true; do date; curl -s http://192.168.0.71/json; echo; sleep 10; done
 ```
 
-Vraag Gemini daarna: "Pas dit aan zodat het elke minuut alleen de tijd en één waarde naar een bestand schrijft." Zo heb je in drie regels je eigen logboek.
+Vraag Gemini daarna: “Pas dit aan zodat het elke minuut alleen de tijd en één waarde naar een bestand schrijft.” Zo heb je in drie regels je eigen logboek.
 
-**5. Een repo op je eigen Mac.**
+**Oefening 5: een repo op je eigen Mac.** De eerste keer vraagt je Mac om de “Command Line Tools” te installeren: zeg ja.
 
 ```
 cd ~
@@ -294,82 +443,120 @@ cd ESP32C6_ROOMS
 grep -rn "SCD41" docs
 ```
 
-`grep` zoekt in een paar seconden door alle documenten; vervang `SCD41` door elk woord dat je wilt. Met `git pull` haal je later de nieuwste versie op.
+`grep` zoekt in een paar seconden door alle documenten. Met `git pull` haal je later mijn nieuwste versie op.
 
-**6. De Raspberry Pi van binnen** (samen met papa). Met `ssh` werk je op de RPi alsof je ervoor zit. Kijk rond met `uptime` (hoe lang draait hij al?) en `df -h` (hoeveel plaats is er nog?).
+**Oefening 6: de Raspberry Pi van binnen** (samen met mij). Met `ssh` werk je op de RPi alsof je ervoor zit. Kijk rond met `uptime` (hoe lang draait hij al?) en `df -h` (hoeveel plaats is er nog?).
 
 **Spelregels met AI in de Terminal**
-- **Begrijp eerst, voer dan uit.** Vraag altijd: "Wat doet dit commando precies?"
-- **Kijken mag altijd** (`ls`, `cat`, `ping`, `curl`, `grep`). Voorzichtig met wat iets wist of verandert: `rm`, `sudo`, of `/settings` en `/update` op een controller van de schuur.
-- **Twijfel?** Stuur papa het commando eerst.
 
-### Sketches compileren en uploaden
+- **Begrijp eerst, voer dan uit.** Vraag altijd: “Wat doet dit commando precies?”
+- **Kijken mag altijd** (`ls`, `cat`, `ping`, `curl`, `grep`). Voorzichtig met wat iets wist of verandert: `rm`, `sudo`, of `/settings` en `/update` op een controller van de SCHuur.
+- **Twijfel?** Stuur mij het commando eerst.
 
-| Toestel | Arduino IDE | Uploaden naar een ESP32 |
-|---|---|---|
-| **MacBook** | Arduino IDE 2 voor macOS: werkt volledig, net zoals bij papa | via USB of via `/update` |
-| **Windows-pc** | Arduino IDE 2 voor Windows: werkt volledig | via USB (soms eerst een USB-stuurprogramma installeren, bv. "CP210x" voor het bordje van je ventilatie) of via `/update` |
-| **Chromebook** | de *Arduino Cloud Editor* in Chrome kan compileren voor een ESP32, maar **niet uploaden** naar een ESP32 | gebruik de `.bin` uit `bin/` en `/update` (manier A), of installeer de Arduino IDE in de Linux-omgeving (gevorderd) |
-| **Android** | geen | alleen via `/update` met een `.bin` |
+### Mijn repo’s op GitHub
 
-**Kort:** om zelf te programmeren gebruik je best je **MacBook** (of de Windows-pc). Om een nieuwe versie op een controller te zetten, volstaat elk toestel met een browser.
+Al mijn projecten staan openbaar op [github.com/FidelDworp](https://github.com/FidelDworp). Elk project is een **repo**: een online map met alle bestanden en de volledige geschiedenis. Je hebt geen account nodig om te lezen.
 
-## 9. Hulp van AI: Gemini of Claude
+- **Bekijken:** elke repo opent met de **README**. Begin daar. Bij elke sketch staat een map `bin/` met de laatste versie, klaar om op een controller te zetten.
+- **Downloaden:** één bestand met *Download raw file*; een hele repo met de groene knop *Code → Download ZIP*; of altijd de nieuwste versie met `git clone` en `git pull` (zie oefening 5).
+- **Zelf aanpassen:** werk in je eigen kopie, niet in mijn bestanden. Met een gratis GitHub-account klik je op **Fork** en krijg je een eigen kopie. Mijn repo blijft dan ongewijzigd.
 
-Je mag elke AI gebruiken om sketches te begrijpen of aan te passen. Wat telt, is dat je de AI **genoeg uitleg** geeft over het project.
+### Software op een controller zetten
 
-- **Context geven:** plak het adres van de repo en vooral de **overdracht** van dat project (`docs/<NAAM>_OVERDRACHT.md`, bv. `docs/HVAC_WONING_OVERDRACHT.md`). Daarin staat kort hoe het in elkaar zit, wat de afspraken zijn en wat nog openstaat. Zo weet elke AI waar je het over hebt.
-- **Gemini** (Google): je gebruikt het al. Plak de inhoud van een sketch of document in het gesprek en stel je vraag.
-- **Claude** (Anthropic): daarmee werkt papa. Het bestaat als website (claude.ai) en als app voor Android, en er is een gratis versie. In de projecten van papa kan Claude zelf zijn repo's lezen en bijwerken, compileren en de `.bin` klaarzetten; daarom zijn alle documenten zo opgebouwd.
-- **Altijd zelf nadenken:** een AI kan zich vergissen. Laat je uitleggen wat een wijziging doet, test eerst op een testbordje, en werk nooit aan 230 V op basis van wat een AI zegt.
+| Manier | Hoe | Wanneer |
+| --- | --- | --- |
+| A | Het `.bin`-bestand uit de map `bin/` van de repo downloaden en uploaden op `http://<controller>/update` | Gewone update; lukt in elke browser, ook op je gsm |
+| B | Zelf compileren in de Arduino IDE (*Sketch → Export Compiled Binary*) en dat `.bin` uploaden op `/update` | Als je zelf iets aanpaste |
+| C | Met de USB-kabel vanuit de Arduino IDE (*Upload*) | De allereerste keer, of als de controller niet meer opstart |
 
-## 10. Veiligheid
+Voor de RPi gaat het anders: daar haalt een klein script de nieuwste versie van GitHub. Details: [DEPLOY](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/DEPLOY.md).
 
-- **Werk alleen met lage spanning** (5 V, 10 V, 12 V). Aan **230 V** komen we niet: dat blijft binnen de toestellen of gaat via gekeurde relais en een elektricien.
-- **Een ESP32-pin verdraagt maximaal 3,3 V.** Een sensor op 5 V kan het bordje kapotmaken. Meet eerst met de multimeter.
-- **Dubbelcheck GND (min) en plus** voor je de voeding aansluit.
-- **Let op in de schuur:** in de dikke voedingsleidingen (6 mm²) is **zwart de plus** en **groen-geel de min**, niet de aarding. Maak een groen-gele ader daar nooit los en gebruik ze nooit als aarding. Zie [ARCHITECTUUR §5](ARCHITECTUUR.md#dc-verdeling-in-de-schuur-5-v-12-v-24-v).
-- Twijfel je? Vraag het, of vraag het aan Claude: die kent dit hele systeem.
+### Op je MacBook, Windows-pc, Chromebook of Android
 
-## 11. Woordenlijst
+| Toestel | Programmeren (Arduino IDE) | Terminal | Een `.bin` op een controller zetten |
+| --- | --- | --- | --- |
+| **MacBook** | Werkt volledig, net zoals bij mij | App *Terminal*; `ssh` en `git` ingebouwd | Via USB of `/update` |
+| **Windows-pc** | Werkt volledig (soms eerst een USB-stuurprogramma, bv. CP210x) | *Terminal* of *PowerShell*; `git` via *Git for Windows* | Via USB of `/update` |
+| **Chromebook** | De Arduino Cloud Editor kan compileren, maar niet uploaden naar een ESP32 | Pas na het aanzetten van de Linux-omgeving | Via `/update` (manier A) |
+| **Android** | Niet | Een app zoals Termux | Via `/update` (manier A) |
+
+**Kort:** programmeren doe je best op je MacBook. Een nieuwe versie op een controller zetten lukt op elk toestel met een browser.
+
+### Hulp van AI: Gemini
+
+Je mag elke AI gebruiken om sketches te begrijpen of aan te passen. Wat telt, is dat je de AI genoeg uitleg geeft.
+
+- **Geef context.** Zeg welk bordje je hebt (ESP32-C6-DevKitM-1 op het Zarlar shield) en plak het adres van de repo, en vooral het **overdrachtsdocument** van die controller (`docs/<NAAM>_OVERDRACHT.md`, bv. `docs/ROOMS_OVERDRACHT.md`). Daarin staat kort hoe het in elkaar zit en wat nog openstaat.
+- **Vraag eerst uitleg, dan code.** Laat Gemini uitleggen wat een stuk code doet voor je het uploadt.
+- **Kleine stappen.** Vraag één ding per keer, test het, en ga dan verder.
+- **Ik werk zelf met Claude.** Daarom zijn al mijn documenten zo opgebouwd dat een AI ze snel begrijpt. Dat werkt voor Gemini even goed.
+- **Een AI kan zich vergissen.** Test altijd eerst op je eigen bordje, en werk nooit aan 230 V op basis van wat een AI zegt.
+
+### Veiligheid: de gouden regels
+
+- **Een pin van de ESP32 krijgt nooit meer dan 3,3 V.** Een sensor op 5 V kan het bordje kapotmaken. Twijfel je, meet eerst met de multimeter.
+- **Dubbelcheck plus en min** voor je een voeding aansluit.
+- **Werk alleen met lage spanning** (5, 10, 12 of 24 V). Aan 230 V komen we niet: dat blijft binnen gekeurde toestellen of is voor een elektricien.
+- **In de SCHuur is groen-geel de min**, niet de aarding (zie Onder de motorkap). Maak zo’n draad nooit los.
+- **Experimenteer niet op de controllers van de SCHuur.** Gebruik je eigen bordje. Wil je iets op een echte controller proberen, dan doen we het samen.
+- **Spreek een IP-adres af** voor je eigen bordjes (bv. tussen .85 en .99), zodat ze de SCHuur niet in de weg zitten.
+
+### Woordenlijst
 
 | Woord | Betekenis |
-|---|---|
-| **ESP32** | Klein computertje met wifi |
-| **Controller** | Een ESP32 met zijn programma, die één installatie of kamer regelt |
-| **Sketch** | Een programma voor de ESP32 (`.ino`-bestand) |
-| **Arduino IDE** | Het programma op je laptop waarmee je sketches schrijft en uploadt |
-| **Pin / GPIO** | Een aansluiting op de ESP32 (in of uit) |
-| **PWM** | Snel aan/uit schakelen om "half aan" te maken |
-| **OTA** | Over The Air: een nieuwe sketch uploaden via wifi |
-| **`/json`** | Webadres van een controller met al zijn meetwaarden |
-| **IP-adres** | Het "huisnummer" van een toestel in het netwerk (bv. 192.168.0.71) |
-| **mDNS / `.local`** | Een naam in plaats van een nummer (bv. `pwmtest.local`) |
-| **NVS** | Geheugen in de ESP32 dat instellingen bewaart na een herstart |
-| **Shield** | De print waar de ESP32 op steekt, met connectoren en voeding |
-| **Terminal** | Venster waarin je commando's typt in plaats van te klikken |
-| **ssh** | Commando om verbinding te maken met een ander toestel en er iets uit te voeren |
-| **Fork** | Je eigen kopie van een repo op GitHub, waarin je vrij kunt veranderen |
-| **`.bin`-bestand** | Een gecompileerde sketch, klaar om op een controller te zetten |
-| **Repo (GitHub)** | Een online map met alle bestanden en de geschiedenis van een project |
-| **Matter** | Gemeenschappelijke standaard waarmee toestellen in Apple Home, Google Home en andere apps verschijnen |
-| **Matterbridge** | Programma op de Raspberry Pi dat onze controllers naar Matter vertaalt |
-| **Google-hub** | Een Google-toestel (Nest Mini, Nest Hub, Google TV Streamer) dat Matter-toestellen voor Google Home bedient |
-| **Tailscale** | Privé-tunnel zodat je van buitenaf aan de toestellen thuis kunt |
-| **Home Assistant** | Apart, uitgebreid domoticaprogramma; voor jou nu niet nodig (zie §3) |
+| --- | --- |
+| ESP32 | Klein computertje met Wi-Fi |
+| Controller | Een ESP32 met zijn programma, die één installatie of kamer regelt |
+| Sketch | Een programma voor de ESP32 (`.ino`-bestand) |
+| Arduino IDE | Het programma waarmee je sketches schrijft en uploadt |
+| Pin / GPIO | Een aansluiting op de ESP32 (in of uit) |
+| Shield | De print waar de ESP32 op steekt, met voeding en stekkers |
+| PowerPixel | Mijn printje dat een lamp schakelt en dimt, aangestuurd zoals een ledje in een ledstrip |
+| PWM | Snel aan en uit schakelen om “half aan” te maken |
+| OTA | Over The Air: een nieuwe sketch uploaden via Wi-Fi |
+| `/json` | Webadres van een controller met al zijn meetwaarden |
+| `.bin`-bestand | Een gecompileerde sketch, klaar om op een controller te zetten |
+| IP-adres | Het huisnummer van een toestel in het netwerk, bv. 192.168.0.71 |
+| mDNS / `.local` | Een naam in plaats van een nummer, bv. `pwmtest.local` |
+| NVS | Geheugen in de ESP32 dat instellingen bewaart na een herstart |
+| Terminal | Venster waarin je commando’s typt in plaats van te klikken |
+| ssh | Commando om op een ander toestel te werken, bv. de RPi |
+| Repo | Een online map op GitHub met alle bestanden en de geschiedenis van een project |
+| Fork | Je eigen kopie van een repo op GitHub |
+| Matter | Gemeenschappelijke standaard waarmee toestellen in Apple Home, Google Home en andere apps verschijnen |
+| Matterbridge | Programma op de RPi dat mijn controllers naar Matter vertaalt |
+| Google-hub | Een Google-toestel (Nest Mini, Nest Hub, Google TV Streamer) dat Matter-toestellen voor Google Home bedient |
+| Tailscale | Privé-tunnel om van buitenaf aan de toestellen thuis te kunnen |
 
-## 12. Waar vind je wat?
+## Wat nog moet gebeuren
 
-| Wat | Waar |
-|---|---|
-| **De SCHuur in één overzicht (begin hier)** | [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) |
-| Overzicht van alle repo's | [`Zarlardinge-Home-Automation`](https://github.com/FidelDworp/Zarlardinge-Home-Automation) (deze repo) |
-| Hoe het geheel in elkaar zit | [`docs/ARCHITECTUUR.md`](ARCHITECTUUR.md) |
-| Software op een toestel zetten | [`docs/DEPLOY.md`](DEPLOY.md) |
-| Al mijn repo's | [github.com/FidelDworp](https://github.com/FidelDworp) |
-| Jouw ventilatie | [`HVAC_WONING`](https://github.com/FidelDworp/HVAC_WONING) |
-| Smart Energy in de woning | [`ESP32C6_Smart-Energy`](https://github.com/FidelDworp/ESP32C6_Smart-Energy), document `docs/Smart_Energy_Zarlardinge_Maarten.md` |
-| Testsketches om mee te oefenen | [`ESP32C6_Experiments`](https://github.com/FidelDworp/ESP32C6_Experiments) |
-| Alle technische details | [Master-document](Zarlar_Master_Overnamedocument.md) |
+- [ ] **Noodschakelaartjes plaatsen** op elke kast, één per PowerPixel, met een label per lichtkring.
+- [ ] **Google Home koppelen** aan de Matter-bridge en samen testen wat goed werkt (een Google-hub op ons netwerk nodig).
+- [ ] **B&B afwerken:** weerstand voor de ledstrip onder de mat, de 5 V nameten onder last, beslissen over de douche en het leeslampje in de mansarde.
+- [ ] **Buitenlicht ACCESS3 herstellen** (N2 en E1), samen, met de ladder.
+- [ ] **ACCESS1 plaatsen** en de Photon R8-ACCESS uitzetten; **ACCESS2 bouwen**.
+- [ ] **De andere kamers ombouwen** van Photon naar ESP32-C6: Badkamer, Inkom, Keuken, Wasplaats, Zitplaats.
+- [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
+- [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
+- [ ] **Noodkaarten per kast**, reserveonderdelen en een lijst van de accounts (zonder wachtwoorden), zoals in het [overnameplan](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md).
 
-Veel plezier ermee!
+## Meer lezen
+
+Alles staat openbaar op [github.com/FidelDworp](https://github.com/FidelDworp). Je hebt geen account nodig om te lezen. Wil je een AI zoals Gemini om hulp vragen, geef dan het overdrachtsdocument van die controller mee: dan weet hij waar het over gaat.
+
+| Wat | Document |
+| --- | --- |
+| Dit document, als kopie in de repo | [UITLEG\_VOOR\_MAARTEN](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/UITLEG_VOOR_MAARTEN.md) |
+| Het netwerk, vaste adressen, een eigen router | [NETWERK\_VOOR\_BEGINNERS](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/NETWERK_VOOR_BEGINNERS.md) |
+| Hoe het geheel in elkaar zit | [ARCHITECTUUR](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/ARCHITECTUUR.md) |
+| Nieuwe software op een controller of de RPi zetten | [DEPLOY](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/DEPLOY.md) |
+| Alle technische details | [Master-document](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/Zarlar_Master_Overnamedocument.md) |
+| Plan voor de overname | [OVERNAME\_PLAN](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md) |
+| De B&B in detail, met schema en foto’s | [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md) |
+| Wat er in elke kamer zit | [ROOM\_STANDAARD](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/ROOM_STANDAARD.md) |
+| Een kapotte controller vervangen | [CONTROLLER\_VERVANGEN](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md) |
+| Verwarming en ventilatie | [ESP32C6\_HVAC](https://github.com/FidelDworp/ESP32C6_HVAC) |
+| Zonneboiler | [ESP32C6\_ECO-boiler](https://github.com/FidelDworp/ESP32C6_ECO-boiler) |
+| Energie en Tesla, ook de P1-meter | [ESP32C6\_Smart-Energy](https://github.com/FidelDworp/ESP32C6_Smart-Energy) |
+| Buitenverlichting | [ESP32C6\_ACCESS](https://github.com/FidelDworp/ESP32C6_ACCESS) |
+| Jouw eigen ventilatie in de WONing | [HVAC\_WONING](https://github.com/FidelDworp/HVAC_WONING) |

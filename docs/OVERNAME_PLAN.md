@@ -23,7 +23,7 @@ De technische kennis staat al grotendeels in de repo's. Wat ontbreekt, is vooral
 |---|---|---|
 | [`README.md`](../README.md) | 2–3 | ✅ overzicht van alle controllers en repo's |
 | [`ARCHITECTUUR.md`](ARCHITECTUUR.md) | 3 | ✅ hoe het geheel werkt, waarom zo gebouwd |
-| [`UITLEG_VOOR_MAARTEN.md`](UITLEG_VOOR_MAARTEN.md) | 3 | ✅ leerpad, bouwstenen, woordenlijst |
+| [`UITLEG_VOOR_MAARTEN.md`](UITLEG_VOOR_MAARTEN.md) | 3 | ✅ kopie van het doc "SCHuur: hoe ze slim werkt": overzicht, licht zonder domotica, brand, eerste hulp, leerpad, woordenlijst |
 | [`DEPLOY.md`](DEPLOY.md) | 2 | ✅ software op een controller of de RPi zetten |
 | [Master-document](Zarlar_Master_Overnamedocument.md), Portal Plan, README + standaard per repo | 3 | ✅ technische referentie |
 | `<NAAM>_OVERDRACHT.md` per repo | AI | ✅ |
