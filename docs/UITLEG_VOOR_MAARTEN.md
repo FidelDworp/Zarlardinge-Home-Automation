@@ -172,6 +172,10 @@ Je hoort vaak: “koop een Raspberry Pi 5 en installeer Home Assistant”. Dat i
 
 Elk toestel heeft een eigen webpagina. Je hebt geen app nodig: een browser op je gsm, MacBook of Chromebook volstaat. Thuis werken alle links hieronder meteen. Van buitenaf gaat het via Tailscale (zie Bediening), en de Portal vraagt dan een login.
 
+![Schema van de SCHuur: jij, de Raspberry Pi en het Dashboard, en daaronder alle controllers, elk apart bereikbaar](fotos/schuur_schema.png)
+
+*Alles vormt één geheel: de Raspberry Pi en het Dashboard lezen alle controllers uit (grijze lijnen). Maar elke controller heeft ook zijn eigen pagina, die je rechtstreeks opent (blauwe stippellijn). Valt de RPi of het Dashboard uit, dan werkt alles eronder gewoon verder.*
+
 ### De Portal op de Raspberry Pi: alles samen
 
 Begin hier. De Portal haalt de gegevens van alle controllers op en toont ze samen.
