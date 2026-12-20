@@ -186,9 +186,13 @@ Op een PowerPixel zit hetzelfde chipje, maar elke uitgang stuurt een eigen MOSFE
 - **Een RGB-strip:** het rood, groen en blauw van de strip komen elk op hun eigen kanaal. Op de pagina `/settings` kies je de kleur.
 - **Een gewone witte lamp:** dan verbind ik de drie kanalen met elkaar (zie hieronder) en kies ik in `/settings` de kleur wit. De hoogste van de drie waarden bepaalt hoe fel de lamp brandt.
 
-**Hoeveel stroom per kanaal?** De MOSFET is een **NCE30H12K**. Volgens de fabrikant kan hij tot 30 V en 120 A aan, en als hij aan staat heeft hij maar ongeveer 3 milliohm weerstand. Bij 4 A wordt zelfs één MOSFET amper warm: 4 × 4 × 0,003 = ongeveer 0,05 W. In de praktijk bepalen de koperbanen op de print, de soldeerpunten en de klemmen hoeveel stroom een kanaal veilig aankan: **enkele ampère per kanaal**. Daarom zit er op elke lichtkring een zekering op maat.
+**Hoeveel stroom per kanaal?** De MOSFET is een **NCE30H12K**. Volgens de fabrikant kan hij tot 30 V en 120 A aan, en als hij aan staat heeft hij maar ongeveer 3 milliohm weerstand. Bij 4 A wordt hij dus amper warm: 4 × 4 × 0,003 = ongeveer 0,05 W. De grens ligt dus niet bij de MOSFET, maar bij het **koper op de print**. Op de PowerPiXel-TRIO v4.0 is de smalste baan van een kanaal, die van de MOSFET naar de OUT-klem, ongeveer **2 mm** breed. De baan naar GND is ongeveer 3 mm breed. Het koper is de standaarddikte van JLCPCB: 35 µm (1 oz). Volgens de gangbare rekenregel voor prints (IPC-2221) kan zo’n baan van 2 mm ongeveer **4 A** dragen als ze 10 °C warmer mag worden, en ongeveer 5 A bij 20 °C. Ik reken dus op **4 A per kanaal**. Daarom zit er op elke lichtkring een zekering op maat.
 
-**Meer stroom: kanalen parallel met brugjes.** Heeft een lamp meer stroom nodig, dan soldeer ik **brugjes** tussen de OUT-punten van de kanalen. Met twee kanalen parallel verdeelt de stroom zich over twee MOSFET’s en mag er ongeveer **dubbel** zoveel door, met drie kanalen ongeveer **driedubbel**. Zo hangen de lampen in de B&B: de badkamer trekt 4 A, verdeeld over drie kanalen.
+![De print van de PowerPiXel-TRIO v4.0](fotos/powerpixel_trio_print.jpg)
+
+*De print van de PowerPiXel-TRIO v4.0 (EasyEDA). Bovenaan de datadraad (PiXel-line) met het chipje (IC) en de drie optocouplers (OC-R, OC-G, OC-B). Onderaan de drie MOSFET’s (QR, QG, QB), elk met een brede koperbaan naar zijn OUT- en GND-klem. Rood is koper aan de bovenkant, blauw aan de onderkant.*
+
+**Meer stroom: kanalen parallel met brugjes.** Heeft een lamp meer stroom nodig, dan soldeer ik **brugjes** tussen de OUT-punten van de kanalen. Dan verdeelt de stroom zich over twee of drie MOSFET’s en koperbanen: met twee kanalen ongeveer **8 A**, met alle drie ongeveer **12 A**. Het brugje, de draad naar de lamp en de GND-draad moeten dan wel de hele stroom aankunnen, en de zekering past zich daaraan aan. In de B&B blijft alles ruim binnen de grens: de badkamer trekt 4 A, verdeeld over drie kanalen, dus ongeveer 1,3 A per kanaal.
 
 ![De brugjes op de PowerPixels van de B&B](fotos/powerpixel_brugjes_bandb.jpg)
 
@@ -1351,7 +1355,6 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
 - [ ] **Noodkaarten per kast**, reserveonderdelen en een lijst van de accounts (zonder wachtwoorden), zoals in het [overnameplan](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md).
-- [ ] **Stroomlimiet per PowerPixel-kanaal** opzoeken (koperbanen, soldeerpunten, klemmen) en het getal in dit doc zetten.
 
 ## Meer lezen
 
