@@ -51,6 +51,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [Mijn repo’s op GitHub](#mijn-repos-op-github)
   - [Software op een controller zetten](#software-op-een-controller-zetten)
   - [Op je MacBook, Windows-pc, Chromebook of Android](#op-je-macbook-windows-pc-chromebook-of-android)
+  - [Hoe ik met Claude samenwerk](#hoe-ik-met-claude-samenwerk)
   - [Hulp van AI: Gemini](#hulp-van-ai-gemini)
   - [Veiligheid: de gouden regels](#veiligheid-de-gouden-regels)
   - [Zelf iets ontwerpen](#zelf-iets-ontwerpen)
@@ -804,6 +805,35 @@ Voor de RPi gaat het anders: daar haalt een klein script de nieuwste versie van 
 | **Android** | Niet | Een app zoals Termux | Via `/update` (manier A) |
 
 **Kort:** programmeren doe je best op je MacBook. Een nieuwe versie op een controller zetten lukt op elk toestel met een browser.
+
+### Hoe ik met Claude samenwerk
+
+Ik werk elke dag met **Claude**, een AI van Anthropic. Ik gaf Claude schrijftoegang tot mijn GitHub en mijn Google Drive. Daardoor heb ik als het ware een heel team van specialisten: ik ben de architect en de manager, Claude zoekt uit, programmeert en schrijft de documentatie.
+
+Zo gaat een wijziging aan een controller:
+
+1. **Ik vertel wat ik wil**, in gewoon Nederlands, vaak gewoon op mijn gsm.
+2. **Claude leest de repo** en het overdrachtsdocument, en stelt eerst een kort plan voor. Onze vaste afspraak: nooit een sketch of script zonder mijn akkoord (“GO”).
+3. **Na mijn GO past Claude de sketch aan**: één stap per versie, met het versienummer en een lijst van de wijzigingen bovenaan.
+4. **Claude compileert de sketch zelf**, in de cloud, met exact dezelfde library-versies als mijn Arduino IDE. Het `.bin`-bestand komt in de map `bin/` van de repo.
+5. **Ik krijg de commando’s voor de Terminal** en zet de nieuwe versie zo rechtstreeks op de controller. Ik hoef de sketch zelfs niet meer te openen in de Arduino IDE.
+6. **Ik test in het echt**: de controller draait 48 uur, en in de Google Sheet kijk ik of het geheugen stabiel blijft en of hij niet herstart.
+7. **Claude houdt alles bij**: de README’s, de overdrachtsdocumenten en de structuur van mijn repo’s. Ook dit document, en de kopie ervan in de repo.
+
+Zo zien die Terminal-commando’s eruit, hier voor het testbord van de Eetplaats:
+
+```bash
+curl -L -o ~/Downloads/room.bin https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/bin/ESP32_C6_ROOM_v3.25.ino.bin
+curl -H "Expect:" --max-time 300 -F "update=@$HOME/Downloads/room.bin" http://192.168.0.80/update
+```
+
+Het eerste commando haalt het `.bin`-bestand van GitHub naar je map Downloads. Het tweede stuurt het naar de pagina `/update` van de controller, die zichzelf dan bijwerkt en herstart. `-H "Expect:"` is nodig: zonder dat brak de upload af bij zwakke wifi.
+
+**Waarom al die overdrachtsdocumenten?** Elk nieuw gesprek met Claude begint zonder geheugen van het vorige. Het overdrachtsdocument van een repo vertelt de nieuwe Claude in een paar minuten waar we staan, wat de afspraken zijn en wat nog openstaat. Daarom zijn mijn documenten zo opgebouwd, en daarom helpen ze ook jou.
+
+**Wat ik zelf blijf doen:** beslissen wat er gebeurt (de GO), aansluiten en meten, en testen in het echt. Claude ziet mijn kasten niet: wat er echt hangt en hoe het zich gedraagt, moet ik vertellen.
+
+**En Gemini?** Dat weet ik eerlijk gezegd niet: ik werk zelf niet zo met Gemini. Probeer het zelf. Geef Gemini het overdrachtsdocument van een repo en vraag een kleine wijziging. Zoek ook uit of Gemini rechtstreeks in je GitHub kan schrijven en een `.bin` voor je kan maken. De werkwijze zelf werkt met elke AI: eerst een plan, dan jouw akkoord, kleine stappen, en altijd testen.
 
 ### Hulp van AI: Gemini
 
