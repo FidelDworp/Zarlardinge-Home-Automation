@@ -446,7 +446,19 @@ Mijn eerste prints, zoals de oude PowerPixel v4.0 (2018), de RoomSenseboX v3.0 e
 
 EasyEDA werkt in de browser en is rechtstreeks verbonden met de leveranciers in China: de onderdelen kies je uit de catalogus van LCSC, en de fabriek maakt de prints. Als ik dat vraag, soldeert ze er ook de kleine SMD-onderdelen op. Dat is veel directer en eenvoudiger dan vroeger.
 
-**Mijn andere ontwerpen:** *(nog aan te vullen)*
+### Al mijn ontwerpen
+
+In de loop der jaren tekende ik een hele reeks prints, bijna allemaal met een naam op -X. Zo staan ze in mijn mappen:
+
+| Groep | In Eagle | Verder in EasyEDA |
+| --- | --- | --- |
+| Controller-shields | ESP32 SHIELD, PhotoniX SHIELD, RasPiX HAT (voor de Raspberry Pi), MeshiX WING (in afwachting) | PhotoniX STD v1.0 |
+| Sensoren | RoomsenseboX, OptioniX, ConnectiX, PIReX | — |
+| Externe in- en uitgangen | AnaBoX, AlarmiX, ExpansiX\_16, I2Camp, IO-eXboX | ExpansiX v1.0 |
+| Adresseerbare ledschermen | MatriXpiXel, StatiX, DotstariX (in afwachting) | StatiX v2.0 |
+| Vermogen schakelen | PowerPiXel-ONE, PowerpiXel-TRIO, ControlPiXel-TRIO, FadepiXel, RelaypiXel, PowerQuad, PowerDot en RelayDot, oudere SparkBoX-ontwerpen | PowerPiXel v1.0, PowerPiXel-Trio v5.0, ControlPiXel-Trio v4.0 en v5.0, PowerQuad v1.0 |
+| Bediening door mensen | ControlliX scherm en toetsenbord (in afwachting) | — |
+| Andere ideeën | Battery-CapX, ChiXbox, USB-voedingsverdeling, WaterLevelX, HumanX (in afwachting) | — |
 
 ## Als er iets misloopt
 
