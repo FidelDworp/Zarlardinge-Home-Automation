@@ -485,6 +485,10 @@ De HVAC-controller is de **uitvoerder** van de verwarming. Hij vraagt elke 10 se
 
 *De IO-eXboX in S-HVAC. Zo krijgt de Photon genoeg uitgangen voor alle kringen en pompen.*
 
+![Bedradingsschema HVAC](fotos/bedrading_hvac.jpg)
+
+*Het bedradingsschema van de HVAC in de Photon-tijd. Bovenaan de kelder: de thermostaten en CO2-sensoren van de kamers, de IO-eXboX met zijn MCP23017 (I2C-adres 0x20) en de relais van de verwarmingskringen en pompen. Daaronder de DS18B20-temperatuursensoren op de T-Bus (boilers, ventilatie, voedingen) en de controller in de living met zijn PowerPixels. Onderaan de controller van de ECO-boiler. Rechts de lijst van alle 16 in- en uitgangen van de IO-eXboX.*
+
 ![Bégétube Ventilatieunit control module aansluitingen in kelder](fotos/album/begetube_ventilatieunit_control_module_aansluitingen_in_kelder.jpg)
 
 *De aansluitingen op de stuurmodule van de Bégétube-ventilatie in de kelder. Hier komt de 0-10 V van de AnaBoX toe.*
@@ -661,6 +665,10 @@ De B&B is de eerste kamer die van de Photon naar de ESP32-C6 overging. De contro
 
 *Dezelfde kast op tafel, voor de montage. Bovenaan op het aluminium: de zekeringen, één per lichtkring, allemaal gelabeld. Onderaan op de Trespa-plaat, van links naar rechts: de drivers van het buitenlicht, ACCESS3 (blauw), de vijf PowerPixels en de B&B-controller. Ervoor ligt het schema.*
 
+![Bedradingsschema B&B en ACCESS3](fotos/bedrading_access3_bandb.jpg)
+
+*Het bedradingsschema van deze kast (december 2026). Bovenaan staan de stappen om veilig te monteren en op te starten, en de pinnen van de RoomSense- en Option-stekker van ACCESS3. Rechtsboven: waar de buitenlichten en bewegingsmelders rond het huis hangen. Onderaan de kast zelf: links de drivers van het buitenlicht en ACCESS3, rechts de vijf PowerPixels (0 tot 4) met de schakelaars erover, en de B&B-controller. In het midden de zekeringen voor 5, 12 en 24 V.*
+
 ![De vijf PowerPixels van de B&B](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_powerpixels_2026-11-29.jpg)
 
 *De vijf PowerPixels, elk voor één lichtkring. Aan de witte klemmetjes hangen jouw drie schakelaars.*
@@ -690,6 +698,10 @@ Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de B&B. We
 
 *De SparkBoX met de Photon van R-BADK.*
 
+![Bedradingsschema BADK en SLAK](fotos/bedrading_badk_slak.jpg)
+
+*Het bedradingsschema van de badkamer en de slaapkamer. Links de kast boven het bad met de zekeringen en de SparkBoX van BADK. In het plafond van de badkamer hangen 17 leds op drie drivers, en de RoomSense-box. Rechts de kast boven het bed met de PowerPixel voor de leeslampjes, de bewegingsmelders in de dakrand en de drivers van het buitenlicht aan het terras en de veldzijde.*
+
 ![SparkBoX ingebouwd voor de R-ZITPLAATS](fotos/album/sparkbox_ingebouwd_voor_de_r_zitplaats.jpg)
 
 *De SparkBoX, ingebouwd voor R-ZITPLAATS.*
@@ -709,6 +721,10 @@ Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de B&B. We
 ![R-WASPLAATS & S-ACCESS kast](fotos/album/r_wasplaats_s_access_kast.jpg)
 
 *De kast van R-WASPLAATS en S-ACCESS.*
+
+![Bedradingsschema WASPL en ACCESS](fotos/bedrading_access1_waspl.jpg)
+
+*Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee PowerPixels (wasplaats en WC-vestiaire), de zekeringen en de klemmen naar de keuken.*
 
 ![SSRs boven aan R-INKOM in meterkast](fotos/album/ssrs_boven_aan_r_inkom_in_meterkast.jpg)
 
