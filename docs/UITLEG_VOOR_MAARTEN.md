@@ -542,6 +542,18 @@ Onze zonnepanelen leveren gemiddeld bijna 12.000 kWh per jaar, voor WONing en SC
 
 Rond het huis hangen buitenlichten met bewegingsmelders. Drie ACCESS-controllers krijgen elk een stuk van de muren, met dezelfde sketch.
 
+Het buitenlicht is in zones verdeeld, telkens een paar lampen met een eigen bewegingsmelder:
+
+| Zone | Waar | Wie stuurt het | Stand |
+| --- | --- | --- | --- |
+| W1 + D | Veldzijde en voordeur | ACCESS | in gebruik |
+| W3 + W4 | Veldzijde | ACCESS | in gebruik |
+| S1 + S2 | Tuinzijde (terras) | ACCESS | in gebruik |
+| N1 + N2 | Straatzijde | ACCESS | bedraad, nog niet in de sketch |
+| E1 + E2 | Binnenplaats | wordt de B&B-controller | gaat over naar de B&B |
+
+Op de ESP32 kan elke zone dimmen, met de Photon kon dat alleen aan of uit. De drivers van de lampen verwachten een stuursignaal van 5 V, dus daar zit een klein chipje tussen dat 3,3 V omzet naar 5 V. Een bewegingsmelder doet het licht van zijn zone 30 seconden aan.
+
 | Controller | Muren | Lichten | Stand |
 | --- | --- | --- | --- |
 | ACCESS1 | West en zuid | Voordeur, veldkant, terras | Nog te plaatsen, in de houten wand op de westmuur achter de zithoek van de dressing. Nu doet de oude Photon R8-ACCESS in mijn slaapkamer dat |
@@ -687,6 +699,26 @@ Alles in detail, met het schema en de foto’s: [BANDB](https://github.com/Fidel
 | Eetplaats (testbord) | 192.168.0.80 | Op de bank aan de eettafel; al op ESP32-C6, met alle sensoren om nieuwe versies te testen. De echte Eetplaats-controller is nog een Photon, in een wandkast op de westmuur |
 
 Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de B&B. Welke lampen en sensoren er per kamer aan hangen, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md).
+
+#### Wat er per kamer aangesloten wordt
+
+Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
+
+| Kamer | Temperatuur en vocht | Beweging | Licht | CO2 | Thermostaat | Lampen |
+| --- | --- | --- | --- | --- | --- | --- |
+| B&B | ✅ | 2: in de kamer en bovenaan de trap | ✅ | ✅ | eigen contact | 5 PowerPixels + 12 ledjes rond het podium |
+| Badkamer | ✅ | 1 | ✅ | ✅ | eigen contact | PowerPixels |
+| Inkom | ✅ | 3: in de inkom, het toilet en de vestiaire | ✅ | — | eigen contact | PowerPixels |
+| Keuken | ✅ | 1 | ✅ | — | via HVAC | PowerPixels |
+| Wasplaats | ✅ | 3: in de wasplaats en 2 in het plafond | ✅ | — | eigen contact | PowerPixels |
+| Eetplaats | ✅ | 1 | ✅ | — | via HVAC | PowerPixels |
+| Zitplaats | ✅ | 1 | ✅ | ✅ (tv-wand) | via HVAC | 2 PowerPixels (muurspots, tv) + 12 klokpixels |
+
+- **Temperatuur en vocht:** een DS18B20 en een DHT22 in de RoomSenseboX.
+- **CO2:** de nieuwe SCD41 op de I2C-bus. Hij komt in drie kamers.
+- **Thermostaat “via HVAC”:** in de keuken, de eetplaats en de zitplaats is de thermostaat rechtstreeks met de HVAC bedraad. In de andere kamers leest de controller het contact en stuurt hij een bericht naar de HVAC.
+
+**Wat verandert bij de overstap.** Een ESP32-pin mag nooit meer dan 3,3 V zien (een Photon verdroeg 5 V). Daarom vervang ik de oude bewegingsmelders in de kamers door een AM312, die op 3,3 V werkt. De oude CO2-meter (via PWM), de stofsensor en de alarm-LDR in de kast verdwijnen. De volledige tabel, pin per pin, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md) en in de Excel [Zarlar\_Photon\_inventaris\_v3](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/Zarlar_Photon_inventaris_v3.xlsx).
 
 #### Zo ziet het eruit in de andere kamers
 
