@@ -124,20 +124,23 @@ De adressen 192.168.0.50 tot .84 zijn voor de SCHuur gereserveerd. Geef je eigen
 
 De SCHuur is geen systeem uit een doos. Ik heb het stap voor stap zelf ontworpen, met een paar keuzes waar ik nog altijd achter sta.
 
-- **Lokaal, zonder cloud.** Alles draait in huis: de controllers, het Dashboard en de Raspberry Pi. Geen fabrikant kan zijn dienst stopzetten en zo je licht of verwarming uitschakelen. Dat heb ik geleerd van de Aqara-hub en de Particle Cloud.
-- **Elke controller werkt ook alleen.** Valt het netwerk, de RPi of het Dashboard uit, dan blijft elke kamer gewoon regelen.
-- **Eén ROOM-sketch voor alle kamers.** Wat per kamer verschilt (naam, lampen, sensoren), stel je in op de pagina `/settings`. Zo moet er maar één programma onderhouden worden, in plaats van een variant per kamer zoals in de Photon-tijd.
+Ik zet ze in de volgorde die jij belangrijk vindt: eerst **veiligheid**, dan **eenvoud**, dan **wat het kost**, en als laatste **mijn eigen uitvindingen**.
+
 - **Geen 230 V aan de lampen.** De verlichting en de controllers werken op 5, 12 en 24 V gelijkstroom, uit drie voedingen in de kelder. Dat is veilig om aan te raken, ook voor gasten in de B&B.
 - **Faalveilige schakelaars.** Jouw gewone schakelaars in de B&B hangen parallel over de lampuitgang. Werkt de controller of de Wi-Fi niet, dan doet de schakelaar het nog altijd. Elke lamp op een PowerPixel kan zo overbrugd worden (zie verder).
+- **Brandveilig gemonteerd.** De elektronica zit op Trespa, de stroomverdeling op aluminium, met een zekering per lichtkring (zie het volgende hoofdstuk).
+- **Elke controller werkt ook alleen.** Valt het netwerk, de RPi of het Dashboard uit, dan blijft elke kamer gewoon regelen.
+- **Lokaal, zonder cloud.** Alles draait in huis: de controllers, het Dashboard en de Raspberry Pi. Geen fabrikant kan zijn dienst stopzetten en zo je licht of verwarming uitschakelen. Dat heb ik geleerd van de Aqara-hub en de Particle Cloud.
+- **Eén ROOM-sketch voor alle kamers.** Wat per kamer verschilt (naam, lampen, sensoren), stel je in op de pagina `/settings`. Zo moet er maar één programma onderhouden worden, in plaats van een variant per kamer zoals in de Photon-tijd.
+- **Updates zonder kabel.** Een nieuwe versie zet je via de browser op `/update` van de controller. Je hoeft de kast niet open te doen.
+- **Apple Home op je gsm.** Een Matter-bridge op de RPi zet de lampen en sensoren in Apple Home. Dezelfde bridge kan ook in Google Home (zie Bediening).
+- **Van overal bereikbaar met Tailscale.** Een privé-tunnel, zonder poorten open te zetten in de router.
+- **Alles wordt gelogd.** Het Dashboard schrijft elke 5 minuten alle meetwaarden in Google Sheets. Wordt een kamer te koud, te vochtig of te benauwd, of zwijgt een controller, dan komt er een mail.
+- **Alles staat op GitHub.** Elke controller heeft een eigen repo met uitleg, schema’s, foto’s en een overdrachtsdocument. Zo kan iemand anders, of een AI zoals Gemini of Claude, verder zonder dat alles in mijn hoofd zit.
+- **Goedkoop.** Een ESP32-C6 kost een paar euro, veel minder dan een Photon of een merkcontroller. De rest zijn gewone onderdelen: UTP-kabel, ledstrips, autozekeringen en voedingen. Mijn printen laat ik maken bij JLCPCB in Shenzhen, voor een paar euro per stuk. Er is geen licentie en geen abonnement: Tailscale, GitHub en Google Sheets zijn gratis voor gebruik thuis.
 - **PowerPixels, mijn eigen uitvinding.** Een printje dat je aanstuurt zoals een gewoon ledje in een ledstrip, maar dat zware lampen of kleurenstrips schakelt en dimt. Je hangt ze achter elkaar aan één datadraad, zodat die ene draad een hele reeks lichtkringen stuurt. Toen ik de PowerPixel bedacht, had niemand zoiets gemaakt. Daar ben ik nog altijd fier op (zie “Hoe een PowerPixel werkt”).
 - **Het Zarlar shield, ook mijn ontwerp.** Eén print voor alle controllers: de kamers, HVAC, ECO-boiler, Smart Energy en het Dashboard. Er zitten de voeding, een zekering en vaste stekkers op voor sensoren en lampen, en een 3D-geprint kapje erover. Een ESP32 van een paar euro erop, en de controller is klaar (zie “Het shield”).
 - **De RoomSenseboX en de OptioniX, ook van mij.** De RoomSenseboX bundelt alle sensoren van een kamer (temperatuur, vocht, beweging, licht) op één ronde print aan het plafond, in een elegant 3D-geprint jasje in zwart of wit. De OptioniX-print verbindt op dezelfde eenvoudige manier alle andere sensoren en toestellen die een kamer zich kan wensen. Telkens volstaat één UTP-kabel naar de controller (zie “RoomSense en Option” en “De RoomSense-box aan het plafond”).
-- **Brandveilig gemonteerd.** De elektronica zit op Trespa, de stroomverdeling op aluminium, met een zekering per lichtkring (zie het volgende hoofdstuk).
-- **Alles wordt gelogd.** Het Dashboard schrijft elke 5 minuten alle meetwaarden in Google Sheets. Wordt een kamer te koud, te vochtig of te benauwd, of zwijgt een controller, dan komt er een mail.
-- **Apple Home op je gsm.** Een Matter-bridge op de RPi zet de lampen en sensoren in Apple Home. Dezelfde bridge kan ook in Google Home (zie Bediening).
-- **Van overal bereikbaar met Tailscale.** Een privé-tunnel, zonder poorten open te zetten in de router.
-- **Updates zonder kabel.** Een nieuwe versie zet je via de browser op `/update` van de controller. Je hoeft de kast niet open te doen.
-- **Alles staat op GitHub.** Elke controller heeft een eigen repo met uitleg, schema’s, foto’s en een overdrachtsdocument. Zo kan iemand anders, of een AI zoals Gemini of Claude, verder zonder dat alles in mijn hoofd zit.
 
 ## Brandveiligheid: zo heb ik het risico klein gemaakt
 
@@ -825,6 +828,20 @@ Eén regel is heilig: **een ESP32-pin ziet nooit meer dan 3,3 V**. De voeding va
 ![Roomsense en Option connectors op de Zarlar shield](fotos/album/roomsense_en_option_connectors_op_de_zarlar_shield.jpg)
 
 *De RoomSense- (RS) en Option-bus (OP) op het Zarlar shield, met daaronder de I2C-aansluiting.*
+
+#### De ConnectiX: een UTP-kabel makkelijk aansluiten
+
+Aan het andere eind van zo’n UTP-kabel zit een sensor of een toestel, en die hebben geen RJ45-stekker. Daarvoor ontwierp ik in 2018 de **ConnectiX** (“Connecting data cables with PCBs easier...”). Het is een print van ongeveer 10 op 8,5 cm met vier RJ45-bussen. Elke bus is pin voor pin (1 tot 8) doorverbonden met een Molex-stekkertje en met acht schroefklemmen. Er zitten geen onderdelen op, alleen koperbanen.
+
+Zo steek je de kabel van de controller in de bus, en schroef je de draadjes van een sensor, een schakelaar of een lamp vast in de klemmen. Je hoeft geen RJ45-stekker te krimpen en niets te solderen. Wil je iets anders aansluiten, dan draai je gewoon de klemmen los.
+
+![Het schema van de ConnectiX](fotos/connectix_schema.png)
+
+*Het schema: vier keer hetzelfde. Links de acht schroefklemmen, in het midden de RJ45-bus (X5, X10, X15, X20), rechts de Molex. Pin 1 gaat naar klem 1 en Molex 1, enzovoort.*
+
+![De print van de ConnectiX v1.0](fotos/connectix_print.png)
+
+*De print (99 × 85 mm): in elke hoek een RJ45-bus met daarboven of daaronder de Molex en vier dubbele schroefklemmen. De rode banen liggen bovenop de print, de blauwe aan de onderkant.*
 
 ### Het shield: van PhotoniX naar het Zarlar shield
 
