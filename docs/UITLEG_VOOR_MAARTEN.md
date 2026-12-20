@@ -1023,7 +1023,7 @@ I2C is erg populair: bijna elke moderne sensor heeft het. In de Arduino IDE gebr
 
 *De GY-SCD41: links de stekker met SDA, SCL, GND en VCC, rechts de sensor zelf in zijn metalen huisje. Vier draadjes, en hij hangt aan de I2C-bus.*
 
-**Waar komt de TSL2561?** Dat laat ik nog open. Vroeger zat hij op de Photon S-OUTSIDE, die de waarde naar alle andere Photons stuurde. Alle controllers hebben die waarde nodig: de kamers om te weten of het dag of nacht is, en ACCESS voor het buitenlicht. Elke ROOM- en ACCESS-controller kan de sensor uitlezen en de waarde aan de andere doorgeven. Welke het wordt, hangt af van welke controller het best bij een raam zit, waar de sensor altijd de hemel kan zien. Eén aandachtspunt: op het testbord was een defecte TSL2561 verdacht van herstarts, dus eerst testen met een nieuwe. Een alternatief op dezelfde I2C-bus is de TSL2584. Lichtsensoren zoals de OPT101 geven een analoge spanning en horen op een analoge pin, zoals de LDR.
+**Waar komt de TSL2561?** Dat laat ik nog open. Vroeger zat hij op de Photon S-OUTSIDE, die de waarde naar alle andere Photons stuurde. Alle controllers hebben die waarde nodig: de kamers om te weten of het dag of nacht is, en ACCESS voor het buitenlicht. Elke ROOM- en ACCESS-controller kan de sensor uitlezen en de waarde aan de andere doorgeven. Welke het wordt, hangt af van welke controller het best bij een raam zit, waar de sensor altijd de hemel kan zien. Eén aandachtspunt: op het testbord was een defecte TSL2561 verdacht van herstarts, dus eerst testen met een nieuwe. Een alternatief op dezelfde I2C-bus is de TSL2584.
 
 ### De RoomSense-box aan het plafond
 
