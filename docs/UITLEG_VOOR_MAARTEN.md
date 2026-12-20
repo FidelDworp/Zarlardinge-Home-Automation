@@ -8,6 +8,8 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 
 **Inhoud**
 
+- [Lees dit eerst](#lees-dit-eerst)
+- [Als er iets misloopt](#als-er-iets-misloopt)
 - [Waarom ik dit systeem bouw](#waarom-ik-dit-systeem-bouw)
 - [In het kort](#in-het-kort)
 - [Waar ik fier op ben](#waar-ik-fier-op-ben)
@@ -43,7 +45,6 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [Twee optionele printen op de Option-kabel](#twee-optionele-printen-op-de-option-kabel)
   - [Van tekenprogramma naar print uit China](#van-tekenprogramma-naar-print-uit-china)
   - [Al mijn ontwerpen](#al-mijn-ontwerpen)
-- [Als er iets misloopt](#als-er-iets-misloopt)
 - [Zelf leren en experimenteren](#zelf-leren-en-experimenteren)
   - [De bouwstenen](#de-bouwstenen)
   - [Wat je nodig hebt](#wat-je-nodig-hebt)
@@ -60,6 +61,47 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [Woordenlijst](#woordenlijst)
 - [Wat nog moet gebeuren](#wat-nog-moet-gebeuren)
 - [Meer lezen](#meer-lezen)
+
+## Lees dit eerst
+
+Heb je maar vijf minuten? Dit moet je weten. De rest van het document is uitleg, voor wie meer wil weten.
+
+1. **Je gewone schakelaars werken altijd.** In de B&B hangen ze rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”).
+2. **Overal lage spanning.** Lampen, schakelaars en controllers werken op 5, 12 of 24 V gelijkstroom. Daar krijg je geen schok van. De 230 V blijft in de kelder, in drie metalen voedingskasten.
+3. **Eén hoofdschakelaar zet alles af.** Die zit in de zekeringkast aan de keldertrap en voedt de drie voedingskasten. Zet hem af voor je iets opendoet.
+4. **Zekeringen zoals in een auto.** Elke lichtkring heeft er een, in de DC-zekeringkast in de badkamer en in de kasten zelf. Springt er een, vervang hem door een van dezelfde waarde, nooit zwaarder. Springt hij opnieuw, laat hem dan uit.
+5. **Bijna alles herstelt zich na een herstart.** Stekker 10 seconden uit en weer in. Wat je per kast doet, staat in de tabel hieronder.
+
+Het systeem werkt niet zoals een gewone elektrische installatie. Elke kamer heeft een eigen klein computertje, een **controller**. Wie daar niets van kent, vindt de moeilijke woorden in de **Woordenlijst** achteraan.
+
+## Als er iets misloopt
+
+Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn instellingen, ook na een stroompanne. Je gewone schakelaars in de B&B werken zolang er 12 V is.
+
+| Waar | Wat je merkt | Wat je doet |
+| --- | --- | --- |
+| Kastje inkomhal (Telenet-modem) | Niets bereikbaar, geen Wi-Fi in WONing en SCHuur | Stekker van de modem 10 s uit en weer in. Wacht 5 minuten: de controllers zoeken zelf opnieuw verbinding. |
+| Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel mij. |
+| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en mij bellen. |
+| Kast boven de B&B-deur | Eén lichtkring in de B&B blijft uit | Probeer de schakelaar. Werkt die ook niet: zekering van die kring nakijken. |
+| Kast boven de B&B-deur | Lampen reageren niet meer op Apple/Google Home of op beweging, schakelaars werken wel | De B&B-controller hangt. Open `http://192.168.0.75`. Opent die niet: de 5V-zekering van de controllers 10 s eruit en terug. |
+| Wandkasten van de Photon-rooms | Een oude kamer reageert niet meer | Meestal ligt het internet of de Particle Cloud plat; dat herstelt zich vanzelf. Anders de voeding van die Photon 10 s onderbreken. |
+| Mijn slaapkamer (HVAC, ECO, Smart Energy) | Rode rij op het Dashboard, of een alarmmail | Stekker van dat bordje 10 s uit en terug. De echte verwarming hangt nog niet van de HVAC af. |
+| Zitplaats (Dashboard en RPi) | Geen Apple Home, geen Portal, geen logging | Stekker van de RPi of het Dashboard 10 s uit en terug. Wacht 3 minuten. De kamers en de verwarming werken intussen gewoon verder. |
+| Overal | Een controller is echt kapot | Je kunt hem zelf vervangen zonder te programmeren: zie [Controller vervangen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md). |
+
+Twijfel je, laat alles staan en stuur me een berichtje. Ik kan van thuis uit meekijken.
+
+**Als ik er niet ben.** Niemand anders kent dit systeem zoals ik. Zoek dan geen gewone elektricien voor de domotica, maar een van deze twee vakmensen:
+
+- **Een elektronicus die met Arduino of ESP32 werkt.** Dat zijn mensen die microcontrollers programmeren en printjes solderen, bijvoorbeeld uit een maker-space, een technische school (elektronica-ICT) of een bedrijf in embedded elektronica of industriële automatisering. Wie een Arduino-sketch kan lezen en met een multimeter overweg kan, vindt zijn weg in mijn GitHub.
+- **Een installateur van ledverlichting op lage spanning** (12 en 24 V), voor de voedingen, de drivers, de zekeringen en de bekabeling.
+
+Voor alles op 230 V (de voedingskasten in de kelder, de zekeringkast) bel je een **erkende elektricien**. Geef de vakman deze pagina, de link naar mijn GitHub en het overdrachtsdocument van de controller in kwestie. Daarin staat alles wat hij of een AI nodig heeft.
+
+**Wachtwoorden.** Die staan nooit in dit document. De belangrijkste zitten in mijn **IZIMI-kluis**, en via die kluis kom je aan alle andere. De rest staat op mijn MacBook, in de Apple-sleutelhanger of in Google Wachtwoorden.
+
+**Reserveonderdelen.** ESP32’s, PowerPixels, zekeringen en andere onderdelen liggen in mijn werkplaats, in gelabelde schuifjes. Ik toon je waar alles ligt.
 
 ## Waarom ik dit systeem bouw
 
@@ -1180,24 +1222,6 @@ Een paar van die ontwerpen in het echt:
 
 *Een Arduino Nano met een OLED-schermpje.*
 
-## Als er iets misloopt
-
-Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn instellingen, ook na een stroompanne. Je gewone schakelaars in de B&B werken zolang er 12 V is.
-
-| Waar | Wat je merkt | Wat je doet |
-| --- | --- | --- |
-| Kastje inkomhal (Telenet-modem) | Niets bereikbaar, geen Wi-Fi in WONing en SCHuur | Stekker van de modem 10 s uit en weer in. Wacht 5 minuten: de controllers zoeken zelf opnieuw verbinding. |
-| Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel mij. |
-| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en mij bellen. |
-| Kast boven de B&B-deur | Eén lichtkring in de B&B blijft uit | Probeer de schakelaar. Werkt die ook niet: zekering van die kring nakijken. |
-| Kast boven de B&B-deur | Lampen reageren niet meer op Apple/Google Home of op beweging, schakelaars werken wel | De B&B-controller hangt. Open `http://192.168.0.75`. Opent die niet: de 5V-zekering van de controllers 10 s eruit en terug. |
-| Wandkasten van de Photon-rooms | Een oude kamer reageert niet meer | Meestal ligt het internet of de Particle Cloud plat; dat herstelt zich vanzelf. Anders de voeding van die Photon 10 s onderbreken. |
-| Mijn slaapkamer (HVAC, ECO, Smart Energy) | Rode rij op het Dashboard, of een alarmmail | Stekker van dat bordje 10 s uit en terug. De echte verwarming hangt nog niet van de HVAC af. |
-| Zitplaats (Dashboard en RPi) | Geen Apple Home, geen Portal, geen logging | Stekker van de RPi of het Dashboard 10 s uit en terug. Wacht 3 minuten. De kamers en de verwarming werken intussen gewoon verder. |
-| Overal | Een controller is echt kapot | Je kunt hem zelf vervangen zonder te programmeren: zie [Controller vervangen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md). |
-
-Twijfel je, laat alles staan en stuur me een berichtje. Ik kan van thuis uit meekijken.
-
 ## Zelf leren en experimenteren
 
 Je hoeft de SCHuur niet te begrijpen om zelf te beginnen. Begin klein, op je eigen tafel, los van alles wat hier draait. Elke stap werkt op zich, en je kunt stoppen wanneer je wilt.
@@ -1539,6 +1563,33 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 | Matterbridge | Programma op de RPi dat mijn controllers naar Matter vertaalt |
 | Google-hub | Een Google-toestel (Nest Mini, Nest Hub, Google TV Streamer) dat Matter-toestellen voor Google Home bedient |
 | Tailscale | Privé-tunnel om van buitenaf aan de toestellen thuis te kunnen |
+| Volt (V) | De spanning, de “druk” op de stroom. 230 V is het stopcontact, 5 tot 24 V is lage spanning, veilig om aan te raken |
+| Ampère (A) | Hoeveel stroom er loopt. Hoe meer ampère, hoe dikker de draad moet zijn |
+| Watt (W) | Het vermogen: volt maal ampère. Een lamp van 12 V en 2 A is 24 W |
+| Gelijkstroom (DC) | Stroom die altijd in dezelfde richting loopt, met een plus en een min, zoals uit een batterij |
+| Zekering | Een smeltdraadje dat doorbrandt als er te veel stroom loopt, voor de draad warm wordt |
+| Voeding | Een kastje dat 230 V omzet naar 5, 12 of 24 V gelijkstroom |
+| Driver (ledmodule) | Een kastje dat een vaste stroom naar ledjes stuurt, bv. 300 mA |
+| OUT en GND | De twee klemmen van een lampuitgang. Verbind je ze, dan brandt de lamp |
+| MOSFET | Een elektronische schakelaar zonder bewegende delen, die met een klein signaal een grote stroom schakelt |
+| Optocoupler | Een chipje dat een signaal met licht doorgeeft, zodat de controller en de lamp elektrisch gescheiden blijven |
+| Relais | Een schakelaar die door een elektromagneet omgezet wordt. Je hoort hem klikken |
+| Trespa | Een harde, brandvertragende plaat waarop de printjes gemonteerd zijn |
+| Photon | Het oude controllertje van Particle, dat nu vervangen wordt door de ESP32-C6 |
+| Raspberry Pi (RPi) | Een kleine computer, die de Portal en de Apple Home-bridge draait |
+| Portal | De webpagina op de RPi met alle controllers samen |
+| Dashboard | Het bord met 16 × 16 lampjes, dat alle controllers bewaakt en alles bijhoudt in Google Sheets |
+| Sensor | Een onderdeel dat iets meet: temperatuur, vocht, licht, beweging of CO2 |
+| PIR | Een bewegingsmelder |
+| LDR | Een lichtgevoelige weerstand, die meet hoe licht het in een kamer is |
+| DS18B20 / DHT22 | Sensoren voor temperatuur, en bij de DHT22 ook vocht |
+| CO2 | Een gas dat we uitademen. Hoe meer CO2, hoe muffer de lucht |
+| UTP-kabel / RJ45 | Een netwerkkabel met 8 draadjes, en de stekker die erop zit |
+| Bus | Een draad of een paar draden waar meerdere toestellen samen aan hangen |
+| I2C | Een bus met twee draden waarop sensoren met elk een eigen adres praten |
+| Pull-up | Een weerstand die een draad in rust naar 3,3 V trekt |
+| Print (PCB) | Een plaatje met koperbaantjes waarop de onderdelen gesoldeerd zijn |
+| AREI | De Belgische regels voor elektrische installaties |
 
 ## Wat nog moet gebeuren
 
@@ -1551,6 +1602,10 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
 - [ ] **Noodkaarten per kast**, reserveonderdelen en een lijst van de accounts (zonder wachtwoorden), zoals in het [overnameplan](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md).
+- [ ] **Plattegrond van het huis** toevoegen, met alle kasten, de drie voedingskasten, de DC-zekeringkast in de badkamer en de hoofdschakelaar aan de keldertrap.
+- [ ] **Groen-geel als min (AREI) bespreken:** samen bekijken wat haalbaar is, bijvoorbeeld de delen rond de DC-zekeringkast in de badkamer vervangen.
+- [ ] **Toegang tot de IZIMI-kluis regelen** voor Maarten en mama.
+- [ ] **De schuifjes met reserveonderdelen** in de werkplaats samen overlopen.
 
 ## Meer lezen
 
