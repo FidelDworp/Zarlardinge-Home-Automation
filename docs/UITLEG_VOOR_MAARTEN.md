@@ -268,6 +268,31 @@ De lamp hangt zo:
 
 *De eerste generatie PowerPixels, met zware MOSFETs als schakelaar.*
 
+#### Een variant: de PowerQuad (Quattro)
+
+De **PowerQuad** heeft dezelfde uitgangen als een PowerPixel, maar **vier kanalen** in plaats van drie, en hij wordt anders aangestuurd: er zit **geen WS2811-chipje** op. De controller stuurt elk kanaal rechtstreeks, met een eigen pin en een eigen PWM-signaal, via een RJ45-stekker (“4x PWM IN”).
+
+![Het schema van de PowerQuad](fotos/powerquad_schema.png)
+
+*Het schema van de PowerQuad (rev 1.0, december 2020, EasyEDA).*
+
+Zo werkt hij:
+
+1. **RJ45 (links):** één ader brengt VCC, één ader de signaalmassa (SGND), en vier aders komen van vier PWM-pinnen van de controller.
+2. **De optocouplers PC817:** het lichtje in elke PC817 hangt tussen VCC en een PWM-pin, met een weerstand van 220 ohm. Trekt de controller zijn pin laag, dan loopt er stroom en gaat het lichtje aan. Volgens de notitie op het schema is dat 23 mA bij 5 V.
+3. **De uitgang** is precies dezelfde als bij de PowerPixel: per kanaal een **NCE30H12K**, met 1 kOhm naar de gate, 10 kOhm naar PGND en een indicatieledje (CH1 tot CH4). De vier uitgangen heten O-1 tot O-4, elk met een eigen PGND.
+4. Ook hier zijn de signaalmassa (SGND) en de massa van de lampen (PGND) gescheiden.
+
+**Het verschil met de PowerPixel.** Een PowerPixel hangt in een ketting aan één datadraad, dus je kunt er veel achter elkaar hangen. Een PowerQuad heeft vier pinnen van de controller nodig, maar is eenvoudiger: er zit geen chipje tussen, en een gewoon PWM-signaal volstaat.
+
+**Stroom per kanaal.** De print is op dezelfde manier getekend. Ik heb ze nagemeten: de koperbaan van elke MOSFET naar zijn OUT- en GND-klem is ongeveer 3 mm breed, en wordt ongeveer 2 mm aan de soldeerpunten van de klem. Met hetzelfde koper (35 µm) kom je dus op dezelfde grens als bij de PowerPixel: **ongeveer 4 A per kanaal**. Met brugjes tussen de uitgangen ongeveer 8 A voor twee kanalen, 12 A voor drie en 16 A voor alle vier, als de draden en de zekering dat ook aankunnen.
+
+**Let op bij de ESP32.** Het schema rekent met 5 V op VCC, zoals bij de Photon. Een pin van de ESP32 verdraagt geen 5 V. Gebruik je een PowerQuad aan een ESP32, zet dan **3,3 V op VCC**. De stroom door het lichtje zakt dan naar ongeveer 9 mA. Of de MOSFET dan nog altijd goed opengaat, moet ik eerst testen.
+
+![De print van de PowerQuad v1.0](fotos/powerquad_print.jpg)
+
+*De print van de PowerQuad v1.0. Bovenaan de RJ45 voor de vier PWM-signalen, in het midden de vier optocouplers (OC-1 tot OC-4), onderaan de vier MOSFET’s (Q1 tot Q4) met hun brede koperbanen naar OUT en GND.*
+
 ### Overbruggen: de lamp aanzetten zonder controller
 
 Wat de PowerPixel doet, kan elk contact doen: **verbind OUT met GND, en de lamp brandt op volle kracht.** Daar is geen controller, geen Wi-Fi en geen software voor nodig. Alleen de 12V-voeding en de zekering van die kring moeten in orde zijn.
