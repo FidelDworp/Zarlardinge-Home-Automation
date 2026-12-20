@@ -1156,6 +1156,10 @@ Zo steek je de kabel van de controller in de bus, en schroef je de draadjes van 
 
 *De print (99 × 85 mm): in elke hoek een RJ45-bus met daarboven of daaronder de Molex en vier dubbele schroefklemmen. De rode banen liggen bovenop de print, de blauwe aan de onderkant.*
 
+![Pinbezetting van de ConnectiX voor RoomSense en Option](fotos/connectix_pinout.png)
+
+*Welke draad waar komt: bovenaan de RoomSense-bus (rood), onderaan de Option-bus (paars). Elke pin van de RJ45-bus gaat naar zijn eigen schroefklem, 1 tot 8. De namen ernaast (D3, A2, …) zijn nog die van de pinnen op de Photon; de volgorde is dezelfde als op het Zarlar shield: pin 7 is altijd GND, pin 8 is 3,3 V, en bij Option is pin 1 5 V en pin 6 de PiXel-lijn.*
+
 #### De OptioniX: de ronde variant onder een kapje
 
 De **OptioniX** (2018) doet hetzelfde voor de Option-stekker, maar is rond (ongeveer 7 cm) en past onder hetzelfde zwarte of witte kapje als de RoomSenseboX. Zo kan hij netjes aan het plafond of aan de muur hangen. Ik heb er nog in voorraad, maar heb hem nog niet in huis gebruikt.
