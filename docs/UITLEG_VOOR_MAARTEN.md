@@ -39,6 +39,8 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [Hoe de gegevens stromen](#hoe-de-gegevens-stromen)
   - [De controller zelf](#de-controller-zelf)
   - [Een nieuwe controller in gebruik nemen](#een-nieuwe-controller-in-gebruik-nemen)
+  - [Waar de controller dingen onthoudt: NVS](#waar-de-controller-dingen-onthoudt-nvs)
+  - [De /json: wat de controller vertelt](#de-json-wat-de-controller-vertelt)
 - [Mijn eigen ontwerpen](#mijn-eigen-ontwerpen)
   - [RoomSense en Option: twee vaste stekkers per kamer](#roomsense-en-option-twee-vaste-stekkers-per-kamer)
   - [Het shield: van PhotoniX naar het Zarlar shield](#het-shield-van-photonix-naar-het-zarlar-shield)
@@ -953,6 +955,40 @@ Elke nieuwe of vervangen controller doorloopt dezelfde stappen. Je hoeft niets t
 
 Het volledige stappenplan, met wat je doet als iets niet lukt, staat in [Controller vervangen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md). **Belangrijk:** de nieuwe controller krijgt **hetzelfde IP-adres** als de oude. Dan werken het Dashboard, de Portal en Apple Home meteen verder, zonder iets opnieuw te koppelen.
 
+### Waar de controller dingen onthoudt: NVS
+
+Een ESP32 heeft twee soorten geheugen. Het **werkgeheugen** (RAM) is snel, maar wordt leeg als de stroom uitvalt, net als bij een pc. Daarom heeft hij ook een stukje **flashgeheugen** dat alles bewaart zonder stroom, zoals een USB-stick. Een deel daarvan heet **NVS** (Non-Volatile Storage, “geheugen dat niet vervliegt”).
+
+NVS werkt als een klein kaartenbakje: elke instelling heeft een **naam** (een sleutel) en een **waarde**, bijvoorbeeld `room_name = Eetplaats` of `setpoint = 20.5`. Daar staat alles in wat je op `/settings` invult:
+
+- de naam van de kamer, het Wi-Fi-netwerk en het wachtwoord, en het vaste IP-adres;
+- de lampen: hoeveel, hun namen, kleuren en vermogen, en hoe ze reageren op beweging;
+- de sensoren: welke er aan staan, en welke DS18B20 de kamertemperatuur meet;
+- de regeling: de gewenste temperatuur, de ventilatie, het nachtlampje;
+- tellers die een herstart moeten overleven, zoals het verbruik in kWh.
+
+Zo onthoudt een controller zijn instellingen na een stroompanne. En als je een **nieuwe versie** van de sketch op de controller zet, blijft de NVS gewoon staan: alleen het programma verandert, de instellingen niet. Het **configbestand** van daarnet is eigenlijk een afdruk van die NVS (zonder de wachtwoorden), die je op een nieuwe controller kunt terugzetten.
+
+### De /json: wat de controller vertelt
+
+**JSON** (spreek uit: “djee-son”) is een eenvoudige manier om gegevens als tekst op te schrijven, die zowel mensen als computers kunnen lezen. Het zijn paren van **naam** en **waarde** tussen accolades, gescheiden door komma’s. Bijvoorbeeld:
+
+```
+{"a":86400,"f":20.4,"c":21.0,"b":1,"h":55,"k":640,"m":80,"o":0,"t":"P=01001","pw":12.5}
+```
+
+Elke controller zet op het adres `/json` op elk moment zo’n regel klaar met al zijn meetwaarden en toestanden. In dit voorbeeld: de controller draait al een dag (`a` = 86400 seconden), het is 20,4 °C (`f`), gevraagd is 21 °C (`c`), dus hij vraagt warmte (`b` = 1). De lucht is 55 % vochtig (`h`), er is 640 ppm CO2 (`k`), het is licht (`m` = 80) en geen nacht (`o` = 0). Van de vijf lampen brandt de tweede en de vijfde (`t`), samen 12,5 W (`pw`).
+
+De namen zijn bewust kort (één of twee letters), zodat de regel klein blijft. De volledige lijst van alle sleutels staat in [TECHNIEK](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/TECHNIEK.md), hoofdstuk 5.
+
+**Wie leest de /json?**
+
+- **Het Dashboard** haalt van elke controller de `/json` op, kleurt zijn lampjes (groen, oranje, rood) en schrijft elke 5 minuten een rij in Google Sheets. Zo zie je achteraf hoe warm, vochtig of benauwd het waar was.
+- **De Raspberry Pi** gebruikt dezelfde `/json` voor de Portal en voor Apple Home: de temperatuur en de lampen die je op je gsm ziet, komen hier vandaan.
+- **Jij**: surf naar bv. `http://192.168.0.71/json`, of haal hem op met `curl` in de Terminal (zie de oefeningen).
+
+Omdat al die toestellen op de namen in de `/json` rekenen, is dat een **contract**: een sleutel verandert nooit zomaar van betekenis. Een nieuwe meting krijgt een nieuwe sleutel.
+
 ## Mijn eigen ontwerpen
 
 Naast de PowerPixel heb ik nog meer zelf ontworpen: de vaste stekkers **RoomSense** en **Option**, het **shield** waar elke controller op zit, en de **RoomSense-box** aan het plafond. Ze dragen allemaal mijn merknaam **iTroniX**. Je hoeft ze niet te begrijpen om het huis te gebruiken, maar ze verklaren waarom alles zo eenvoudig in te pluggen is.
@@ -1617,6 +1653,10 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 | Pull-up | Een weerstand die een draad in rust naar 3,3 V trekt |
 | Print (PCB) | Een plaatje met koperbaantjes waarop de onderdelen gesoldeerd zijn |
 | AREI | De Belgische regels voor elektrische installaties |
+| NVS | Het geheugen van de controller dat zijn instellingen bewaart, ook zonder stroom |
+| JSON | Gegevens als tekst, in paren van naam en waarde, leesbaar voor mens en computer |
+| Access point (AP) | Een eigen klein Wi-Fi-netwerk dat een nieuwe controller maakt, zodat je hem je thuis-Wi-Fi kunt geven |
+| Configbestand | Een back-up van alle instellingen van één kamer, zonder wachtwoorden |
 
 ## Wat nog moet gebeuren
 
