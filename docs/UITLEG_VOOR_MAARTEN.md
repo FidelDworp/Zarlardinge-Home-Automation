@@ -1351,6 +1351,7 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
 - [ ] **Noodkaarten per kast**, reserveonderdelen en een lijst van de accounts (zonder wachtwoorden), zoals in het [overnameplan](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md).
+- [ ] **Stroomlimiet per PowerPixel-kanaal** opzoeken (koperbanen, soldeerpunten, klemmen) en het getal in dit doc zetten.
 
 ## Meer lezen
 
