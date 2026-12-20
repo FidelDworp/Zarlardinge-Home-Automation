@@ -13,6 +13,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 - [Waarom ik dit systeem bouw](#waarom-ik-dit-systeem-bouw)
 - [In het kort](#in-het-kort)
 - [Waar ik fier op ben](#waar-ik-fier-op-ben)
+- [De stroom in huis: 230 V en laagspanning](#de-stroom-in-huis-230-v-en-laagspanning)
 - [Brandveiligheid: zo heb ik het risico klein gemaakt](#brandveiligheid-zo-heb-ik-het-risico-klein-gemaakt)
 - [Licht zonder domotica: de PowerPixel overbruggen](#licht-zonder-domotica-de-powerpixel-overbruggen)
   - [Hoe een PowerPixel werkt](#hoe-een-powerpixel-werkt)
@@ -37,7 +38,6 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 - [Onder de motorkap](#onder-de-motorkap)
   - [Hoe de gegevens stromen](#hoe-de-gegevens-stromen)
   - [De controller zelf](#de-controller-zelf)
-  - [Gelijkstroom: waarom, en wat je moet weten](#gelijkstroom-waarom-en-wat-je-moet-weten)
 - [Mijn eigen ontwerpen](#mijn-eigen-ontwerpen)
   - [RoomSense en Option: twee vaste stekkers per kamer](#roomsense-en-option-twee-vaste-stekkers-per-kamer)
   - [Het shield: van PhotoniX naar het Zarlar shield](#het-shield-van-photonix-naar-het-zarlar-shield)
@@ -188,6 +188,35 @@ Ik zet ze in de volgorde die jij belangrijk vindt: eerst **veiligheid**, dan **e
 - **PowerPixels, mijn eigen uitvinding.** Een printje dat je aanstuurt zoals een gewoon ledje in een ledstrip, maar dat zware lampen of kleurenstrips schakelt en dimt. Je hangt ze achter elkaar aan één datadraad, zodat die ene draad een hele reeks lichtkringen stuurt. Toen ik de PowerPixel bedacht, had niemand zoiets gemaakt. Daar ben ik nog altijd fier op (zie “Hoe een PowerPixel werkt”).
 - **Het Zarlar shield, ook mijn ontwerp.** Eén print voor alle controllers: de kamers, HVAC, ECO-boiler, Smart Energy en het Dashboard. Er zitten de voeding, een zekering en vaste stekkers op voor sensoren en lampen, en een 3D-geprint kapje erover. Een ESP32 van een paar euro erop, en de controller is klaar (zie “Het shield”).
 - **De RoomSenseboX en de OptioniX, ook van mij.** De RoomSenseboX bundelt alle sensoren van een kamer (temperatuur, vocht, beweging, licht) op één ronde print aan het plafond, in een elegant 3D-geprint jasje in zwart of wit. De OptioniX (rond, onder hetzelfde kapje) en de ConnectiX verbinden op dezelfde eenvoudige manier alle andere sensoren en toestellen die een kamer zich kan wensen. Telkens volstaat één UTP-kabel naar de controller (zie “RoomSense en Option” en “De RoomSense-box aan het plafond”).
+
+## De stroom in huis: 230 V en laagspanning
+
+Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, en daarom zet ik hier eerlijk de voor- en nadelen op een rij.
+
+**Waarom ik het zo deed**
+
+- **Veel veiliger voor gasten en kinderen.** Aan een lamp, een schakelaar of een draad in de B&B staat nergens 230 V.
+- **Ledlampen werken van nature op gelijkstroom.** Een 230V-ledlamp heeft een ingebouwde voeding. Daarin gaat energie verloren als warmte, en meestal maakt ze de lamp ook moeilijk of niet dimbaar. Hier zit die voeding centraal in de kelder in plaats van in elke lamp. Zo zijn alle leds makkelijk en zuinig te dimmen.
+- **Dimmen en schakelen is eenvoudig, en veel goedkoper** met een PowerPixel. Er komt geen duur gekeurd 230V-relais of -dimmer per lamp aan te pas.
+
+**Waar je op moet letten**
+
+- **Lage spanning betekent hoge stroom.** Daarom lopen er dikke leidingen (6 mm²) van de kelder naar de DC-zekeringkast in de badkamer, en zit er op elke lichtkring een zekering. Een kortsluiting op 12 V geeft geen schok, maar kan wel een draad heet maken. De zekeringen en de brandveilige montage (Trespa en aluminium) zijn er precies daarvoor.
+- **Spanningsval:** op een lange kabel zakt 12 V merkbaar. Dat meet ik nog na, met alle lampen aan.
+- **Eén plaats voor alle voeding.** Valt de 12V-voeding in de kelder uit, dan valt alle verlichting op 12 V uit, ook via de gewone schakelaars. Een reservevoeding is dus belangrijk.
+- **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
+- **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent.
+
+**Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
+
+1. **Voeding in de kelder.** Drie voedingen zetten 230 V (16 A) om: 24 V (6,5 A, 150 W), 12 V (16,7 A, 200 W) en 5 V (70 A, 350 W). Elke voeding heeft haar eigen rij klemmen, met een zekering per uitgang.
+2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de verdeelkast in de westwand van de badkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg bijna niet zakt.
+3. **Verdeelkast in de badkamer.** Daar komt elke spanning op een eigen klemmenstrook, met kleine zekeringen (0,75 mm²-draadjes) per vertrek. Alle minnen (GND) komen samen op een gemeenschappelijke strook.
+4. **Power Boxen.** Van daaruit gaat een 2G6-kabel naar een Power Box voor 24 V en een voor 12 V. Elke Power Box heeft weer 7 uitgangen met elk een zekering van 0,5 mm², voor de controllers en lampen in de buurt.
+
+Zo heeft elke draad, van de kelder tot aan de lamp, zijn eigen zekering die past bij zijn dikte. De tekening van dit alles staat hieronder, bij de foto van de verdeelkast in “Brandveiligheid”. Daarna volgen de details: de PowerPixels, de bediening, de systemen en de elektronica.
+
+Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen en schakelaars, dan kan dat per kamer. De controller blijft dan alleen meten en de verwarming vragen.
 
 ## Brandveiligheid: zo heb ik het risico klein gemaakt
 
@@ -907,35 +936,6 @@ De controllers sturen zelf niets naar het internet. Een beveiligde verbinding na
 ### De controller zelf
 
 Overal hetzelfde bordje: een **ESP32-C6**, op een eigen print, het **Zarlar shield**. Dat shield heeft de voeding (5 V, met zekering) en stekkers voor de sensoren en de lampen. Elke controller heeft een vast IP-adres, onthoudt zijn instellingen na een stroompanne, en krijgt nieuwe software via de browser.
-
-### Gelijkstroom: waarom, en wat je moet weten
-
-Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, en daarom zet ik hier eerlijk de voor- en nadelen op een rij.
-
-**Waarom ik het zo deed**
-
-- **Veel veiliger voor gasten en kinderen.** Aan een lamp, een schakelaar of een draad in de B&B staat nergens 230 V.
-- **Ledlampen werken van nature op gelijkstroom.** Een 230V-ledlamp heeft een ingebouwde voeding. Daarin gaat energie verloren als warmte, en meestal maakt ze de lamp ook moeilijk of niet dimbaar. Hier zit die voeding centraal in de kelder in plaats van in elke lamp. Zo zijn alle leds makkelijk en zuinig te dimmen.
-- **Dimmen en schakelen is eenvoudig, en veel goedkoper** met een PowerPixel. Er komt geen duur gekeurd 230V-relais of -dimmer per lamp aan te pas.
-
-**Waar je op moet letten**
-
-- **Lage spanning betekent hoge stroom.** Daarom lopen er dikke leidingen (6 mm²) van de kelder naar de DC-zekeringkast in de badkamer, en zit er op elke lichtkring een zekering. Een kortsluiting op 12 V geeft geen schok, maar kan wel een draad heet maken. De zekeringen en de brandveilige montage (Trespa en aluminium) zijn er precies daarvoor.
-- **Spanningsval:** op een lange kabel zakt 12 V merkbaar. Dat meet ik nog na, met alle lampen aan.
-- **Eén plaats voor alle voeding.** Valt de 12V-voeding in de kelder uit, dan valt alle verlichting op 12 V uit, ook via de gewone schakelaars. Een reservevoeding is dus belangrijk.
-- **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
-- **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent.
-
-**Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
-
-1. **Voeding in de kelder.** Drie voedingen zetten 230 V (16 A) om: 24 V (6,5 A, 150 W), 12 V (16,7 A, 200 W) en 5 V (70 A, 350 W). Elke voeding heeft haar eigen rij klemmen, met een zekering per uitgang.
-2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de verdeelkast in de westwand van de badkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg bijna niet zakt.
-3. **Verdeelkast in de badkamer.** Daar komt elke spanning op een eigen klemmenstrook, met kleine zekeringen (0,75 mm²-draadjes) per vertrek. Alle minnen (GND) komen samen op een gemeenschappelijke strook.
-4. **Power Boxen.** Van daaruit gaat een 2G6-kabel naar een Power Box voor 24 V en een voor 12 V. Elke Power Box heeft weer 7 uitgangen met elk een zekering van 0,5 mm², voor de controllers en lampen in de buurt.
-
-Zo heeft elke draad, van de kelder tot aan de lamp, zijn eigen zekering die past bij zijn dikte. De tekening van dit alles staat bij de foto van de verdeelkast, onder “Brandveiligheid”.
-
-Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen en schakelaars, dan kan dat per kamer. De controller blijft dan alleen meten en de verwarming vragen.
 
 ## Mijn eigen ontwerpen
 
