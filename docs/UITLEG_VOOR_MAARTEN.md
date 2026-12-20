@@ -56,6 +56,17 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [Veiligheid: de gouden regels](#veiligheid-de-gouden-regels)
   - [Zelf iets ontwerpen](#zelf-iets-ontwerpen)
   - [Woordenlijst](#woordenlijst)
+- [Fotoalbum](#fotoalbum)
+  - [Het begin: 2014 tot 2018](#het-begin-2014-tot-2018)
+  - [PhotoniX, SparkBoX en de Photon-controllers](#photonix-sparkbox-en-de-photon-controllers)
+  - [Het Zarlar shield (ESP32)](#het-zarlar-shield-esp32)
+  - [Sensoren en de RoomSenseboX](#sensoren-en-de-roomsensebox)
+  - [Licht: PowerPixels, strips en lampen](#licht-powerpixels-strips-en-lampen)
+  - [De matrix](#de-matrix)
+  - [Kasten, bedrading en zekeringen](#kasten-bedrading-en-zekeringen)
+  - [HVAC, ECO-boiler en ventilatie](#hvac-eco-boiler-en-ventilatie)
+  - [Toegang](#toegang)
+  - [Experimenteren met de ESP32](#experimenteren-met-de-esp32)
 - [Wat nog moet gebeuren](#wat-nog-moet-gebeuren)
 - [Meer lezen](#meer-lezen)
 
@@ -137,6 +148,14 @@ Ik weet dat je bang bent voor brand. Dat neem ik ernstig. Ik heb 36 jaar bij Hon
 
 Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervangen. Springt er een, vervang ze dan door een van **dezelfde waarde**, nooit zwaarder. Springt ze opnieuw, laat ze dan uit en zoek de oorzaak.
 
+![3 voedingskasten in de SCH kelder](fotos/album/3_voedingskasten_in_de_sch_kelder.jpg)
+
+*De drie voedingskasten in de kelder van de SCHuur. Op de deur staat wat erin gaat en eruit komt: 230 V (16 A) in, en 5 V (70 A), 12 V (13 A) en 24 V (6,5 A) gelijkstroom uit.*
+
+![Eén van de 3 voedingskasten in de SCH kelder](fotos/album/een_van_de_3_voedingskasten_in_de_sch_kelder.jpg)
+
+*Eén voedingskast open: de voeding (rechts) en twee verdeelstrips, in een metalen kast.*
+
 ## Licht zonder domotica: de PowerPixel overbruggen
 
 Dit is het belangrijkste hoofdstuk voor wie de domotica niet vertrouwt: **elke lamp die via een PowerPixel brandt, kun je ook zonder controller, zonder Wi-Fi en zonder software aanzetten.** Je verbindt gewoon twee klemmen met elkaar. Zo werken jouw schakelaars in de B&B nu al.
@@ -157,6 +176,14 @@ De lamp hangt zo:
 - De **plus** (+12 V) gaat altijd rechtstreeks naar de lamp, via de zekering van die kring.
 - De PowerPixel zit aan de **min-kant**. Als de controller “aan” zegt, verbindt hij **OUT met GND** en brandt de lamp.
 - Een klein ledje op de print toont of het kanaal aan staat.
+
+![PowerPixel_4.0 geleverd uit China](fotos/album/powerpixel_4_0_geleverd_uit_china.jpg)
+
+*PowerPixel 4.0, zoals ze uit China geleverd worden.*
+
+![De PowerQuad v1.0](fotos/album/de_powerquad_v1_0.jpg)
+
+*De PowerQuad v1.0: vier geschakelde uitgangen op één print (OUT-1 tot OUT-4, elk met zijn GND).*
 
 ### Overbruggen: de lamp aanzetten zonder controller
 
@@ -299,6 +326,22 @@ De HVAC-controller is de **uitvoerder** van de verwarming. Hij vraagt elke 10 se
 
 **Stand:** testopstelling op een bord in mijn slaapkamer. De **echte verwarming wordt nog gestuurd door de oude Photon S-HVAC**. Pas als de nieuwe controller weken zonder fouten draait, neemt hij het over.
 
+![Beide huidige kastjes voor S-HVAC met Photon](fotos/album/beide_huidige_kastjes_voor_s_hvac_met_photon.jpg)
+
+*De twee huidige kastjes van S-HVAC in de kelder, nog met de Photon: links de relaiskast, rechts de controller.*
+
+![HVAC testopstelling (opvolger voor in kelder)](fotos/album/hvac_testopstelling_opvolger_voor_in_kelder.jpg)
+
+*De HVAC-testopstelling op het Zarlar shield met de ESP32-C6. Die komt later in de plaats van de Photon in de kelder.*
+
+![AnaBoX zoals voor 0-10V ventilatieunit](fotos/album/anabox_zoals_voor_0_10v_ventilatieunit.jpg)
+
+*Het schema van de AnaBoX v2.0: die maakt van het PWM-signaal van de controller 0 tot 10 V voor de ventilatie-unit.*
+
+![Demo bordje voor maarten voor de ventilatie 0-10V DC regeling](fotos/album/demo_bordje_voor_maarten_voor_de_ventilatie_0_10v_dc_regeling.jpg)
+
+*Een demobordje voor jou, Maarten: een ESP32 met een AnaBoX om de 0-10 V-regeling van de ventilatie te leren kennen.*
+
 ### ECO-boiler: de zonneboiler
 
 Een boiler van 490 liter krijgt warmte van de zonnecollector op het dak en van de twee houtkachels.
@@ -309,6 +352,10 @@ Een boiler van 490 liter krijgt warmte van de zonnecollector op het dak en van d
 - De houtkachels hebben hun eigen pompen; die hangen niet aan deze controller.
 
 **Stand:** draait echt, sinds begin 2026.
+
+![40A SSR module voor ECO boiler bediening (R-INKOM)](fotos/album/40a_ssr_module_voor_eco_boiler_bediening_r_inkom.jpg)
+
+*De 40 A SSR (halfgeleiderrelais) die de ECO-boiler schakelt. Hij hangt bij R-INKOM.*
 
 ### Smart Energy: zon, net en de Tesla
 
@@ -332,6 +379,10 @@ Rond het huis hangen buitenlichten met bewegingsmelders. Drie ACCESS-controllers
 
 De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de controller kan dimmen. Bij ACCESS3 werkte op 18/11 alleen E2 goed: N2 gaf geen licht en E1 hapert. Dat moeten we samen herstellen, met een ladder.
 
+![SCHuur toegangscontrole module aan de achterdeur. 2e relais is nu Bovendeur (B&B)](fotos/album/schuur_toegangscontrole_module_aan_de_achterdeur_2e_relais_is_nu_boven.jpg)
+
+*De module voor de toegang aan de achterdeur. Het tweede relais stuurt nu de bovendeur van de B&B.*
+
 ### Dashboard en Raspberry Pi
 
 **Het Dashboard** (in de zitplaats) is een ESP32 met een bord van 16 × 16 lampjes. Elke rij is een controller, elke kleur een toestand: groen is goed, rood is een probleem. Elke 5 minuten schrijft het van alle controllers een rij in een **Google Sheet**. Die Sheets sturen een mail als iets misloopt, bv. een kamer die te koud of te vochtig wordt, of een controller die niets meer stuurt.
@@ -343,6 +394,10 @@ De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de 
 3. de **energiebeslissingen**: hij geeft Smart Energy de opdracht om de Tesla te laden.
 
 Valt de RPi uit, dan werken alle controllers gewoon verder. Alleen Apple Home en de Portal zijn dan weg.
+
+![Zarlar matrix met controller op achterkant](fotos/album/zarlar_matrix_met_controller_op_achterkant.jpg)
+
+*De Zarlar MATRIX: elk lichtje toont een waarde van een controller, met de legende eronder. De controller zit op de achterkant.*
 
 ### De kamers (rooms)
 
@@ -478,6 +533,10 @@ Zo zijn de 8 aders verdeeld (stand van de ROOM-sketch; GP = vrije pin):
 
 Eén regel is heilig: **een ESP32-pin ziet nooit meer dan 3,3 V**. De voeding van een sensor mag 5 V zijn, het signaal niet.
 
+![Roomsense en Option connectors op de Zarlar shield](fotos/album/roomsense_en_option_connectors_op_de_zarlar_shield.jpg)
+
+*De RoomSense- (RS) en Option-bus (OP) op het Zarlar shield, met daaronder de I2C-aansluiting.*
+
 ### Het shield: van PhotoniX naar het Zarlar shield
 
 Een controllerbordje alleen is te kwetsbaar om in een kast te hangen. Daarom zit het op een **shield**: een print van mij met de voeding, de zekering, de stekkers en de beveiliging.
@@ -492,7 +551,19 @@ Een controllerbordje alleen is te kwetsbaar om in een kast te hangen. Daarom zit
 
 Van de PhotoniX maakte ik een vijftal versies. Het was een bordje dat alles kon: naast RoomSense en Option ook aanraaktoetsen, een scherm, spraak, een mp3-speler, een vingerafdruklezer en een radiozender. Ik wilde het systeem via mijn bedrijfje iTroniX op de markt brengen. Dat lukte niet: het was niet genoeg gestandaardiseerd, en de Photons waren te onstabiel door hun zwakke Wi-Fi en hun kleine werkgeheugen. Die zoektocht vertel ik je liever eens mondeling.
 
+![Eerste PhotoniX Shield PCB](fotos/album/eerste_photonix_shield_pcb.jpg)
+
+*Het eerste PhotoniX shield, voor de Particle Photon.*
+
 Nu is er een volledig nieuwe generatie, met een andere processor. Dankzij de hulp van AI zijn de software en de webpagina’s veel professioneler geworden. Zo zou het systeem nu wel op de markt kunnen komen, maar iTroniX is intussen gestopt.
+
+![Een ESP32C6 op de Zarlar shield](fotos/album/een_esp32c6_op_de_zarlar_shield.jpg)
+
+*Een ESP32-C6 op het Zarlar shield.*
+
+![Zarlar ESP32 shield met kapje](fotos/album/zarlar_esp32_shield_met_kapje.jpg)
+
+*Het Zarlar shield in zijn 3D-geprint kapje.*
 
 #### De laatste versie: ESP32-C6 Zarlar shield v2.0
 
@@ -532,6 +603,14 @@ Daarover komt een **3D-geprint kapje** van 80 mm, in **zwart of wit** naargelang
 - een tunnel voor de RJ45-stekker, zodat die erin kan blijven zitten.
 
 Sinds oktober 2026 gebruik ik een kleine bewegingsmelder op 3,3 V (AM312) in plaats van de grote van 5 V. Die zit naast de RJ45-stekker, en daarom is de kegel van het nieuwe kapje scheef. Ik tekende het kapje in **OpenSCAD**, samen met een AI: alle maten staan als getallen in een tekstbestand, dus een aanpassing is snel gedaan. Het printen laat ik doen bij een 3D-printer in de buurt.
+
+![RoomsenseboX met nieuwe PIR sensor](fotos/album/roomsensebox_met_nieuwe_pir_sensor.jpg)
+
+*De RoomSenseboX met de nieuwe PIR-sensor.*
+
+![Roomsense en wit kapje](fotos/album/roomsense_en_wit_kapje.jpg)
+
+*De RoomSense-print in een wit kapje.*
 
 ### Van tekenprogramma naar print uit China
 
@@ -892,6 +971,394 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 | Matterbridge | Programma op de RPi dat mijn controllers naar Matter vertaalt |
 | Google-hub | Een Google-toestel (Nest Mini, Nest Hub, Google TV Streamer) dat Matter-toestellen voor Google Home bedient |
 | Tailscale | Privé-tunnel om van buitenaf aan de toestellen thuis te kunnen |
+
+## Fotoalbum
+
+Hier staan al mijn foto’s van het systeem, van de eerste proeven in 2014 tot vandaag, per onderwerp en ongeveer in volgorde van tijd. De titels heb ik er zelf bij gezet. De belangrijkste foto’s staan ook al hoger in dit doc, bij het stuk waar ze bij horen.
+
+### Het begin: 2014 tot 2018
+
+![iTroniX Logo 2014](fotos/album/itronix_logo_2014.jpg)
+
+*iTroniX Logo 2014*
+
+![iTroniX ontwerpen voor boot-electronica](fotos/album/itronix_ontwerpen_voor_boot_electronica.jpg)
+
+*iTroniX ontwerpen voor boot-electronica*
+
+![TecMate verkoopt al mijn Diagnose en Service electronics uitvindingen (2014)](fotos/album/tecmate_verkoopt_al_mijn_diagnose_en_service_electronics_uitvindingen.jpg)
+
+*TecMate verkoopt al mijn Diagnose en Service electronics uitvindingen (2014)*
+
+![Mijn eerste PCB ontwerp pakket waarmee ik alle MackX ontwerpen maakte](fotos/album/mijn_eerste_pcb_ontwerp_pakket_waarmee_ik_alle_mackx_ontwerpen_maakte.jpg)
+
+*Mijn eerste PCB ontwerp pakket waarmee ik alle MackX ontwerpen maakte*
+
+![DHT22 Temp & Humi sensor test (2014)](fotos/album/dht22_temp_humi_sensor_test_2014.jpg)
+
+*DHT22 Temp & Humi sensor test (2014)*
+
+![SparkBoX experiments (2014)](fotos/album/sparkbox_experiments_2014.jpg)
+
+*SparkBoX experiments (2014)*
+
+![PT1000 sensor TC opamp test (2015)](fotos/album/pt1000_sensor_tc_opamp_test_2015.jpg)
+
+*PT1000 sensor TC opamp test (2015)*
+
+![Particle Spark Core-Relay shield (2016)](fotos/album/particle_spark_core_relay_shield_2016.jpg)
+
+*Particle Spark Core-Relay shield (2016)*
+
+![Smartec SMT172 Temp sensor test](fotos/album/smartec_smt172_temp_sensor_test.jpg)
+
+*Smartec SMT172 Temp sensor test*
+
+![Arduino Nano met OLED display](fotos/album/arduino_nano_met_oled_display.jpg)
+
+*Arduino Nano met OLED display*
+
+![2 Oled displays op breadboard w Particle SPARK (2016)](fotos/album/2_oled_displays_op_breadboard_w_particle_spark_2016.jpg)
+
+*2 Oled displays op breadboard w Particle SPARK (2016)*
+
+![OLED display in werking](fotos/album/oled_display_in_werking.jpg)
+
+*OLED display in werking*
+
+![Mijn ontwerp voor een Analoog automatisch kippendeurtje (2016)](fotos/album/mijn_ontwerp_voor_een_analoog_automatisch_kippendeurtje_2016.jpg)
+
+*Mijn ontwerp voor een Analoog automatisch kippendeurtje (2016)*
+
+![Experiment met Particle SPARK controller met SD kaart music box module & LCD display (2017)](fotos/album/experiment_met_particle_spark_controller_met_sd_kaart_music_box_module.jpg)
+
+*Experiment met Particle SPARK controller met SD kaart music box module & LCD display (2017)*
+
+![Batt-CapX pcb (2017)](fotos/album/batt_capx_pcb_2017.jpg)
+
+*Batt-CapX pcb (2017)*
+
+![Twee RPi aangekocht jan 2018](fotos/album/twee_rpi_aangekocht_jan_2018.jpg)
+
+*Twee RPi aangekocht jan 2018*
+
+![Experimenten met RPi april 2018](fotos/album/experimenten_met_rpi_april_2018.jpg)
+
+*Experimenten met RPi april 2018*
+
+![Ontwikkeling van WaterlevelX om nivo van regenwaterputten te meten](fotos/album/ontwikkeling_van_waterlevelx_om_nivo_van_regenwaterputten_te_meten.jpg)
+
+*Ontwikkeling van WaterlevelX om nivo van regenwaterputten te meten*
+
+![WaterlevelX module met Arduino en OLED display](fotos/album/waterlevelx_module_met_arduino_en_oled_display.jpg)
+
+*WaterlevelX module met Arduino en OLED display*
+
+### PhotoniX, SparkBoX en de Photon-controllers
+
+![Vroege PhotoniX shield met enkele elementen gemonteerd](fotos/album/vroege_photonix_shield_met_enkele_elementen_gemonteerd.jpg)
+
+*Vroege PhotoniX shield met enkele elementen gemonteerd*
+
+![PhotoniX shield met Transmitter 455Mhz module](fotos/album/photonix_shield_met_transmitter_455mhz_module.jpg)
+
+*PhotoniX shield met Transmitter 455Mhz module*
+
+![PhotoniX met EMIC text-to-speech module](fotos/album/photonix_met_emic_text_to_speech_module.jpg)
+
+*PhotoniX met EMIC text-to-speech module*
+
+![PhotoniX met fingerprint module](fotos/album/photonix_met_fingerprint_module.jpg)
+
+*PhotoniX met fingerprint module*
+
+![Eerste generatie PhotoniX, PowerpiXels en ConnectiX](fotos/album/eerste_generatie_photonix_powerpixels_en_connectix.jpg)
+
+*Eerste generatie PhotoniX, PowerpiXels en ConnectiX*
+
+![Oude PhotoniX shield met OLED display en knopcel (R-INKOM)](fotos/album/oude_photonix_shield_met_oled_display_en_knopcel_r_inkom.jpg)
+
+*Oude PhotoniX shield met OLED display en knopcel (R-INKOM)*
+
+![Eerste ontwerp van SparkBoX-150W shield (2016)](fotos/album/eerste_ontwerp_van_sparkbox_150w_shield_2016.jpg)
+
+*Eerste ontwerp van SparkBoX-150W shield (2016)*
+
+![SparkBoX met R-BADK photon controller](fotos/album/sparkbox_met_r_badk_photon_controller.jpg)
+
+*SparkBoX met R-BADK photon controller*
+
+![SparkBoX ingebouwd voor de R-ZITPLAATS](fotos/album/sparkbox_ingebouwd_voor_de_r_zitplaats.jpg)
+
+*SparkBoX ingebouwd voor de R-ZITPLAATS*
+
+![Huidige R-Zitplaats controller](fotos/album/huidige_r_zitplaats_controller.jpg)
+
+*Huidige R-Zitplaats controller*
+
+### Het Zarlar shield (ESP32)
+
+![Eerste test om Photon shield om te vormen naar ESP32](fotos/album/eerste_test_om_photon_shield_om_te_vormen_naar_esp32.jpg)
+
+*Eerste test om Photon shield om te vormen naar ESP32*
+
+![Zarlar shield](fotos/album/zarlar_shield.jpg)
+
+*Zarlar shield*
+
+![Zarlar ESP32 shield kapje](fotos/album/zarlar_esp32_shield_kapje.jpg)
+
+*Zarlar ESP32 shield kapje*
+
+![Zarlar shield met een Pixelstrip om te testen (Voor Sjalay)](fotos/album/zarlar_shield_met_een_pixelstrip_om_te_testen_voor_sjalay.jpg)
+
+*Zarlar shield met een Pixelstrip om te testen (Voor Sjalay)*
+
+![SJALAY controller voor HVAC en verlichting](fotos/album/sjalay_controller_voor_hvac_en_verlichting.jpg)
+
+*SJALAY controller voor HVAC en verlichting*
+
+![Simulatiebord voor ROOMS](fotos/album/simulatiebord_voor_rooms.jpg)
+
+*Simulatiebord voor ROOMS*
+
+### Sensoren en de RoomSenseboX
+
+![Eerste sense box met GAS sensor module](fotos/album/eerste_sense_box_met_gas_sensor_module.jpg)
+
+*Eerste sense box met GAS sensor module*
+
+![Eerste Roomsense behuizing experiment](fotos/album/eerste_roomsense_behuizing_experiment.jpg)
+
+*Eerste Roomsense behuizing experiment*
+
+![RoomsenseboX ontwerp](fotos/album/roomsensebox_ontwerp.jpg)
+
+*RoomsenseboX ontwerp*
+
+![RoomsenseboX PCB](fotos/album/roomsensebox_pcb.jpg)
+
+*RoomsenseboX PCB*
+
+![Roomsensebox met oude 5V PIR sensor](fotos/album/roomsensebox_met_oude_5v_pir_sensor.jpg)
+
+*Roomsensebox met oude 5V PIR sensor*
+
+![Roomsense en zwart kapje](fotos/album/roomsense_en_zwart_kapje.jpg)
+
+*Roomsense en zwart kapje*
+
+![5V PIR sensors om in Zarlardinge te gebruiken](fotos/album/5v_pir_sensors_om_in_zarlardinge_te_gebruiken.jpg)
+
+*5V PIR sensors om in Zarlardinge te gebruiken*
+
+![Nieuwe 3v3 PIR sensor](fotos/album/nieuwe_3v3_pir_sensor.jpg)
+
+*Nieuwe 3v3 PIR sensor*
+
+![Experimenten met RADAR sensors ipv PIR sensors](fotos/album/experimenten_met_radar_sensors_ipv_pir_sensors.jpg)
+
+*Experimenten met RADAR sensors ipv PIR sensors*
+
+![Experimenten met RADAR sensors ipv PIR sensors en DUST sensor](fotos/album/experimenten_met_radar_sensors_ipv_pir_sensors_en_dust_sensor.jpg)
+
+*Experimenten met RADAR sensors ipv PIR sensors en DUST sensor*
+
+![Recentste CO2 sensor](fotos/album/recentste_co2_sensor.jpg)
+
+*Recentste CO2 sensor*
+
+![Voorraad CO2 sensors voor SCHuur](fotos/album/voorraad_co2_sensors_voor_schuur.jpg)
+
+*Voorraad CO2 sensors voor SCHuur*
+
+![MAX31865 omzetter voor PT1000 sensor (S-ECO controller)](fotos/album/max31865_omzetter_voor_pt1000_sensor_s_eco_controller.jpg)
+
+*MAX31865 omzetter voor PT1000 sensor (S-ECO controller)*
+
+### Licht: PowerPixels, strips en lampen
+
+![WS2811S = Addresseerbare pixel IC voor PowerPiXel](fotos/album/ws2811s_addresseerbare_pixel_ic_voor_powerpixel.jpg)
+
+*WS2811S = Addresseerbare pixel IC voor PowerPiXel*
+
+![Eerste PowerpiXel-TRIO experiment](fotos/album/eerste_powerpixel_trio_experiment.jpg)
+
+*Eerste PowerpiXel-TRIO experiment*
+
+![FadePiXel & PowerPiXel QUATTRO experiment](fotos/album/fadepixel_powerpixel_quattro_experiment.jpg)
+
+*FadePiXel & PowerPiXel QUATTRO experiment*
+
+![Eerste generatie PowerPiXel met zware MosFETs](fotos/album/eerste_generatie_powerpixel_met_zware_mosfets.jpg)
+
+*Eerste generatie PowerPiXel met zware MosFETs*
+
+![De 5 powerpixels van de B&B](fotos/album/de_5_powerpixels_van_de_b_b.jpg)
+
+*De 5 powerpixels van de B&B*
+
+![PowerPixels voor R-KEUKEN](fotos/album/powerpixels_voor_r_keuken.jpg)
+
+*PowerPixels voor R-KEUKEN*
+
+![300 mA stroommodule voor 24 LEDs in serie](fotos/album/300_ma_stroommodule_voor_24_leds_in_serie.jpg)
+
+*300 mA stroommodule voor 24 LEDs in serie*
+
+![Testen van 14 LED lampen 2.5W voor R-BADK (2016)](fotos/album/testen_van_14_led_lampen_2_5w_voor_r_badk_2016.jpg)
+
+*Testen van 14 LED lampen 2.5W voor R-BADK (2016)*
+
+![Verlichtingsdetail in slaapkamer (R-BADK)](fotos/album/verlichtingsdetail_in_slaapkamer_r_badk.jpg)
+
+*Verlichtingsdetail in slaapkamer (R-BADK)*
+
+![Dressing verlichting op verdieping](fotos/album/dressing_verlichting_op_verdieping.jpg)
+
+*Dressing verlichting op verdieping*
+
+![Addresseerbare strips voor op muur voorbereid](fotos/album/addresseerbare_strips_voor_op_muur_voorbereid.jpg)
+
+*Addresseerbare strips voor op muur voorbereid*
+
+![RGB strips voor traptreden](fotos/album/rgb_strips_voor_traptreden.jpg)
+
+*RGB strips voor traptreden*
+
+![RGB strips voor traptreden voorbereid met edge connectors](fotos/album/rgb_strips_voor_traptreden_voorbereid_met_edge_connectors.jpg)
+
+*RGB strips voor traptreden voorbereid met edge connectors*
+
+![RGB strips onder ons Zwevend bed (nog niet op R-BADK controller)](fotos/album/rgb_strips_onder_ons_zwevend_bed_nog_niet_op_r_badk_controller.jpg)
+
+*RGB strips onder ons Zwevend bed (nog niet op R-BADK controller)*
+
+### De matrix
+
+![MatriXpiXel pcb (2017)](fotos/album/matrixpixel_pcb_2017.jpg)
+
+*MatriXpiXel pcb (2017)*
+
+![Experiment voor een status strip wat later de Matrix werd](fotos/album/experiment_voor_een_status_strip_wat_later_de_matrix_werd.jpg)
+
+*Experiment voor een status strip wat later de Matrix werd*
+
+![16x16 matrix met addresseerbare pixels](fotos/album/16x16_matrix_met_addresseerbare_pixels.jpg)
+
+*16x16 matrix met addresseerbare pixels*
+
+![RGB matrices in de West plint (nog niet op R-BADK controller)](fotos/album/rgb_matrices_in_de_west_plint_nog_niet_op_r_badk_controller.jpg)
+
+*RGB matrices in de West plint (nog niet op R-BADK controller)*
+
+![Een RGB matriX in de West plint (voorkant)](fotos/album/een_rgb_matrix_in_de_west_plint_voorkant.jpg)
+
+*Een RGB matriX in de West plint (voorkant)*
+
+![Een RGB matriX in de West plint (achterkant)](fotos/album/een_rgb_matrix_in_de_west_plint_achterkant.jpg)
+
+*Een RGB matriX in de West plint (achterkant)*
+
+### Kasten, bedrading en zekeringen
+
+![Verdeelkast met fuses in de badkamer W wand](fotos/album/verdeelkast_met_fuses_in_de_badkamer_w_wand.jpg)
+
+*Verdeelkast met fuses in de badkamer W wand*
+
+![Voorbereiding bedrading op muur](fotos/album/voorbereiding_bedrading_op_muur.jpg)
+
+*Voorbereiding bedrading op muur*
+
+![Voorbereiding in R-Zitpl kast](fotos/album/voorbereiding_in_r_zitpl_kast.jpg)
+
+*Voorbereiding in R-Zitpl kast*
+
+![R-WASPLAATS & S-ACCESS kast](fotos/album/r_wasplaats_s_access_kast.jpg)
+
+*R-WASPLAATS & S-ACCESS kast*
+
+![SSRs boven aan R-INKOM in meterkast](fotos/album/ssrs_boven_aan_r_inkom_in_meterkast.jpg)
+
+*SSRs boven aan R-INKOM in meterkast*
+
+![De bedradingskast in voorbereiding](fotos/album/de_bedradingskast_in_voorbereiding.jpg)
+
+*De bedradingskast in voorbereiding*
+
+![Bedrading in de B&B boven deur](fotos/album/bedrading_in_de_b_b_boven_deur.jpg)
+
+*Bedrading in de B&B boven deur*
+
+![De ACCESS3 controller en de current modules](fotos/album/de_access3_controller_en_de_current_modules.jpg)
+
+*De ACCESS3 controller en de current modules*
+
+### HVAC, ECO-boiler en ventilatie
+
+![S-HVAC relaismodule kast in kelder SCHuur](fotos/album/s_hvac_relaismodule_kast_in_kelder_schuur.jpg)
+
+*S-HVAC relaismodule kast in kelder SCHuur*
+
+![S-HVAC Photon controller kastje in de kelder](fotos/album/s_hvac_photon_controller_kastje_in_de_kelder.jpg)
+
+*S-HVAC Photon controller kastje in de kelder*
+
+![S-HVAC Photon Thermostaat en Ventilatieaansluitingen](fotos/album/s_hvac_photon_thermostaat_en_ventilatieaansluitingen.jpg)
+
+*S-HVAC Photon Thermostaat en Ventilatieaansluitingen*
+
+![IO-eXboX assembled (2017)](fotos/album/io_exbox_assembled_2017.jpg)
+
+*IO-eXboX assembled (2017)*
+
+![IO-eXboX IO expander gebruikt in S-HVAC](fotos/album/io_exbox_io_expander_gebruikt_in_s_hvac.jpg)
+
+*IO-eXboX IO expander gebruikt in S-HVAC*
+
+![Nieuwe HVAC kastjes met Zarlar shield](fotos/album/nieuwe_hvac_kastjes_met_zarlar_shield.jpg)
+
+*Nieuwe HVAC kastjes met Zarlar shield*
+
+![Bégétube Ventilatieunit control module aansluitingen in kelder](fotos/album/begetube_ventilatieunit_control_module_aansluitingen_in_kelder.jpg)
+
+*Bégétube Ventilatieunit control module aansluitingen in kelder*
+
+![Eerste AnaBoX PCB (2017)](fotos/album/eerste_anabox_pcb_2017.jpg)
+
+*Eerste AnaBoX PCB (2017)*
+
+![Eerste ECO-boiler controller (OEG)](fotos/album/eerste_eco_boiler_controller_oeg.jpg)
+
+*Eerste ECO-boiler controller (OEG)*
+
+### Toegang
+
+![Een ESP32 based dual relay module gebruikt voor SCHuur toegangscontrole](fotos/album/een_esp32_based_dual_relay_module_gebruikt_voor_schuur_toegangscontrol.jpg)
+
+*Een ESP32 based dual relay module gebruikt voor SCHuur toegangscontrole*
+
+![Voorraad gekochte ESP32 based relay modules](fotos/album/voorraad_gekochte_esp32_based_relay_modules.jpg)
+
+*Voorraad gekochte ESP32 based relay modules*
+
+### Experimenteren met de ESP32
+
+![Mijn eerste ESP32 experimenten (Sept2024)](fotos/album/mijn_eerste_esp32_experimenten_sept2024.jpg)
+
+*Mijn eerste ESP32 experimenten (Sept2024)*
+
+![ESP32 experimenteershield met voeding](fotos/album/esp32_experimenteershield_met_voeding.jpg)
+
+*ESP32 experimenteershield met voeding*
+
+![Oudere ESP32 module op zijn shield voor experimentjes](fotos/album/oudere_esp32_module_op_zijn_shield_voor_experimentjes.jpg)
+
+*Oudere ESP32 module op zijn shield voor experimentjes*
+
+![Collectie ESP32 controllers om te experimenteren](fotos/album/collectie_esp32_controllers_om_te_experimenteren.jpg)
+
+*Collectie ESP32 controllers om te experimenteren*
 
 ## Wat nog moet gebeuren
 
