@@ -46,6 +46,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [De bouwstenen](#de-bouwstenen)
   - [Wat je nodig hebt](#wat-je-nodig-hebt)
   - [Een leerpad, stap voor stap](#een-leerpad-stap-voor-stap)
+  - [Drie oefenprojecten van Leon](#drie-oefenprojecten-van-leon)
   - [Je eigen ventilatie als voorbeeld](#je-eigen-ventilatie-als-voorbeeld)
   - [De Terminal op je MacBook](#de-terminal-op-je-macbook)
   - [Mijn repo’s op GitHub](#mijn-repos-op-github)
@@ -449,6 +450,8 @@ Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen
 
 Naast de PowerPixel heb ik nog meer zelf ontworpen: de vaste stekkers **RoomSense** en **Option**, het **shield** waar elke controller op zit, en de **RoomSense-box** aan het plafond. Ze dragen allemaal mijn merknaam **iTroniX**. Je hoeft ze niet te begrijpen om het huis te gebruiken, maar ze verklaren waarom alles zo eenvoudig in te pluggen is.
 
+**Waarom eindigen mijn namen op een X?** PhotoniX, SparkBoX, PIReX, RoomSenseboX: de X komt van mijn bedrijf **iTroniX C.V.**, met de X als kenmerk. Het was de bedoeling om al die ontwerpen onder die naam in mijn online winkel te verkopen.
+
 ### RoomSense en Option: twee vaste stekkers per kamer
 
 Elke kamercontroller heeft twee **RJ45-bussen**, dezelfde als voor een netwerkkabel. Er gaat geen netwerk over, wel 8 gewone draden: voeding (5 V en 3,3 V), massa en de signalen van de sensoren. Een gewone UTP-kabel vind je overal, de stekker past maar op één manier en je hoeft niets te solderen.
@@ -610,6 +613,48 @@ Alles op dat shield werkt op 5 of 12 V. Er komt geen 230 V aan te pas.
 5. **Een lamp schakelen.** Hang een PowerPixel met een 12V-lampje aan het shield en bedien het van op je webpagina: aan, uit, dimmen.
 6. **Updaten zonder kabel (OTA).** Voeg een pagina `/update` toe en zet een nieuwe versie op het bordje via de browser, zoals bij mijn controllers.
 7. **Verder kijken.** Lees de `/json` van een van mijn controllers, of pas iets aan in de sketch van je eigen ventilatie.
+
+### Drie oefenprojecten van Leon
+
+Deze zomer begon ik met Leon, de zoon van Pieter, aan drie kleine projecten. Hij liet ze staan waar hij was: jij kunt ze overnemen. Alles staat in mijn repo [Games-with-kids/Leon](https://github.com/FidelDworp/Games-with-kids/tree/main/Leon), met de sketches, de bedradingsschema’s en de uitleg. Ze staan los van de SCHuur, dus je kunt niets kapotmaken.
+
+Let op: ze draaien op een gewone **ESP32 WROOM DevKit**, niet op de ESP32-C6 van mijn controllers. Kies als board *ESP32 Dev Module*. Je hebt twee libraries nodig: **ESPAsyncWebServer** en **AsyncTCP**. In de sketches staat `JOUW_WIFI_SSID` en `JOUW_WIFI_WACHTWOORD`: vul daar je eigen wifi in. Zet je wachtwoord nooit terug op GitHub. Begin met project 1, dan 2, dan 3.
+
+#### 1. De ultrasone slinger
+
+Je hangt een gewichtje aan een touw en zet er een ultrasone afstandssensor voor, een **HC-SR04**. De ESP32 meet elke 150 ms de afstand en toont die als live grafiek op een webpagina. Die open je op je gsm of laptop via `http://leonlab.local`.
+
+**Hoe de sensor werkt.** De ESP32 geeft een korte puls van 10 µs op TRIG. De sensor stuurt dan een geluidsgolf uit die je niet hoort. Zolang die onderweg is naar het voorwerp en terug, staat de ECHO-pin hoog. Uit die tijd volgt de afstand: tijd × 0,0343 cm/µs (de snelheid van geluid), gedeeld door 2, want het geluid gaat heen en terug.
+
+**De sketch, stuk voor stuk** (`Ultrasoon_Slinger_v0`):
+
+- **Bovenaan** staan de instellingen: de wifi, de naam `leonlab`, de pinnen (TRIG op GPIO5, ECHO op GPIO18) en het meetinterval van 150 ms.
+- **`meetAfstandCm()`** geeft de puls en wacht met `pulseIn` op de echo, hoogstens 30 ms (±5 m). Komt er geen echo, dan geeft ze -1 terug.
+- **`setup()`** draait één keer bij het opstarten. Ze zet de seriële monitor aan (115200), maakt verbinding met de wifi en toont het IP-adres. Dan start ze een webserver met twee adressen. Op `/` staat de webpagina, op `/data` de laatste meting als JSON, bijvoorbeeld `{"afstand_cm": 23.4}`.
+- **`loop()`** draait altijd opnieuw. Ze meet elke 150 ms, met `millis()` in plaats van `delay()`, zodat de webserver intussen blijft werken. Een foute meting gooit ze weg: dan blijft de vorige waarde staan.
+- **`index_html.h`** is de webpagina zelf. Een stukje JavaScript vraagt elke 150 ms `/data` op en tekent de curve met Chart.js. De pagina staat in een apart bestand omdat de Arduino IDE struikelt over JavaScript in de sketch. Beide bestanden openen samen, als twee tabbladen.
+
+**Veiligheid.** De ECHO-pin geeft 5 V terug, en een ESP32-pin verdraagt maar 3,3 V. Daarom gaat ECHO eerst door een **spanningsdeler** van 1 kΩ en 2 kΩ: 5 V × 2/3 = 3,3 V. Dat is dezelfde gouden regel als in de domotica.
+
+**Waar Leon stopte.** Meten en tonen werkt in deze eerste versie. Het rekenwerk moest nog komen: hoe lang duurt één slingering (de periode), en hoe snel wordt de uitwijking kleiner (de demping)? Vergelijk je periode met de formule T = 2π √(L/g), met L de lengte van het touw.
+
+#### 2. De dubbele afstandssensor
+
+Dit is dezelfde sketch met een tweede sensor erbij: een **Sharp GP2Y0A710K0F**. Die meet met infrarood licht, van 1 m tot 5,5 m. De Sharp geeft geen puls maar een **spanning**: hoe verder het voorwerp, hoe lager. Die gaat rechtstreeks naar GPIO36, want ze blijft onder 3,3 V.
+
+Wat er nieuw is in de sketch:
+
+- **`meetAfstandIrCm()`** leest de spanning in millivolt met `analogReadMilliVolts`. Met de formule uit de datasheet, afstand = 137500 / (mV − 1125), wordt dat centimeters. Buiten 100–550 cm geeft ze -1.
+- In **`setup()`** wordt de analoge ingang ingesteld: 12 bit en een bereik tot ±3,3 V.
+- **`/data`** geeft nu twee waarden: `afstand_hc_cm` en `afstand_ir_cm`.
+
+Zo leer je het verschil tussen een sensor die een **tijd** meet (de HC-SR04) en een die een **spanning** geeft (de Sharp). Je kunt ze ook naast elkaar vergelijken. Tip: zet een condensator van 10 µF tussen VCC en GND, vlak bij de Sharp.
+
+#### 3. De ECO Digital Twin
+
+Dit is geen sketch maar een webpagina: [ECO Digital Twin](https://fideldworp.github.io/Games-with-kids/Leon/ECO_Digital_Twin/ECO_Digital_Twin.html). Je opent ze in elke browser. Ze simuleert onze zonneboiler: de collector op het dak, de pomp en de boiler. Je kunt de instellingen van de regeling (de **PID**) aanpassen en zien wat er gebeurt, zonder aan de echte installatie te komen.
+
+In `algoritme_samenvatting.txt` staat de pompregeling in het kort, in fasen. Bij een snel opwarmende collector start de pomp vroeg (vroegstart), anders warmt ze eerst op. Daarna regelt ze met een PID rond 2,5 °C temperatuurverschil, en bouwt ze af en stopt als er geen warmte meer komt. Twee beveiligingen gaan altijd voor: geen pomp als het water vanzelf rondloopt (thermosifon), en de pomp op vol vermogen vanaf 90 °C (oververhitting). Bij de README staat ook veel uitleg over hoe de echte installatie werkt.
 
 ### Je eigen ventilatie als voorbeeld
 
