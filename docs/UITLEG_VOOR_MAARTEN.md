@@ -1602,61 +1602,60 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 
 ### Woordenlijst
 
-| Woord | Betekenis |
-| --- | --- |
-| ESP32 | Klein computertje met Wi-Fi |
-| Controller | Een ESP32 met zijn programma, die één installatie of kamer regelt |
-| Sketch | Een programma voor de ESP32 (`.ino`-bestand) |
-| Arduino IDE | Het programma waarmee je sketches schrijft en uploadt |
-| Pin / GPIO | Een aansluiting op de ESP32 (in of uit) |
-| Shield | De print waar de ESP32 op steekt, met voeding en stekkers |
-| PowerPixel | Mijn printje dat een lamp schakelt en dimt, aangestuurd zoals een ledje in een ledstrip |
-| PWM | Snel aan en uit schakelen om “half aan” te maken |
-| OTA | Over The Air: een nieuwe sketch uploaden via Wi-Fi |
-| `/json` | Webadres van een controller met al zijn meetwaarden |
-| `.bin`-bestand | Een gecompileerde sketch, klaar om op een controller te zetten |
-| IP-adres | Het huisnummer van een toestel in het netwerk, bv. 192.168.0.71 |
-| mDNS / `.local` | Een naam in plaats van een nummer, bv. `pwmtest.local` |
-| NVS | Geheugen in de ESP32 dat instellingen bewaart na een herstart |
-| Terminal | Venster waarin je commando’s typt in plaats van te klikken |
-| ssh | Commando om op een ander toestel te werken, bv. de RPi |
-| Repo | Een online map op GitHub met alle bestanden en de geschiedenis van een project |
-| Fork | Je eigen kopie van een repo op GitHub |
-| Matter | Gemeenschappelijke standaard waarmee toestellen in Apple Home, Google Home en andere apps verschijnen |
-| Matterbridge | Programma op de RPi dat mijn controllers naar Matter vertaalt |
-| Google-hub | Een Google-toestel (Nest Mini, Nest Hub, Google TV Streamer) dat Matter-toestellen voor Google Home bedient |
-| Tailscale | Privé-tunnel om van buitenaf aan de toestellen thuis te kunnen |
-| Volt (V) | De spanning, de “druk” op de stroom. 230 V is het stopcontact, 5 tot 24 V is lage spanning, veilig om aan te raken |
-| Ampère (A) | Hoeveel stroom er loopt. Hoe meer ampère, hoe dikker de draad moet zijn |
-| Watt (W) | Het vermogen: volt maal ampère. Een lamp van 12 V en 2 A is 24 W |
-| Gelijkstroom (DC) | Stroom die altijd in dezelfde richting loopt, met een plus en een min, zoals uit een batterij |
-| Zekering | Een smeltdraadje dat doorbrandt als er te veel stroom loopt, voor de draad warm wordt |
-| Voeding | Een kastje dat 230 V omzet naar 5, 12 of 24 V gelijkstroom |
-| Driver (ledmodule) | Een kastje dat een vaste stroom naar ledjes stuurt, bv. 300 mA |
-| OUT en GND | De twee klemmen van een lampuitgang. Verbind je ze, dan brandt de lamp |
-| MOSFET | Een elektronische schakelaar zonder bewegende delen, die met een klein signaal een grote stroom schakelt |
-| Optocoupler | Een chipje dat een signaal met licht doorgeeft, zodat de controller en de lamp elektrisch gescheiden blijven |
-| Relais | Een schakelaar die door een elektromagneet omgezet wordt. Je hoort hem klikken |
-| Trespa | Een harde, brandvertragende plaat waarop de printjes gemonteerd zijn |
-| Photon | Het oude controllertje van Particle, dat nu vervangen wordt door de ESP32-C6 |
-| Raspberry Pi (RPi) | Een kleine computer, die de Portal en de Apple Home-bridge draait |
-| Portal | De webpagina op de RPi met alle controllers samen |
-| Dashboard | Het bord met 16 × 16 lampjes, dat alle controllers bewaakt en alles bijhoudt in Google Sheets |
-| Sensor | Een onderdeel dat iets meet: temperatuur, vocht, licht, beweging of CO2 |
-| PIR | Een bewegingsmelder |
-| LDR | Een lichtgevoelige weerstand, die meet hoe licht het in een kamer is |
-| DS18B20 / DHT22 | Sensoren voor temperatuur, en bij de DHT22 ook vocht |
-| CO2 | Een gas dat we uitademen. Hoe meer CO2, hoe muffer de lucht |
-| UTP-kabel / RJ45 | Een netwerkkabel met 8 draadjes, en de stekker die erop zit |
-| Bus | Een draad of een paar draden waar meerdere toestellen samen aan hangen |
-| I2C | Een bus met twee draden waarop sensoren met elk een eigen adres praten |
-| Pull-up | Een weerstand die een draad in rust naar 3,3 V trekt |
-| Print (PCB) | Een plaatje met koperbaantjes waarop de onderdelen gesoldeerd zijn |
-| AREI | De Belgische regels voor elektrische installaties |
-| NVS | Het geheugen van de controller dat zijn instellingen bewaart, ook zonder stroom |
-| JSON | Gegevens als tekst, in paren van naam en waarde, leesbaar voor mens en computer |
-| Access point (AP) | Een eigen klein Wi-Fi-netwerk dat een nieuwe controller maakt, zodat je hem je thuis-Wi-Fi kunt geven |
-| Configbestand | Een back-up van alle instellingen van één kamer, zonder wachtwoorden |
+| Woord | Voluit | Betekenis |
+| --- | --- | --- |
+| ESP32 | – | Klein computertje met Wi-Fi |
+| Controller | – | Een ESP32 met zijn programma, die één installatie of kamer regelt |
+| Sketch | – | Een programma voor de ESP32 (`.ino`-bestand) |
+| Arduino IDE | Integrated Development Environment | Het programma waarmee je sketches schrijft en uploadt |
+| Pin / GPIO | General Purpose Input/Output | Een aansluiting op de ESP32 (in of uit) |
+| Shield | – | De print waar de ESP32 op steekt, met voeding en stekkers |
+| PowerPixel | – | Mijn printje dat een lamp schakelt en dimt, aangestuurd zoals een ledje in een ledstrip |
+| PWM | Pulse Width Modulation (pulsbreedtemodulatie) | Snel aan en uit schakelen om “half aan” te maken |
+| OTA | Over The Air | Een nieuwe sketch uploaden via Wi-Fi |
+| `/json` | JavaScript Object Notation | Webadres van een controller met al zijn meetwaarden |
+| `.bin`-bestand | binary (binair bestand) | Een gecompileerde sketch, klaar om op een controller te zetten |
+| IP-adres | Internet Protocol | Het huisnummer van een toestel in het netwerk, bv. 192.168.0.71 |
+| mDNS / `.local` | multicast Domain Name System | Een naam in plaats van een nummer, bv. `pwmtest.local` |
+| NVS | Non-Volatile Storage (niet-vluchtig geheugen) | Het geheugen van de controller dat zijn instellingen bewaart, ook zonder stroom |
+| JSON | JavaScript Object Notation | Gegevens als tekst, in paren van naam en waarde, leesbaar voor mens en computer |
+| Access point (AP) | Access Point | Een eigen klein Wi-Fi-netwerk dat een nieuwe controller maakt, zodat je hem je thuis-Wi-Fi kunt geven |
+| Configbestand | configuratiebestand | Een back-up van alle instellingen van één kamer, zonder wachtwoorden |
+| Terminal | – | Venster waarin je commando’s typt in plaats van te klikken |
+| ssh | Secure Shell | Commando om op een ander toestel te werken, bv. de RPi |
+| Repo | repository | Een online map op GitHub met alle bestanden en de geschiedenis van een project |
+| Fork | – | Je eigen kopie van een repo op GitHub |
+| Matter | – | Gemeenschappelijke standaard waarmee toestellen in Apple Home, Google Home en andere apps verschijnen |
+| Matterbridge | – | Programma op de RPi dat mijn controllers naar Matter vertaalt |
+| Google-hub | – | Een Google-toestel (Nest Mini, Nest Hub, Google TV Streamer) dat Matter-toestellen voor Google Home bedient |
+| Tailscale | – | Privé-tunnel om van buitenaf aan de toestellen thuis te kunnen |
+| Volt (V) | – | De spanning, de “druk” op de stroom. 230 V is het stopcontact, 5 tot 24 V is lage spanning, veilig om aan te raken |
+| Ampère (A) | – | Hoeveel stroom er loopt. Hoe meer ampère, hoe dikker de draad moet zijn |
+| Watt (W) | – | Het vermogen: volt maal ampère. Een lamp van 12 V en 2 A is 24 W |
+| Gelijkstroom (DC) | Direct Current | Stroom die altijd in dezelfde richting loopt, met een plus en een min, zoals uit een batterij |
+| Zekering | – | Een smeltdraadje dat doorbrandt als er te veel stroom loopt, voor de draad warm wordt |
+| Voeding | – | Een kastje dat 230 V omzet naar 5, 12 of 24 V gelijkstroom |
+| Driver (ledmodule) | – | Een kastje dat een vaste stroom naar ledjes stuurt, bv. 300 mA |
+| OUT en GND | Output en Ground (uitgang en massa) | De twee klemmen van een lampuitgang. Verbind je ze, dan brandt de lamp |
+| MOSFET | Metal-Oxide-Semiconductor Field-Effect Transistor | Een elektronische schakelaar zonder bewegende delen, die met een klein signaal een grote stroom schakelt |
+| Optocoupler | – | Een chipje dat een signaal met licht doorgeeft, zodat de controller en de lamp elektrisch gescheiden blijven |
+| Relais | – | Een schakelaar die door een elektromagneet omgezet wordt. Je hoort hem klikken |
+| Trespa | – | Een harde, brandvertragende plaat waarop de printjes gemonteerd zijn |
+| Photon | – | Het oude controllertje van Particle, dat nu vervangen wordt door de ESP32-C6 |
+| Raspberry Pi (RPi) | – | Een kleine computer, die de Portal en de Apple Home-bridge draait |
+| Portal | – | De webpagina op de RPi met alle controllers samen |
+| Dashboard | – | Het bord met 16 × 16 lampjes, dat alle controllers bewaakt en alles bijhoudt in Google Sheets |
+| Sensor | – | Een onderdeel dat iets meet: temperatuur, vocht, licht, beweging of CO2 |
+| PIR | Passive InfraRed (passief infrarood) | Een bewegingsmelder |
+| LDR | Light Dependent Resistor | Een lichtgevoelige weerstand, die meet hoe licht het in een kamer is |
+| DS18B20 / DHT22 | typenummers; DHT = Digital Humidity and Temperature | Sensoren voor temperatuur, en bij de DHT22 ook vocht |
+| CO2 | koolstofdioxide | Een gas dat we uitademen. Hoe meer CO2, hoe muffer de lucht |
+| UTP-kabel / RJ45 | Unshielded Twisted Pair / Registered Jack 45 | Een netwerkkabel met 8 draadjes, en de stekker die erop zit |
+| Bus | – | Een draad of een paar draden waar meerdere toestellen samen aan hangen |
+| I2C | Inter-Integrated Circuit | Een bus met twee draden waarop sensoren met elk een eigen adres praten |
+| Pull-up | – | Een weerstand die een draad in rust naar 3,3 V trekt |
+| Print (PCB) | Printed Circuit Board | Een plaatje met koperbaantjes waarop de onderdelen gesoldeerd zijn |
+| AREI | Algemeen Reglement op de Elektrische Installaties | De Belgische regels voor elektrische installaties |
 
 ## Wat nog moet gebeuren
 
