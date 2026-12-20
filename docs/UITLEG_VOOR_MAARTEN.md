@@ -45,9 +45,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 - [Zelf leren en experimenteren](#zelf-leren-en-experimenteren)
   - [De bouwstenen](#de-bouwstenen)
   - [Wat je nodig hebt](#wat-je-nodig-hebt)
-  - [Een leerpad, stap voor stap](#een-leerpad-stap-voor-stap)
-  - [Drie oefenprojecten van Leon](#drie-oefenprojecten-van-leon)
-  - [Mijn testsketches voor de ESP32-C6](#mijn-testsketches-voor-de-esp32-c6)
+  - [Experimenten, van eenvoudig naar moeilijker](#experimenten-van-eenvoudig-naar-moeilijker)
   - [Je eigen ventilatie als voorbeeld](#je-eigen-ventilatie-als-voorbeeld)
   - [De Terminal op je MacBook](#de-terminal-op-je-macbook)
   - [Mijn repo’s op GitHub](#mijn-repos-op-github)
@@ -605,118 +603,115 @@ Een programma voor een ESP32 heet een **sketch**. Je schrijft het in C++ in de g
 
 Alles op dat shield werkt op 5 of 12 V. Er komt geen 230 V aan te pas.
 
-### Een leerpad, stap voor stap
+### Experimenten, van eenvoudig naar moeilijker
 
-1. **De Arduino IDE 2 installeren** (arduino.cc). Voeg de ESP32-borden toe: bij *Instellingen → Additional boards manager URLs* het adres van Espressif, daarna in de *Boards Manager* “esp32” installeren. Kies als board *ESP32C6 Dev Module*.
-2. **Een ledje laten knipperen:** *Bestand → Voorbeelden → Basics → Blink*, uploaden via USB. Open de *Serial Monitor* (115200) om te zien wat het bordje vertelt.
-3. **Een sensor lezen.** Steek de sense box in het shield en lees de temperatuur uit. In mijn repo [ESP32C6\_Experiments](https://github.com/FidelDworp/ESP32C6_Experiments) staan kleine voorbeelden.
-4. **Een eigen webpagina.** Laat het bordje een pagina tonen met de temperatuur, en open die op je gsm.
-5. **Een lamp schakelen.** Hang een PowerPixel met een 12V-lampje aan het shield en bedien het van op je webpagina: aan, uit, dimmen.
-6. **Updaten zonder kabel (OTA).** Voeg een pagina `/update` toe en zet een nieuwe versie op het bordje via de browser, zoals bij mijn controllers.
-7. **Verder kijken.** Lees de `/json` van een van mijn controllers, of pas iets aan in de sketch van je eigen ventilatie.
+Begin bij stap 1 en ga pas verder als een stap lukt. Elke stap bouwt voort op de vorige. Er zijn vier trappen: eerst het bordje leren kennen, dan sensoren lezen, dan licht en schakelen, en tot slot werken zoals mijn controllers. Alles wat je nodig hebt, krijg je van mij.
 
-### Drie oefenprojecten van Leon
+| Stap | Experiment | Wat je leert | Wat je nodig hebt |
+| --- | --- | --- | --- |
+| **Trap 1** | **Het bordje leren kennen** |  |  |
+| 1 | Een ledje laten knipperen (Blink) | Een sketch uploaden en de Serial Monitor gebruiken | ESP32-C6 en een USB-kabel |
+| 2 | Wifi-test | Verbinden met de wifi, MAC- en IP-adres | ESP32-C6 en een USB-kabel |
+| 3 | Zelftest van een bordje | Wat een pin kan: uitgang, ingang, analoog, dimmen | ESP32-C6 en een USB-kabel |
+| 4 | Alle pinnen met ledjes | Welke pin waar zit op het bordje | ESP32-C6 en een Freenove-breakoutbord |
+| **Trap 2** | **Een sensor lezen** |  |  |
+| 5 | Temperatuursensoren zoeken | Een bus met adressen, en een pull-upweerstand | DS18B20’s, 4,7 kΩ, breadboard |
+| 6 | Temperaturen uitlezen | Een library gebruiken, fouten opvangen met een CRC | Dezelfde opstelling |
+| 7 | De ultrasone slinger (Leon) | Een tijd meten, 5 V veilig naar 3,3 V, een live webpagina | ESP32 WROOM, HC-SR04, 1 kΩ en 2 kΩ |
+| 8 | De dubbele afstandssensor (Leon) | Een spanning meten (analoog), een datasheet lezen | Erbij: Sharp-sensor en 10 µF |
+| **Trap 3** | **Licht en schakelen** |  |  |
+| 9 | De sense box op het shield | Mijn eigen stekkers en sensoren, een eigen webpagina | Shield en sense box |
+| 10 | De volgorde van pixels | Adresseerbare pixels en hun 5V-voeding | Ledmatrix of pixelstrip, 5V-voeding |
+| 11 | Een lamp schakelen | Een PowerPixel aansturen: aan, uit, dimmen | PowerPixel, 12V-lampje, 12V-adapter |
+| **Trap 4** | **Zoals mijn controllers** |  |  |
+| 12 | Updaten zonder kabel (OTA) | Een nieuwe versie via de browser zetten | Je bordje van stap 9 |
+| 13 | De zonneboiler simuleren (Leon) | Regeltechniek: hoe een PID een pomp stuurt | Alleen een browser |
+| 14 | Mijn echte controllers lezen | De `/json` van een controller, je eigen ventilatie | Je laptop |
 
-Deze zomer begon ik met Leon, de zoon van Pieter, aan drie kleine projecten. Hij liet ze staan waar hij was: jij kunt ze overnemen. Alles staat in mijn repo [Games-with-kids/Leon](https://github.com/FidelDworp/Games-with-kids/tree/main/Leon), met de sketches, de bedradingsschema’s en de uitleg. Ze staan los van de SCHuur, dus je kunt niets kapotmaken.
+**Voor je begint.** Installeer de **Arduino IDE 2** (arduino.cc). Voeg de ESP32-borden toe: bij *Instellingen → Additional boards manager URLs* het adres van Espressif, daarna in de *Boards Manager* “esp32” installeren. Kies als board *ESP32C6 Dev Module*. De sketches staan in twee repo’s: mijn testsketches in [ESP32C6\_Experiments](https://github.com/FidelDworp/ESP32C6_Experiments), en de projecten van Leon in [Games-with-kids/Leon](https://github.com/FidelDworp/Games-with-kids/tree/main/Leon). Elke sketch staat in een eigen map: open die map in de Arduino IDE. Staat er `JOUW_WIFI_SSID` en `JOUW_WIFI_WACHTWOORD` in een sketch, vul dan je eigen wifi in, en zet je wachtwoord nooit terug op GitHub.
 
-Let op: ze draaien op een gewone **ESP32 WROOM DevKit**, niet op de ESP32-C6 van mijn controllers. Kies als board *ESP32 Dev Module*. Je hebt twee libraries nodig: **ESPAsyncWebServer** en **AsyncTCP**. In de sketches staat `JOUW_WIFI_SSID` en `JOUW_WIFI_WACHTWOORD`: vul daar je eigen wifi in. Zet je wachtwoord nooit terug op GitHub. Begin met project 1, dan 2, dan 3.
+#### Trap 1: het bordje leren kennen
 
-#### 1. De ultrasone slinger
+Hier sluit je niets aan, of alleen een bordje met ledjes. Je kunt niets kapotmaken.
 
-Je hangt een gewichtje aan een touw en zet er een ultrasone afstandssensor voor, een **HC-SR04**. De ESP32 meet elke 150 ms de afstand en toont die als live grafiek op een webpagina. Die open je op je gsm of laptop via `http://leonlab.local`.
+**1. Een ledje laten knipperen.** Open *Bestand → Voorbeelden → Basics → Blink* en upload die via USB. Open de *Serial Monitor* (115200) om te zien wat het bordje vertelt.
 
-**Hoe de sensor werkt.** De ESP32 geeft een korte puls van 10 µs op TRIG. De sensor stuurt dan een geluidsgolf uit die je niet hoort. Zolang die onderweg is naar het voorwerp en terug, staat de ECHO-pin hoog. Uit die tijd volgt de afstand: tijd × 0,0343 cm/µs (de snelheid van geluid), gedeeld door 2, want het geluid gaat heen en terug.
+- **Wat je leert:** de weg van sketch naar bordje. Lukt dit, dan werken je kabel, je IDE en je bordje.
 
-**De sketch, stuk voor stuk** (`Ultrasoon_Slinger_v0`):
+**2. Wifi-test** (`ESP32_WIFI-Test`). De sketch draait één keer bij het opstarten. Ze verbindt met de wifi (en geeft na 10 seconden op), en toont dan het type chip, de kloksnelheid, het geheugen, het MAC-adres en het IP-adres.
 
-- **Bovenaan** staan de instellingen: de wifi, de naam `leonlab`, de pinnen (TRIG op GPIO5, ECHO op GPIO18) en het meetinterval van 150 ms.
-- **`meetAfstandCm()`** geeft de puls en wacht met `pulseIn` op de echo, hoogstens 30 ms (±5 m). Komt er geen echo, dan geeft ze -1 terug.
-- **`setup()`** draait één keer bij het opstarten. Ze zet de seriële monitor aan (115200), maakt verbinding met de wifi en toont het IP-adres. Dan start ze een webserver met twee adressen. Op `/` staat de webpagina, op `/data` de laatste meting als JSON, bijvoorbeeld `{"afstand_cm": 23.4}`.
-- **`loop()`** draait altijd opnieuw. Ze meet elke 150 ms, met `millis()` in plaats van `delay()`, zodat de webserver intussen blijft werken. Een foute meting gooit ze weg: dan blijft de vorige waarde staan.
-- **`index_html.h`** is de webpagina zelf. Een stukje JavaScript vraagt elke 150 ms `/data` op en tekent de curve met Chart.js. De pagina staat in een apart bestand omdat de Arduino IDE struikelt over JavaScript in de sketch. Beide bestanden openen samen, als twee tabbladen.
+- **Waarom ik ze maakte:** bij elke nieuwe ESP32 kijk ik eerst of hij goed met de wifi verbindt, en noteer ik zijn MAC-adres.
+- **Wat je leert:** hoe een bordje op je netwerk komt, en wat een MAC- en IP-adres is.
 
-**Veiligheid.** De ECHO-pin geeft 5 V terug, en een ESP32-pin verdraagt maar 3,3 V. Daarom gaat ECHO eerst door een **spanningsdeler** van 1 kΩ en 2 kΩ: 5 V × 2/3 = 3,3 V. Dat is dezelfde gouden regel als in de domotica.
+**3. Zelftest van een bordje** (`ESP32-C6_PIN_SELFTEST`). Een volledige test zonder iets aan te sluiten. Ze test de wifi, de chip en het geheugen. Dan test ze 14 pinnen: elke pin moet hoog en laag kunnen, en de interne weerstand moet werken. Daarna volgen de analoge ingangen (ADC) en het dimmen met PWM. Op het einde staat een rapport: “ALLES GOED” of de afwijkingen. GPIO16 en 17 slaat ze over, want die zijn voor de USB-verbinding.
 
-**Waar Leon stopte.** Meten en tonen werkt in deze eerste versie. Het rekenwerk moest nog komen: hoe lang duurt één slingering (de periode), en hoe snel wordt de uitwijking kleiner (de demping)? Vergelijk je periode met de formule T = 2π √(L/g), met L de lengte van het touw.
+- **Waarom ik ze maakte:** ik kocht 10 ESP32-C6-bordjes tegelijk. Hiermee test ik ze snel na elkaar voor ik er een op een shield zet.
+- **Wat je leert:** wat een pin allemaal kan: uitgang, ingang, ingang met interne weerstand, analoog meten en dimmen.
 
-#### 2. De dubbele afstandssensor
+**4. Alle pinnen met ledjes** (`ESP32C6_TEST`). Je typt eerst of je een bordje van 30 of 32 pinnen hebt, en hoeveel seconden elke pin moet knipperen. Dan zoekt ze de wifi-netwerken in de buurt en toont ze de info van de chip. Daarna knippert elke pin om de beurt, in de volgorde van het bordje. Op het einde toont het ingebouwde ledje (GPIO8) een regenboog.
 
-Dit is dezelfde sketch met een tweede sensor erbij: een **Sharp GP2Y0A710K0F**. Die meet met infrarood licht, van 1 m tot 5,5 m. De Sharp geeft geen puls maar een **spanning**: hoe verder het voorwerp, hoe lager. Die gaat rechtstreeks naar GPIO36, want ze blijft onder 3,3 V.
+- **Waarom ik ze maakte:** er zijn twee versies van het ESP32-C6-bordje, met de pinnen op een andere plaats. Op een breakoutbord van Freenove zit bij elke pin een ledje. Zo zie ik meteen of elke pin werkt, en welke versie ik heb.
+- **Wat je leert:** welk pinnummer waar op het bordje zit. Dat heb je nodig voor alles wat volgt.
 
-Wat er nieuw is in de sketch:
+#### Trap 2: een sensor lezen
 
-- **`meetAfstandIrCm()`** leest de spanning in millivolt met `analogReadMilliVolts`. Met de formule uit de datasheet, afstand = 137500 / (mV − 1125), wordt dat centimeters. Buiten 100–550 cm geeft ze -1.
-- In **`setup()`** wordt de analoge ingang ingesteld: 12 bit en een bereik tot ±3,3 V.
-- **`/data`** geeft nu twee waarden: `afstand_hc_cm` en `afstand_ir_cm`.
+Nu sluit je zelf iets aan op een breadboard. Alles werkt op 3,3 of 5 V.
 
-Zo leer je het verschil tussen een sensor die een **tijd** meet (de HC-SR04) en een die een **spanning** geeft (de Sharp). Je kunt ze ook naast elkaar vergelijken. Tip: zet een condensator van 10 µF tussen VCC en GND, vlak bij de Sharp.
+**5. Temperatuursensoren zoeken** (`ESP32C6_DS18B20_ID-scanner`). Ze zoekt op GPIO3 alle DS18B20-temperatuursensoren en toont het unieke adres van elke sensor (8 bytes, beginnend met 0x28). Vindt ze niets, dan zegt ze wat je moet nakijken: de weerstand van 4,7 kΩ, de draden en de pin.
 
-#### 3. De ECO Digital Twin
+- **Waarom ik ze maakte:** op één draad (de T-BUS) kunnen veel sensoren hangen, elk met een eigen adres, zoals een huisnummer. Om ze apart uit te lezen moest ik die adressen kennen. Dit was mijn eerste sketch van Claude.
+- **Wat je leert:** wat een bus is, en waarom een pull-upweerstand nodig is.
 
-Dit is geen sketch maar een webpagina: [ECO Digital Twin](https://fideldworp.github.io/Games-with-kids/Leon/ECO_Digital_Twin/ECO_Digital_Twin.html). Je opent ze in elke browser. Ze simuleert onze zonneboiler: de collector op het dak, de pomp en de boiler. Je kunt de instellingen van de regeling (de **PID**) aanpassen en zien wat er gebeurt, zonder aan de echte installatie te komen.
+**6. Temperaturen uitlezen** (`ESP32_DS18B20_TEST`). Elke 2 seconden leest ze 6 sensoren uit, met de adressen die de scanner vond. Eerst vraagt ze alle sensoren tegelijk om te meten, dan leest ze ze één voor één. Ze controleert elk antwoord met een controlegetal (CRC), zodat een storing geen foute temperatuur geeft. Vervang de adressen in de sketch door die van jouw sensoren.
 
-In `algoritme_samenvatting.txt` staat de pompregeling in het kort, in fasen. Bij een snel opwarmende collector start de pomp vroeg (vroegstart), anders warmt ze eerst op. Daarna regelt ze met een PID rond 2,5 °C temperatuurverschil, en bouwt ze af en stopt als er geen warmte meer komt. Twee beveiligingen gaan altijd voor: geen pomp als het water vanzelf rondloopt (thermosifon), en de pomp op vol vermogen vanaf 90 °C (oververhitting). Bij de README staat ook veel uitleg over hoe de echte installatie werkt.
+- **Waarom ik ze maakte:** de gewone OneWire-library werkte niet op de ESP32-C6. Ik heb veel AI’s om hulp gevraagd. Met de library **OneWireNg** en de commando’s van de sensor zelf lukte het wel. Mijn controllers zoeken de sensoren nu zelf, maar hier zie je hoe het onder de motorkap werkt.
+- **Wat je leert:** een library installeren, met een sensor “praten”, en fouten opvangen. Je ziet ook waarom `millis()` beter is dan `delay()`.
 
-### Mijn testsketches voor de ESP32-C6
+**7. De ultrasone slinger** (project van Leon, `Ultrasoon_Slinger_v0`). Je hangt een gewichtje aan een touw en zet er een ultrasone afstandssensor voor, een **HC-SR04**. De ESP32 meet elke 150 ms de afstand en toont die als live grafiek op een webpagina, die je op je gsm opent via `http://leonlab.local`.
 
-Een tweede bron van inspiratie is mijn repo [ESP32C6\_Experiments](https://github.com/FidelDworp/ESP32C6_Experiments). Daar staan kleine sketches waarmee ik iets uitprobeer of nakijk, los van de echte controllers. Elke sketch staat in een eigen map: open die map in de Arduino IDE en kies *ESP32C6 Dev Module*. De meeste sketches tonen hun resultaat in de *Serial Monitor* (115200). Alles wat je nodig hebt, krijg je van mij.
+- **Let op:** dit project draait op een gewone **ESP32 WROOM DevKit** (board *ESP32 Dev Module*), niet op de C6. Je hebt de libraries **ESPAsyncWebServer** en **AsyncTCP** nodig.
+- **Hoe de sensor werkt:** de ESP32 geeft een puls van 10 µs op TRIG. De sensor stuurt dan een geluidsgolf uit die je niet hoort. Zolang die onderweg is, staat ECHO hoog. Afstand = tijd × 0,0343 cm/µs (de snelheid van geluid), gedeeld door 2, want het geluid gaat heen en terug.
+- **De sketch:** `meetAfstandCm()` geeft de puls en wacht met `pulseIn` op de echo. `setup()` verbindt met de wifi en start een webserver: op `/` staat de pagina, op `/data` de laatste meting als JSON, bijvoorbeeld `{"afstand_cm": 23.4}`. `loop()` meet elke 150 ms en gooit foute metingen weg. De pagina zelf staat in `index_html.h`: een stukje JavaScript vraagt telkens `/data` op en tekent de curve.
+- **Veiligheid:** ECHO geeft 5 V terug, en een ESP32-pin verdraagt maar 3,3 V. Daarom gaat ECHO door een **spanningsdeler** van 1 kΩ en 2 kΩ: 5 V × 2/3 = 3,3 V. Dat is de gouden regel van de domotica.
+- **Wat je leert:** een tijd meten, een te hoge spanning veilig maken, en metingen tonen op een eigen webpagina. Dat laatste doen al mijn controllers.
+- **Waar Leon stopte:** meten en tonen werkt. Het rekenwerk moest nog komen: hoe lang duurt één slingering (de periode), en hoe snel wordt de uitwijking kleiner (de demping)? Vergelijk je periode met T = 2π √(L/g), met L de lengte van het touw.
 
-In twee sketches (de wifi-test en de pinnentest) staat de wifi rechtstreeks in de code. Vervang die door je eigen wifi voor je uploadt.
+**8. De dubbele afstandssensor** (project van Leon, `Dubbele_Afstand-Sensor`). Dezelfde opstelling met een tweede sensor: een **Sharp GP2Y0A710K0F**, die met infrarood licht meet, van 1 tot 5,5 m. De Sharp geeft geen puls maar een **spanning**: hoe verder het voorwerp, hoe lager. Die gaat rechtstreeks naar GPIO36, want ze blijft onder 3,3 V. `meetAfstandIrCm()` leest de spanning in millivolt en rekent met de formule uit de datasheet: afstand = 137500 / (mV − 1125). `/data` geeft nu twee waarden. Tip: zet een condensator van 10 µF tussen VCC en GND, vlak bij de Sharp.
 
-Ik raad deze volgorde aan.
+- **Wat je leert:** het verschil tussen een sensor die een **tijd** meet en een die een **spanning** geeft, hoe je een datasheet gebruikt, en twee meetmethodes naast elkaar vergelijken.
 
-#### 1. ESP32\_WIFI-Test: werkt de wifi?
+#### Trap 3: licht en schakelen
 
-**Wat ze doet.** De sketch draait één keer bij het opstarten. Ze verbindt met de wifi (en geeft na 10 seconden op), en toont dan het type chip, de kloksnelheid, het geheugen, het MAC-adres en het IP-adres.
+Nu werk je met mijn shield en met 5 en 12 V, zoals in de SCHuur. Er komt geen 230 V aan te pas.
 
-**Waarom ik ze maakte.** Bij elke nieuwe ESP32 kijk ik eerst of hij goed met de wifi verbindt, en noteer ik zijn MAC-adres. Je flasht ze op het ene bordje na het andere, leest het rapport en gaat naar het volgende.
+**9. De sense box op het shield.** Zet je ESP32-C6 op mijn shield, steek een sense box in de RoomSense-bus en lees de temperatuur, de beweging en het licht uit. Laat het bordje een pagina tonen met die waarden, en open die op je gsm. De sketch schrijf je hier zelf, met hulp van Gemini en de voorbeelden van stap 6 en 7. Ik help je graag.
 
-**Nodig:** een ESP32-C6-bordje en een USB-kabel.
+- **Wat je leert:** hoe mijn RJ45-stekkers en sensoren werken (zie “Mijn eigen ontwerpen”), en je eerste eigen sketch.
 
-#### 2. ESP32C6\_DS18B20\_ID-scanner: welke temperatuursensoren hangen er?
+**10. De volgorde van pixels** (`Pixel_sequence_Test`). Ze laat op GPIO4 elke pixel van een ledmatrix één voor één 5 seconden groen branden. De Serial Monitor zegt welk nummer brandt, en jij noteert in welke kolom en rij dat is. Op het einde volgt een kleine regenboog. Je hebt de library **Adafruit NeoPixel** nodig.
 
-**Wat ze doet.** Ze zoekt op de bus op GPIO3 alle DS18B20-temperatuursensoren en toont het unieke adres van elke sensor (8 bytes, beginnend met 0x28). Vindt ze niets, dan zegt ze wat je moet nakijken: de weerstand van 4,7 kΩ, de draden en de pin.
+- **Waarom ik ze maakte:** in een matrix lopen de pixels vaak “slingerend” (serpentine): de eerste rij van links naar rechts, de volgende van rechts naar links. Om tekst of een grafiekje te tonen op een matrix van 12 × 4 moest ik weten waar elk nummer zit.
+- **Wat je leert:** hoe adresseerbare pixels werken (één datadraad voor allemaal), en dat ze een eigen 5V-voeding nodig hebben.
 
-**Waarom ik ze maakte.** Op één draad (de T-BUS) kunnen veel sensoren hangen. Elke sensor heeft een eigen adres, zoals een huisnummer. Om ze apart uit te lezen moest ik die adressen eerst kennen. Dit was mijn eerste sketch van Claude.
+**11. Een lamp schakelen.** Hang een PowerPixel met een 12V-lampje aan de pixel-line van het shield, en bedien het van op je webpagina: aan, uit, dimmen. Voor de sketch is een PowerPixel gewoon een pixel.
 
-**Nodig:** een ESP32-C6, één of meer DS18B20’s, een weerstand van 4,7 kΩ tussen DATA en 3,3 V, en een breadboard.
+- **Wat je leert:** hoe bijna alle lampen in de SCHuur geschakeld worden. Zie ook “Licht zonder domotica”.
 
-#### 3. ESP32\_DS18B20\_TEST: de temperaturen uitlezen
+#### Trap 4: zoals mijn controllers
 
-**Wat ze doet.** Elke 2 seconden leest ze 6 sensoren uit, met de adressen die de scanner vond. Eerst vraagt ze alle sensoren tegelijk om te meten, dan leest ze ze één voor één. Ze controleert elk antwoord met een controlegetal (CRC), zodat een storing geen foute temperatuur geeft.
+**12. Updaten zonder kabel (OTA).** Voeg een pagina `/update` toe aan je sketch van stap 9, en zet een nieuwe versie op het bordje via de browser, zoals bij mijn controllers.
 
-**Waarom ik ze maakte.** De gewone OneWire-library werkte niet op de ESP32-C6. Ik heb veel AI’s om hulp gevraagd. Met de library **OneWireNg** en de commando’s van de sensor zelf lukte het wel. Dit was het bewijs dat de C6 mijn sensoren kon lezen. Mijn controllers zoeken de sensoren nu zelf, maar hier zie je hoe het onder de motorkap werkt.
+- **Wat je leert:** hoe ik mijn controllers bijwerk zonder ze uit de kast te halen.
 
-**Nodig:** dezelfde opstelling als bij de scanner. Vervang de adressen in de sketch door die van jouw sensoren.
+**13. De zonneboiler simuleren** (project van Leon, [ECO Digital Twin](https://fideldworp.github.io/Games-with-kids/Leon/ECO_Digital_Twin/ECO_Digital_Twin.html)). Dit is geen sketch maar een webpagina die je in elke browser opent. Ze simuleert onze zonneboiler: de collector op het dak, de pomp en de boiler. Je past de instellingen van de regeling (de **PID**) aan en ziet wat er gebeurt, zonder aan de echte installatie te komen. In `algoritme_samenvatting.txt` staat de pompregeling in fasen: vroegstart of opwarmen, dan een PID rond 2,5 °C temperatuurverschil, en afbouwen en stoppen als er geen warmte meer komt. Twee beveiligingen gaan altijd voor: geen pomp als het water vanzelf rondloopt (thermosifon), en de pomp op vol vermogen vanaf 90 °C.
 
-#### 4. Pixel\_sequence\_Test: in welke volgorde liggen de pixels?
+- **Wat je leert:** regeltechniek, het hart van de HVAC en de ECO-boiler. Deze stap kun je ook al eerder doen: je hebt alleen een browser nodig.
 
-**Wat ze doet.** Ze laat op GPIO4 elke pixel van een ledmatrix één voor één 5 seconden groen branden. De Serial Monitor zegt welk nummer brandt, en jij noteert in welke kolom en rij dat is. Op het einde volgt een kleine regenboog.
+**14. Mijn echte controllers lezen.** Lees de `/json` van een van mijn controllers (zie “De Terminal op je MacBook”, oefening 3), of kijk in de sketch van je eigen ventilatie (hieronder).
 
-**Waarom ik ze maakte.** In een matrix lopen de pixels vaak “slingerend” (serpentine): de eerste rij van links naar rechts, de volgende van rechts naar links. Om tekst of een grafiekje te tonen op een matrix van 12 × 4 moest ik weten waar elk nummer zit.
+- **Wat je leert:** hoe het echte systeem zijn gegevens deelt. Vanaf hier kun je mee verbeteren.
 
-**Nodig:** een ESP32-C6, een ledmatrix of strip met adresseerbare pixels (WS2812), een 5V-voeding voor de pixels, en de library Adafruit NeoPixel.
-
-#### 5. ESP32C6\_TEST: alle pinnen één voor één
-
-**Wat ze doet.** Je typt eerst of je een bordje van 30 of 32 pinnen hebt, en hoeveel seconden elke pin moet knipperen. Dan zoekt ze de wifi-netwerken in de buurt en toont ze de info van de chip en het geheugen. Daarna laat ze elke pin in de volgorde van het bordje knipperen. Op het einde toont het ingebouwde ledje (GPIO8) een regenboog.
-
-**Waarom ik ze maakte.** Er zijn twee versies van het ESP32-C6-bordje, met de pinnen op een andere plaats. Op een breakoutbord van Freenove zit bij elke pin een ledje. Zo zie ik meteen of elke pin werkt, en of ik de juiste versie heb.
-
-**Nodig:** een ESP32-C6 (30 of 32 pinnen) en een Freenove-breakoutbord met ledjes.
-
-#### 6. ESP32-C6\_PIN\_SELFTEST: een nieuw bordje helemaal testen
-
-**Wat ze doet.** Een volledige test zonder iets aan te sluiten. Ze test de wifi, de chip, het geheugen en het MAC-adres. Dan test ze 14 pinnen: elke pin moet hoog en laag kunnen, en de interne weerstand moet werken. Daarna volgen de analoge ingangen (ADC) en het dimmen met PWM. Op het einde staat een rapport: “ALLES GOED” of de afwijkingen. GPIO16 en 17 slaat ze over: die zijn voor de USB-verbinding.
-
-**Waarom ik ze maakte.** Ik kocht 10 ESP32-C6-bordjes tegelijk. Met deze sketch test ik ze snel na elkaar voor ik er een op een shield zet.
-
-**Nodig:** alleen een ESP32-C6 en een USB-kabel.
-
-#### En verder
-
-- **`docs/ESP32-C6_ping-optimalisatie.md`**: mijn notities over waarom een controller na een tijdje niet meer antwoordde. De wifi ging slapen om stroom te sparen. De oplossing staat erin.
-- **`old/`**: drie oudere simulaties (ROOM, HVAC en ECO-boiler) die zich met valse sensorwaarden voordoen als Matter-toestel, om Apple Home uit te proberen zonder echte sensoren. Sinds november 2026 loopt Matter niet meer via de ESP32’s, dus die gebruik ik niet meer. Ze zijn interessant om te lezen, maar begin er niet mee: ze zijn groot en vragen speciale instellingen.
+**Voor later.** In ESP32C6\_Experiments staan nog twee dingen. In `docs/ESP32-C6_ping-optimalisatie.md` staan mijn notities over waarom een controller na een tijdje niet meer antwoordde: de wifi ging slapen om stroom te sparen. In `old/` staan drie oudere simulaties die zich voordoen als Matter-toestel, om Apple Home uit te proberen. Sinds november 2026 loopt Matter niet meer via de ESP32’s. Ze zijn interessant om te lezen, maar ze zijn groot en vragen speciale instellingen.
 
 ### Je eigen ventilatie als voorbeeld
 
