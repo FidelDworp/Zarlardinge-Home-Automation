@@ -394,7 +394,20 @@ Elke kamercontroller heeft twee **RJ45-bussen**, dezelfde als voor een netwerkka
 | RoomSense | De vaste sensoren die elke kamer heeft | Temperatuur (1 tot 6 DS18B20-sensoren), beweging (PIR), temperatuur en vocht (DHT22), licht (LDR), plus 2 vrije pinnen |
 | Option | Extra’s die niet elke kamer nodig heeft | Contact van een gewone thermostaat, een tweede bewegingsmelder, een analoge ingang en een vrije pin |
 
-Hoe ik daarbij redeneerde: **elke kamer krijgt dezelfde pinnen op dezelfde plaats**. Daardoor draait één en dezelfde sketch in alle kamers, en in `/settings` zet je alleen aan wat er in die kamer echt aangesloten is. Een kapotte sensor vervang je door de stekker eruit te trekken. De vrije pinnen laten ruimte voor later, zonder de sketch te veranderen.
+Waarom RJ45? Het was de meest praktische standaardstekker om meerdere sensoren en toestellen aan te sluiten op vaste pinnen die er geschikt voor zijn. Twee stekkers, omdat de vaste sensoren en de extra’s zo apart blijven. En omdat **elke kamer dezelfde pinnen op dezelfde plaats** heeft, draait één en dezelfde sketch in alle kamers. In `/settings` zet je alleen aan wat er in die kamer echt aangesloten is. Een kapotte sensor vervang je door de stekker eruit te trekken, en de vrije pinnen laten ruimte voor later.
+
+Zo zijn de 8 aders verdeeld (stand van de ROOM-sketch; GP = vrije pin):
+
+| Pin | RoomSense | ESP32 | Option | ESP32 |
+| --- | --- | --- | --- | --- |
+| 1 | Temperatuursensoren (DS18B20-bus) | IO3 | Voeding 5 V | — |
+| 2 | Bewegingsmelder 1 (PIR) | IO5 | Thermostaatcontact | IO10 |
+| 3 | Temperatuur en vocht (DHT22) | IO6 | GP3: analoge ingang | IO2 |
+| 4 | GP1: vrije pin | IO12 | GP4: vrije pin | IO18 |
+| 5 | GP2: vrije pin | IO7 | Bewegingsmelder 2 (PIR) | IO19 |
+| 6 | Lichtsensor (LDR) | IO1 | Pixel-line (zelfde pin, dus niet vrij) | IO4 |
+| 7 | Massa (GND) | — | Massa (GND) | — |
+| 8 | Voeding 3,3 V | — | Voeding 3,3 V | — |
 
 Eén regel is heilig: **een ESP32-pin ziet nooit meer dan 3,3 V**. De voeding van een sensor mag 5 V zijn, het signaal niet.
 
@@ -410,9 +423,13 @@ Een controllerbordje alleen is te kwetsbaar om in een kast te hangen. Daarom zit
   - De ESP32 heeft geen cloud nodig en kost amper 2,5 euro per stuk.
   - Een **3D-geprint kapje** met het iTroniX-logo klikt erover. Alle kabels komen langs de zijkant naar buiten en de antenne steekt door het dak, zodat het Wi-Fi-signaal niet gehinderd wordt.
 
+Van de PhotoniX maakte ik een vijftal versies. Het was een bordje dat alles kon: naast RoomSense en Option ook aanraaktoetsen, een scherm, spraak, een mp3-speler, een vingerafdruklezer en een radiozender. Ik wilde het systeem via mijn bedrijfje iTroniX op de markt brengen. Dat lukte niet: het was niet genoeg gestandaardiseerd, en de Photons waren te onstabiel door hun zwakke Wi-Fi en hun kleine werkgeheugen. Die zoektocht vertel ik je liever eens mondeling.
+
+Nu is er een volledig nieuwe generatie, met een andere processor. Dankzij de hulp van AI zijn de software en de webpagina’s veel professioneler geworden. Zo zou het systeem nu wel op de markt kunnen komen, maar iTroniX is intussen gestopt.
+
 ### De RoomSense-box aan het plafond
 
-De sensoren van een kamer zitten samen op één ronde print van 72 mm: de **RoomSenseboX**. Die schroef je plat tegen het plafond of de muur, en een UTP-kabel brengt alles naar de controller.
+De sensoren van een kamer zitten samen op één ronde print van 72 mm: de **RoomSenseboX**. Die schroef je plat tegen het plafond of de muur, en een UTP-kabel brengt alles naar de controller. Op de muur kan, maar meestal vind ik het plafond de beste plaats. In ons huis kon ik de kabels in de vloer van de verdieping voorbereiden, zodat elke box op de plek hangt die voor alle sensoren samen het gunstigst is.
 
 Daarover komt een **3D-geprint kapje** van 80 mm, in **zwart of wit** naargelang het plafond. Het klikt op de rand van de print, zonder schroeven. In het kapje zit:
 
@@ -425,7 +442,9 @@ Sinds oktober 2026 gebruik ik een kleine bewegingsmelder op 3,3 V (AM312) in pla
 
 ### Van tekenprogramma naar print uit China
 
-Mijn eerste prints, zoals de oude PowerPixel v4.0 (2018), de RoomSenseboX v3.0 en het Zarlar shield, tekende ik in **Eagle**. De nieuwste, de PowerPixel-TRIO, maakte ik in **EasyEDA**. Dat werkt in de browser, en de onderdelen komen rechtstreeks uit de catalogus van LCSC, een Chinese groothandel in onderdelen. Ik stuur de bestanden naar een fabriek in China. Die maakt de prints, en als ik dat vraag, soldeert ze er ook de kleine SMD-onderdelen op.
+Mijn eerste prints, zoals de oude PowerPixel v4.0 (2018), de RoomSenseboX v3.0 en het Zarlar shield, tekende ik in **Eagle**. Enkele jaren geleden kocht Autodesk (van AutoCAD) Eagle over. Ik probeerde die versie, maar wat gratis was, werd betalend, en de gratis versie kon te weinig. **EasyEDA** stond me meer aan, en de overstap vanuit Eagle was niet moeilijk. De nieuwste print, de PowerPixel-TRIO, is in EasyEDA getekend.
+
+EasyEDA werkt in de browser en is rechtstreeks verbonden met de leveranciers in China: de onderdelen kies je uit de catalogus van LCSC, en de fabriek maakt de prints. Als ik dat vraag, soldeert ze er ook de kleine SMD-onderdelen op. Dat is veel directer en eenvoudiger dan vroeger.
 
 **Mijn andere ontwerpen:** *(nog aan te vullen)*
 
@@ -610,6 +629,8 @@ Wil je later zelf iets maken, zoals een kapje of een eigen print? Zo zou ik begi
 3. **Een print tekenen in EasyEDA.** Eerst het schema, dan de print. Kies de onderdelen uit de catalogus van LCSC, dan weet de fabriek meteen wat ze moet solderen.
 4. **Laten maken.** Upload de bestanden naar de fabriek en kies of ze de SMD-onderdelen voor je solderen. Na een week of twee heb je de prints in de bus.
 5. **Laat het nakijken.** Toon je schema aan mij of aan een AI voor je bestelt. Een fout op de print kost een nieuwe bestelling.
+
+Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print in de bus.
 
 ### Woordenlijst
 
