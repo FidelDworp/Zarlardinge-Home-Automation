@@ -6,6 +6,70 @@
 
 Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toestellen er zijn, waar ze zitten, waarom ik het zo gebouwd heb, en wat je doet als er iets hapert. Je hoeft niets van domotica te kennen om het te lezen. De technische details staan in mijn repo’s op GitHub; de links vind je onderaan.
 
+**Inhoud**
+
+- [Waarom ik dit systeem bouw](#waarom-ik-dit-systeem-bouw)
+- [In het kort](#in-het-kort)
+- [Waar ik fier op ben](#waar-ik-fier-op-ben)
+- [Brandveiligheid: zo heb ik het risico klein gemaakt](#brandveiligheid-zo-heb-ik-het-risico-klein-gemaakt)
+- [Licht zonder domotica: de PowerPixel overbruggen](#licht-zonder-domotica-de-powerpixel-overbruggen)
+  - [Hoe een PowerPixel werkt](#hoe-een-powerpixel-werkt)
+  - [Overbruggen: de lamp aanzetten zonder controller](#overbruggen-de-lamp-aanzetten-zonder-controller)
+  - [Voorstel: noodschakelaartjes op elke kast](#voorstel-noodschakelaartjes-op-elke-kast)
+- [Bediening](#bediening)
+  - [Google Home, eerlijk uitgelegd](#google-home-eerlijk-uitgelegd)
+  - [Van buitenaf: Tailscale](#van-buitenaf-tailscale)
+  - [Jouw keuze: mijn bridge of een eigen RPi](#jouw-keuze-mijn-bridge-of-een-eigen-rpi)
+  - [Waarom (nog) geen Home Assistant?](#waarom-nog-geen-home-assistant)
+- [De webpagina’s: alle links](#de-webpaginas-alle-links)
+  - [De Portal op de Raspberry Pi: alles samen](#de-portal-op-de-raspberry-pi-alles-samen)
+  - [De pagina van elke controller: rechtstreeks](#de-pagina-van-elke-controller-rechtstreeks)
+- [De systemen, één per één](#de-systemen-één-per-één)
+  - [HVAC: verwarming en ventilatie](#hvac-verwarming-en-ventilatie)
+  - [ECO-boiler: de zonneboiler](#eco-boiler-de-zonneboiler)
+  - [Smart Energy: zon, net en de Tesla](#smart-energy-zon-net-en-de-tesla)
+  - [ACCESS: de buitenverlichting](#access-de-buitenverlichting)
+  - [Dashboard en Raspberry Pi](#dashboard-en-raspberry-pi)
+  - [De kamers (rooms)](#de-kamers-rooms)
+- [Onder de motorkap](#onder-de-motorkap)
+  - [Hoe de gegevens stromen](#hoe-de-gegevens-stromen)
+  - [De controller zelf](#de-controller-zelf)
+  - [Gelijkstroom: waarom, en wat je moet weten](#gelijkstroom-waarom-en-wat-je-moet-weten)
+- [Mijn eigen ontwerpen](#mijn-eigen-ontwerpen)
+  - [RoomSense en Option: twee vaste stekkers per kamer](#roomsense-en-option-twee-vaste-stekkers-per-kamer)
+  - [Het shield: van PhotoniX naar het Zarlar shield](#het-shield-van-photonix-naar-het-zarlar-shield)
+  - [De RoomSense-box aan het plafond](#de-roomsense-box-aan-het-plafond)
+  - [Van tekenprogramma naar print uit China](#van-tekenprogramma-naar-print-uit-china)
+  - [Al mijn ontwerpen](#al-mijn-ontwerpen)
+- [Als er iets misloopt](#als-er-iets-misloopt)
+- [Zelf leren en experimenteren](#zelf-leren-en-experimenteren)
+  - [De bouwstenen](#de-bouwstenen)
+  - [Wat je nodig hebt](#wat-je-nodig-hebt)
+  - [Een leerpad, stap voor stap](#een-leerpad-stap-voor-stap)
+  - [Je eigen ventilatie als voorbeeld](#je-eigen-ventilatie-als-voorbeeld)
+  - [De Terminal op je MacBook](#de-terminal-op-je-macbook)
+  - [Mijn repo’s op GitHub](#mijn-repos-op-github)
+  - [Software op een controller zetten](#software-op-een-controller-zetten)
+  - [Op je MacBook, Windows-pc, Chromebook of Android](#op-je-macbook-windows-pc-chromebook-of-android)
+  - [Hulp van AI: Gemini](#hulp-van-ai-gemini)
+  - [Veiligheid: de gouden regels](#veiligheid-de-gouden-regels)
+  - [Zelf iets ontwerpen](#zelf-iets-ontwerpen)
+  - [Woordenlijst](#woordenlijst)
+- [Wat nog moet gebeuren](#wat-nog-moet-gebeuren)
+- [Meer lezen](#meer-lezen)
+
+## Waarom ik dit systeem bouw
+
+Ik begon eraan in 2014. Ik wilde in ons eigen huis een voorbeeld maken van een **gedistribueerd** domoticasysteem: een eigen controller in elke kamer, in plaats van één centrale doos die alles doet.
+
+Toen waren bijna alle domoticasystemen centraal en “proprietary”. Eén fabrikant levert alles en sluit je in: je zit eraan vast. Een voorbeeld is het huis van Sven, je neef. Daar stuurde één Windows-module het hele huis, met alle problemen van dien.
+
+Na gesprekken met veel domoticaspecialisten zag ik er brood in. Bij een reorganisatie werd ik onverwacht ontslagen bij Honda, en ik kreeg drie jaar uitbetaald. Die tijd wilde ik gebruiken om er mijn tweede carrière van te maken. Commercieel is het niet gelukt, om de redenen die je leest bij “Mijn eigen ontwerpen”. Maar het systeem draaide wel.
+
+Ik bleef het altijd verbeteren. Pas toen ik met hulp van AI begon te programmeren en te scripten, zag ik plots veel klaarder. Sindsdien hoef ik alleen nog architect en manager te spelen, en heb ik als het ware een heel bedrijf van specialisten tot mijn dienst.
+
+Waarom ik zo vasthoudend ben? Ik ben nu 70 en ik voel dat mijn geheugen wat achteruitgaat. Daarom blijf ik nieuwe dingen leren, om mijn brein jonger te houden dan het eigenlijk is. Andere mensen spelen woordspelletjes of maken puzzels. Voor mij is dit een gezonde passie. **Ik blijf ons systeem polijsten tot het perfect draait, ook zonder mij.**
+
 ## In het kort
 
 Elke kamer en elke installatie heeft een eigen klein computertje, een **controller**. Die meet, regelt en heeft een eigen webpagina. Twee centrale toestellen halen de gegevens van alle controllers op: het **Dashboard** en de **Raspberry Pi**. Alles hangt aan hetzelfde netwerk als jouw WONing.
