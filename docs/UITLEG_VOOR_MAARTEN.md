@@ -109,6 +109,12 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 
 In het Claude Doc zijn de rijen van de oude Photons roze en die van de nieuwe ESP32-controllers groen; hier zie je het aan de kolom Stand. Per groep (systemen, kamers, buitenlicht) staat eerst de Photon en daarna de ESP32 die hem vervangt.
 
+De namen van de oude Photons volgen een vaste regel: **S-** staat voor een **systeem** (zoals S-HVAC, S-ECO-boiler en S-OUTSIDE), **R-** voor een **room**, een kamer (zoals R2-BADK en R3-INKOM). Bij de nieuwe ESP32-controllers hou ik die regel waarschijnlijk niet aan.
+
+![Mijn Photons in de Particle-app](fotos/particle_app_photons.jpg)
+
+*Zo zie je de oude Photons in de app van Particle: de kamers R2 tot R8, en de systemen S-ECO-boiler, S-HVAC en S-OUTSIDE.*
+
 **Draait** = werkt echt. **Test** = werkt, maar nog in een testopstelling. **Gepland** = nog te bouwen of te plaatsen. **Photon** = draait nog op de oude controller en wordt vervangen door een ESP32-C6.
 
 De adressen 192.168.0.50 tot .84 zijn voor de SCHuur gereserveerd. Geef je eigen toestellen geen vast adres in dat bereik. Thuis open je elke controller gewoon in je browser, bv. `http://192.168.0.71`.
