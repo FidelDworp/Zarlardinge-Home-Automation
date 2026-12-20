@@ -381,6 +381,54 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 
 Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen en schakelaars, dan kan dat per kamer. De controller blijft dan alleen meten en de verwarming vragen.
 
+## Mijn eigen ontwerpen
+
+Naast de PowerPixel heb ik nog meer zelf ontworpen: de vaste stekkers **RoomSense** en **Option**, het **shield** waar elke controller op zit, en de **RoomSense-box** aan het plafond. Ze dragen allemaal mijn merknaam **iTroniX**. Je hoeft ze niet te begrijpen om het huis te gebruiken, maar ze verklaren waarom alles zo eenvoudig in te pluggen is.
+
+### RoomSense en Option: twee vaste stekkers per kamer
+
+Elke kamercontroller heeft twee **RJ45-bussen**, dezelfde als voor een netwerkkabel. Er gaat geen netwerk over, wel 8 gewone draden: voeding (5 V en 3,3 V), massa en de signalen van de sensoren. Een gewone UTP-kabel vind je overal, de stekker past maar op één manier en je hoeft niets te solderen.
+
+| Stekker | Taak | Wat erop zit |
+| --- | --- | --- |
+| RoomSense | De vaste sensoren die elke kamer heeft | Temperatuur (1 tot 6 DS18B20-sensoren), beweging (PIR), temperatuur en vocht (DHT22), licht (LDR), plus 2 vrije pinnen |
+| Option | Extra’s die niet elke kamer nodig heeft | Contact van een gewone thermostaat, een tweede bewegingsmelder, een analoge ingang en een vrije pin |
+
+Hoe ik daarbij redeneerde: **elke kamer krijgt dezelfde pinnen op dezelfde plaats**. Daardoor draait één en dezelfde sketch in alle kamers, en in `/settings` zet je alleen aan wat er in die kamer echt aangesloten is. Een kapotte sensor vervang je door de stekker eruit te trekken. De vrije pinnen laten ruimte voor later, zonder de sketch te veranderen.
+
+Eén regel is heilig: **een ESP32-pin ziet nooit meer dan 3,3 V**. De voeding van een sensor mag 5 V zijn, het signaal niet.
+
+### Het shield: van PhotoniX naar het Zarlar shield
+
+Een controllerbordje alleen is te kwetsbaar om in een kast te hangen. Daarom zit het op een **shield**: een print van mij met de voeding, de zekering, de stekkers en de beveiliging.
+
+- **PhotoniX** was mijn eerste shield, voor de Particle Photon. Daarop zaten al RoomSense en de Options. Het draait nog in de kamers met een Photon.
+- **Het Zarlar shield** (nu v2.0) is de opvolger voor de ESP32-C6. Wat er anders is:
+  - **Eén shield voor alle controllers**: kamers, HVAC, ECO-boiler, Smart Energy en het Dashboard. Elke controller gebruikt alleen de stekkers die hij nodig heeft.
+  - Meer aansluitingen: naast RoomSense en Option ook een T-bus voor temperatuursensoren, de pixel-line, I2C, SPI, een relais- en een PWM-uitgang.
+  - 5 V voeding via een **zelfherstellende zekering** (500 mA).
+  - De ESP32 heeft geen cloud nodig en kost amper 2,5 euro per stuk.
+  - Een **3D-geprint kapje** met het iTroniX-logo klikt erover. Alle kabels komen langs de zijkant naar buiten en de antenne steekt door het dak, zodat het Wi-Fi-signaal niet gehinderd wordt.
+
+### De RoomSense-box aan het plafond
+
+De sensoren van een kamer zitten samen op één ronde print van 72 mm: de **RoomSenseboX**. Die schroef je plat tegen het plafond of de muur, en een UTP-kabel brengt alles naar de controller.
+
+Daarover komt een **3D-geprint kapje** van 80 mm, in **zwart of wit** naargelang het plafond. Het klikt op de rand van de print, zonder schroeven. In het kapje zit:
+
+- bovenaan een plateau met een gat waar de lens van de bewegingsmelder doorsteekt;
+- een gaatje voor de lichtsensor;
+- twee roosters boven de temperatuur- en vochtsensoren, zodat ze de lucht van de kamer meten en niet de warmte in het kapje;
+- een tunnel voor de RJ45-stekker, zodat die erin kan blijven zitten.
+
+Sinds oktober 2026 gebruik ik een kleine bewegingsmelder op 3,3 V (AM312) in plaats van de grote van 5 V. Die zit naast de RJ45-stekker, en daarom is de kegel van het nieuwe kapje scheef. Ik tekende het kapje in **OpenSCAD**, samen met een AI: alle maten staan als getallen in een tekstbestand, dus een aanpassing is snel gedaan. Het printen laat ik doen bij een 3D-printer in de buurt.
+
+### Van tekenprogramma naar print uit China
+
+Mijn eerste prints, zoals de oude PowerPixel v4.0 (2018), de RoomSenseboX v3.0 en het Zarlar shield, tekende ik in **Eagle**. De nieuwste, de PowerPixel-TRIO, maakte ik in **EasyEDA**. Dat werkt in de browser, en de onderdelen komen rechtstreeks uit de catalogus van LCSC, een Chinese groothandel in onderdelen. Ik stuur de bestanden naar een fabriek in China. Die maakt de prints, en als ik dat vraag, soldeert ze er ook de kleine SMD-onderdelen op.
+
+**Mijn andere ontwerpen:** *(nog aan te vullen)*
+
 ## Als er iets misloopt
 
 Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn instellingen, ook na een stroompanne. Je gewone schakelaars in de B&B werken zolang er 12 V is.
@@ -552,6 +600,16 @@ Je mag elke AI gebruiken om sketches te begrijpen of aan te passen. Wat telt, is
 - **In de SCHuur is groen-geel de min**, niet de aarding (zie Onder de motorkap). Maak zo’n draad nooit los.
 - **Experimenteer niet op de controllers van de SCHuur.** Gebruik je eigen bordje. Wil je iets op een echte controller proberen, dan doen we het samen.
 - **Spreek een IP-adres af** voor je eigen bordjes (bv. tussen .85 en .99), zodat ze de SCHuur niet in de weg zitten.
+
+### Zelf iets ontwerpen
+
+Wil je later zelf iets maken, zoals een kapje of een eigen print? Zo zou ik beginnen:
+
+1. **Een kapje in 3D.** Begin met iets eenvoudigs, bv. een doosje voor een sensor. In **OpenSCAD** beschrijf je de vorm met getallen. Vraag Gemini om de code en pas de maten zelf aan. Laat het printen bij een 3D-printer in de buurt.
+2. **Eerst op een breadboard.** Steek de schakeling eerst los in elkaar met draadjes. Pas als die werkt, teken je er een print van.
+3. **Een print tekenen in EasyEDA.** Eerst het schema, dan de print. Kies de onderdelen uit de catalogus van LCSC, dan weet de fabriek meteen wat ze moet solderen.
+4. **Laten maken.** Upload de bestanden naar de fabriek en kies of ze de SMD-onderdelen voor je solderen. Na een week of twee heb je de prints in de bus.
+5. **Laat het nakijken.** Toon je schema aan mij of aan een AI voor je bestelt. Een fout op de print kost een nieuwe bestelling.
 
 ### Woordenlijst
 
