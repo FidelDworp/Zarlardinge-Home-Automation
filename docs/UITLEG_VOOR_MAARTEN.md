@@ -94,7 +94,7 @@ Twijfel je, laat alles staan en stuur me een berichtje. Ik kan van thuis uit mee
 
 **Als ik er niet ben.** Niemand anders kent dit systeem zoals ik. Zoek dan geen gewone elektricien voor de domotica, maar een van deze twee vakmensen:
 
-- **Een elektronicus die met Arduino of ESP32 werkt.** Dat zijn mensen die microcontrollers programmeren en printjes solderen, bijvoorbeeld uit een maker-space, een technische school (elektronica-ICT) of een bedrijf in embedded elektronica of industriële automatisering. Wie een Arduino-sketch kan lezen en met een multimeter overweg kan, vindt zijn weg in mijn GitHub.
+- **Een elektronicus die met Arduino of ESP32 werkt.** Dat zijn mensen die microcontrollers programmeren en printjes solderen, bijvoorbeeld uit een maker-space, een technische school (elektronica-ICT) of een bedrijf in embedded elektronica of industriële automatisering. Wie een Arduino-sketch kan lezen en met een multimeter overweg kan, vindt zijn weg in mijn GitHub. In de familie past Daan Michiels, Maartens neef, precies in dat profiel: hij geeft les in een technische school en leert zijn leerlingen programmeren met Arduino. Hij is de eerste die je belt.
 - **Een installateur van ledverlichting op lage spanning** (12 en 24 V), voor de voedingen, de drivers, de zekeringen en de bekabeling.
 
 Voor alles op 230 V (de voedingskasten in de kelder, de zekeringkast) bel je een **erkende elektricien**. Geef de vakman deze pagina, de link naar mijn GitHub en het overdrachtsdocument van de controller in kwestie. Daarin staat alles wat hij of een AI nodig heeft.
