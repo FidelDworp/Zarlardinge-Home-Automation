@@ -198,6 +198,39 @@ Op een PowerPixel zit hetzelfde chipje, maar elke uitgang stuurt een eigen MOSFE
 
 *De PowerPixels van de B&B van dichtbij. De witte draadjes zijn de brugjes: ze verbinden de OUT-punten van de drie kanalen, zodat de drie MOSFET’s (de zwarte blokjes met een metalen lip) samen één lamp schakelen. De kleinere zwarte chipjes eronder zijn de optocouplers.*
 
+**Waarom ik er fier op ben.** Toen ik de PowerPixel bedacht, had niemand zoiets gemaakt. Adresseerbare ledstrips bestonden al, maar niemand gebruikte dat slimme dataprotocol om zware lampen te schakelen en te dimmen. Ik wel.
+
+**Daisy-chainen: één draad voor alle lampen.** Elke PowerPixel heeft een ingang (IN) en een uitgang (OUT), met elk drie draden: GND, data en +5 V. Je hangt ze achter elkaar, als de kralen van een ketting: de OUT van de ene in de IN van de volgende. Zo gaat het:
+
+1. De controller stuurt over de datadraad een lange reeks getallen: drie per pixel (rood, groen, blauw), voor alle pixels na elkaar.
+2. De eerste PowerPixel houdt de eerste drie getallen voor zichzelf en stuurt de rest door naar zijn OUT.
+3. De tweede doet hetzelfde met de volgende drie, enzovoort, tot de laatste.
+4. Elke pixel maakt het signaal ook opnieuw mooi en sterk voor hij het doorgeeft. Daarom mag de ketting lang zijn.
+
+De voordelen:
+
+- **Één datadraad** stuurt een hele reeks lichtkringen. Er loopt geen aparte stuurdraad per lamp van de controller naar de kast.
+- **Elke lamp apart** aan, uit en dimbaar, met één pin van de controller.
+- **Gewone ledjes en PowerPixels door elkaar** op dezelfde ketting. In de B&B hangt na de vijf PowerPixels nog een strook van 11 gewone ledjes rond het podium.
+- **Uitbreiden is eenvoudig:** een lichtkring erbij is een PowerPixel achteraan de ketting erbij, en een regel in `/settings`.
+- **Bekende software:** voor de controller is het een gewone ledstrip, dus de gekende bibliotheken voor ledstrips werken meteen.
+- **Veilig gescheiden:** dankzij de optocouplers komt de stroom van de lampen nooit op de datadraad of bij de controller.
+- **Goedkoop:** een PowerPixel kost een fractie van een gekeurd relais of een dimmer per lamp.
+
+**Het schema, van links naar rechts.** Zo loopt het signaal door de PowerPixel:
+
+![Het schema van de PowerPiXel-TRIO](fotos/powerpixel_trio_schema.png)
+
+*Het schema van de PowerPiXel-TRIO (rev 5.0, december 2020, getekend in EasyEDA).*
+
+1. **IN (links onderaan):** GND, data (DI) en +5 V komen binnen. De +5 V voedt het chipje via een weerstand van 150 ohm en een condensator van 100 nF, die storingen opvangt.
+2. **De WS2811 (midden):** leest zijn drie getallen en zet zijn drie uitgangen (OUTR, OUTG, OUTB) aan en uit, zo snel dat het een dimniveau wordt. Wat hij niet nodig heeft, gaat via DO en een weerstand van 33 ohm naar **OUT (rechts onderaan)**, naar de volgende pixel. GND en +5 V lopen gewoon door.
+3. **De optocouplers PC817:** elke uitgang van de WS2811 laat het lichtje in een PC817 branden, met een vaste stroom van 18,5 mA. Aan de andere kant ziet een transistor dat licht. Tussen beide is er geen elektrische verbinding.
+4. **De MOSFET’s NCE30H12K (rechts):** de transistor van de PC817 zet de 10 à 12 V van de lampvoeding (+5-12V) via een weerstand van 1 kOhm op de gate van de MOSFET, en die gaat open. Een weerstand van 10 kOhm trekt de gate terug naar nul, zodat de MOSFET zeker uit gaat. Per kanaal brandt dan ook een indicatieledje (rood, groen of blauw) met een weerstand van 470 ohm.
+5. **De uitgangen OUT-R, OUT-G en OUT-B,** elk met een eigen PGND. Daartussen hangt de lamp, met haar plus aan de +12 V.
+
+Let op de **twee massa’s**: GND is de massa van het signaal (de controller), PGND de massa van de lampvoeding. Ze zijn bewust niet met elkaar verbonden. Daarom kan een kortsluiting of een stroomstoot bij de lampen de controller niet bereiken.
+
 De lamp hangt zo:
 
 ```
