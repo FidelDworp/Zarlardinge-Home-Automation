@@ -674,18 +674,18 @@ Nog te meten — zie openstaande punten §5.7.
 
 **Bijhorende sketchwijziging (nog te doen, pas na GO):** de ISR's (`isrSol`, `isrSchF`, `isrSchR`) hebben geen ontdendering, dus elke stoorpiek telt als 0,1 Wh. Toevoegen: negeer een puls binnen 10 ms na de vorige. Echte pulsen komen nooit sneller dan om de 36 ms.
 
-**RJ45 Roomsense pinout (sketch v1.29):**
+**RJ45 Roomsense pinout (sketch v1.29; pinnummers volgens schema ESP32-C6 Zarlar shield v2.0, nagekeken 20/12/2026):**
 
 | RJ45 pin | Signaal | GPIO |
 |---|---|---|
-| 1 | GND | GND |
-| 2 | 3,3V | 3,3V |
-| 3 | S0 Solar | IO5 |
-| 4 | S0 SCH afname | IO6 |
+| 1 | vrij (DS18B20 in de rooms) | IO3 |
+| 2 | S0 Solar | IO5 |
+| 3 | S0 SCH afname | IO6 |
+| 4 | vrij | IO12 |
 | 5 | S0 SCH injectie | IO7 |
-| 6 | vrij | — |
+| 6 | reserve (4e kanaal) | IO1 |
 | 7 | GND | GND |
-| 8 | 5V | 5V |
+| 8 | 3,3V | 3,3V |
 
 ### 6.3 Libraries
 | Library | Gebruik |

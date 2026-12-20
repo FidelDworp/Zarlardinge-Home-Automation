@@ -491,6 +491,32 @@ Van de PhotoniX maakte ik een vijftal versies. Het was een bordje dat alles kon:
 
 Nu is er een volledig nieuwe generatie, met een andere processor. Dankzij de hulp van AI zijn de software en de webpagina’s veel professioneler geworden. Zo zou het systeem nu wel op de markt kunnen komen, maar iTroniX is intussen gestopt.
 
+#### De laatste versie: ESP32-C6 Zarlar shield v2.0
+
+De laatste versie is **v2.0 van maart 2026**, nog getekend in Eagle (de versie van Autodesk). Hierop zie je alles van hierboven terug:
+
+- de ESP32-C6-devkit in het midden;
+- de RJ45-bussen RoomSense en Optional rechts;
+- de aansluitingen voor de pixel-line, de T-BUS (DS18B20), I2C, de seriële poort (UART) en een strook met extra pinnen (SPI) links;
+- onderaan de voeding: een omvormer van 6–23 V naar 5 V, beveiligd met een zelfherstellende zekering (PTC) van 500 mA.
+
+![Het schema van het ESP32-C6 Zarlar shield v2.0](fotos/shield_v2_schema.png)
+
+*Het schema: welke pin met welke pin verbonden is. Rechtsboven de twee RJ45-bussen met hun 8 pinnen, rechtsonder de ESP32-C6.*
+
+![De print van het ESP32-C6 Zarlar shield v2.0](fotos/shield_v2_print.png)
+
+*De print: waar elk onderdeel echt ligt en hoe de koperbanen lopen. Rood is koper aan de bovenkant, blauw aan de onderkant.*
+
+**Hoe schema en print samenhangen.** In een programma om prints te ontwerpen, zoals Eagle of EasyEDA, teken je twee dingen die aan elkaar vastzitten:
+
+1. **Het schema** (in Eagle een `.sch`-bestand) zegt *wat met wat verbonden is*. Elk onderdeel is een symbool, zonder echte maten. Elke verbinding heet een **net** en krijgt een naam, zoals GND, 3V3 of MOV1.
+2. **De print** (het board, een `.brd`-bestand) zegt *waar alles ligt*. Elk onderdeel heeft hier zijn echte afmetingen en pootjes (de footprint), en de verbindingen zijn koperbanen.
+
+Het programma houdt die twee altijd gelijk. Zet je in het schema een onderdeel of een verbinding bij, dan verschijnt die ook op de print. Daar staat die eerst als een dun recht lijntje, dat toont wat nog verbonden moet worden. Die lijntjes werk je om tot echte koperbanen: met de hand of met een automatische router. Dan laat je het programma alles nakijken: het schema op vergeten verbindingen (ERC), de print op kortsluitingen en te smalle banen of afstanden (DRC).
+
+Op deze print zie je nog meer. De grote blauwe vlakte is een **massavlak**: koper aan de onderkant, aan GND. De groene rondjes zijn gaten voor pinnen, de kleine zijn **via’s**: doorverbindingen tussen boven- en onderkant. Is alles in orde, dan maak je uit de print de **Gerber-bestanden**. Die stuur je naar de fabriek.
+
 ### De RoomSense-box aan het plafond
 
 De sensoren van een kamer zitten samen op één ronde print van 72 mm: de **RoomSenseboX**. Die schroef je plat tegen het plafond of de muur, en een UTP-kabel brengt alles naar de controller. Op de muur kan, maar meestal vind ik het plafond de beste plaats. In ons huis kon ik de kabels in de vloer van de verdieping voorbereiden, zodat elke box op de plek hangt die voor alle sensoren samen het gunstigst is.
