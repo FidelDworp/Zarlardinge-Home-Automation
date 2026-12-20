@@ -60,6 +60,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [Software op een controller zetten](#software-op-een-controller-zetten)
   - [Op je MacBook, Windows-pc, Chromebook of Android](#op-je-macbook-windows-pc-chromebook-of-android)
   - [Hoe ik met Claude samenwerk](#hoe-ik-met-claude-samenwerk)
+  - [Werken met de Google Sheets](#werken-met-de-google-sheets)
   - [Hulp van AI: Gemini](#hulp-van-ai-gemini)
   - [Veiligheid: de gouden regels](#veiligheid-de-gouden-regels)
   - [Zelf iets ontwerpen](#zelf-iets-ontwerpen)
@@ -1590,6 +1591,32 @@ Het eerste commando haalt het `.bin`-bestand van GitHub naar je map Downloads. H
 **Wat ik zelf blijf doen:** beslissen wat er gebeurt (de GO), aansluiten en meten, en testen in het echt. Claude ziet mijn kasten niet: wat er echt hangt en hoe het zich gedraagt, moet ik vertellen.
 
 **En Gemini?** Dat weet ik eerlijk gezegd niet: ik werk zelf niet zo met Gemini. Probeer het zelf. Geef Gemini het overdrachtsdocument van een repo en vraag een kleine wijziging. Zoek ook uit of Gemini rechtstreeks in je GitHub kan schrijven en een `.bin` voor je kan maken. De werkwijze zelf werkt met elke AI: eerst een plan, dan jouw akkoord, kleine stappen, en altijd testen.
+
+### Werken met de Google Sheets
+
+De Sheets zijn het geheugen van het huis: daar zie je hoe warm, vochtig of benauwd het waar was, en of een controller ergens herstart is. Je hoeft er niets voor te installeren, een browser volstaat. Ik deel ze graag met je.
+
+**Kijken en zoeken**
+
+1. Open “R-ROOMS Log” en ga naar het tabblad “Data”. De nieuwste rijen staan onderaan.
+2. Kies in cel C1 een kamer, en kijk dan naar het tabblad “CO2-Vent”: de grafiek toont nu alleen die kamer.
+3. Zoek een moment terug dat je je herinnert, bv. een feest met veel volk: je ziet de CO2 stijgen en de ventilatie harder draaien.
+4. Kijk naar de kolom met de uptime: zakt die plots naar nul, dan is de controller herstart.
+
+**Zelf een grafiek maken**
+
+Maak een nieuw tabblad, zet in A1 een `=QUERY(...)`-formule zoals hierboven (bij “De logboeken in Google Sheets”), en kies Invoegen → Diagram. Probeer eens de temperatuur van twee kamers naast elkaar.
+
+**Het script bekijken en veranderen, met hulp van AI**
+
+Achter elke Sheet zit een klein programma, het **Apps Script**. Je vindt het via **Extensies → Apps Script**. Het is geschreven in JavaScript en ziet eruit als een Arduino-sketch: functies met een naam, en tussen `{ }` wat ze doen.
+
+1. **Werk altijd eerst in een kopie.** Kies Bestand → Kopie maken. Het script gaat mee. Je kopie krijgt geen nieuwe gegevens van het Dashboard, maar alle oude rijen staan erin, en je kunt niets stukmaken.
+2. **Vraag de AI om uitleg.** Kopieer het script naar Gemini en vraag: “Leg in eenvoudig Nederlands uit wat dit script doet.” Daarna bv.: “Ik wil een extra waarschuwingsmail als het in een kamer warmer wordt dan 26 °C. Wat moet ik veranderen?”
+3. **Pas het aan in je kopie** en test het daar. Werkt het, toon het mij, dan zetten we het samen in de echte Sheet.
+4. **Eén gouden regel voor de echte Sheet:** na een wijziging kies je Implementeren → Implementaties beheren → potlood → **Nieuwe versie**. Nooit “Nieuwe implementatie”: dan krijgt het script een nieuw webadres, en het Dashboard stuurt zijn gegevens nog naar het oude.
+
+Geef de AI altijd mee waar het over gaat, bv. het stuk “Google Sheet en Apps Script” uit [TECHNIEK](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/TECHNIEK.md). Dan weet ze welke kolom wat is, en verzint ze minder.
 
 ### Hulp van AI: Gemini
 
