@@ -66,7 +66,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 
 Heb je maar vijf minuten? Dit moet je weten. De rest van het document is uitleg, voor wie meer wil weten.
 
-1. **Je gewone schakelaars werken altijd.** In de B&B hangen ze rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”).
+1. **In de B&B werken je gewone schakelaars altijd.** Ze hangen ze rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”). Of de andere kamers ook zulke schakelaars krijgen, beslissen we samen.
 2. **Overal lage spanning.** Lampen, schakelaars en controllers werken op 5, 12 of 24 V gelijkstroom. Daar krijg je geen schok van. De 230 V blijft in de kelder, in drie metalen voedingskasten.
 3. **Eén hoofdschakelaar zet alles af.** Die zit in de zekeringkast aan de keldertrap en voedt de drie voedingskasten. Zet hem af voor je iets opendoet.
 4. **Zekeringen zoals in een auto.** Elke lichtkring heeft er een, in de DC-zekeringkast in de badkamer en in de kasten zelf. Springt er een, vervang hem door een van dezelfde waarde, nooit zwaarder. Springt hij opnieuw, laat hem dan uit.
@@ -81,8 +81,8 @@ Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn ins
 | Waar | Wat je merkt | Wat je doet |
 | --- | --- | --- |
 | Kastje inkomhal (Telenet-modem) | Niets bereikbaar, geen Wi-Fi in WONing en SCHuur | Stekker van de modem 10 s uit en weer in. Wacht 5 minuten: de controllers zoeken zelf opnieuw verbinding. |
-| Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel mij, of Daan. |
-| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en mij of Daan bellen. |
+| Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel Daan. |
+| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en Daan bellen. |
 | Kast boven de B&B-deur | Eén lichtkring in de B&B blijft uit | Probeer de schakelaar. Werkt die ook niet: zekering van die kring nakijken. |
 | Kast boven de B&B-deur | Lampen reageren niet meer op Apple/Google Home of op beweging, schakelaars werken wel | De B&B-controller hangt. Open `http://192.168.0.75`. Opent die niet: de 5V-zekering van de controllers 10 s eruit en terug. |
 | Wandkasten van de Photon-rooms | Een oude kamer reageert niet meer | Meestal ligt het internet of de Particle Cloud plat; dat herstelt zich vanzelf. Anders de voeding van die Photon 10 s onderbreken. |
@@ -205,7 +205,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 - **Spanningsval:** op een lange kabel zakt 12 V merkbaar. Dat meet ik nog na, met alle lampen aan.
 - **Eén plaats voor alle voeding.** Valt de 12V-voeding in de kelder uit, dan valt alle verlichting op 12 V uit, ook via de gewone schakelaars. Een reservevoeding is dus belangrijk.
 - **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
-- **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent.
+- **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent. Die lijn zit achter een verliesstroomschakelaar van 30 mA, en aan het begin van elke dikke kabel zit in de kelder een zekering, zodat ook de kabel zelf beschermd is.
 
 **Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
 
@@ -1617,6 +1617,13 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 - [ ] **Groen-geel als min (AREI) bespreken:** samen bekijken wat haalbaar is, bijvoorbeeld de delen rond de DC-zekeringkast in de badkamer vervangen.
 - [ ] **Toegang tot de IZIMI-kluis regelen** voor Maarten en mama.
 - [ ] **De schuifjes met reserveonderdelen** in de werkplaats samen overlopen.
+- [ ] **De 12V-voeding nakijken:** 13 A (sticker op de kast) of 16,7 A / 200 W (ZLVS-tekening)?
+- [ ] **Doorsnede van de dikke kabels nakijken:** 5G6 of 12G2,5, en hoeveel aders samen (6 of ongeveer 30 mm²)?
+- [ ] **Zekeringen in ampère:** op de tekening staan draaddiktes (0,5 en 0,75 mm²). Per zekering de waarde in A opzoeken en in het doc zetten.
+- [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %).
+- [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
+- [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
+- [ ] **Samen beslissen** of de kamers die nu nog op een Photon draaien ook rijen gewone schakelaars krijgen, zoals in de B&B.
 
 ## Meer lezen
 
