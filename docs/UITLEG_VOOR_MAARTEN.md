@@ -205,7 +205,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 - **Spanningsval:** op een lange kabel zakt 12 V merkbaar. Dat meet ik nog na, met alle lampen aan.
 - **Eén plaats voor alle voeding.** Valt de 12V-voeding in de kelder uit, dan valt alle verlichting op 12 V uit, ook via de gewone schakelaars. Een reservevoeding is dus belangrijk.
 - **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
-- **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent. Die lijn zit achter een verliesstroomschakelaar van 30 mA, en aan het begin van elke dikke kabel zit in de kelder een zekering, zodat ook de kabel zelf beschermd is.
+- **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent. Die lijn zit achter een verliesstroomschakelaar van 30 mA. Op de dikke kabels zelf zit geen aparte zekering: de voedingen begrenzen hun stroom zelf, onder wat de samengevoegde aders van 6 mm² aankunnen.
 
 **Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
 
@@ -406,7 +406,7 @@ Goed om te weten:
 
 ### Voorstel: noodschakelaartjes op elke kast
 
-Nu hebben alleen de drie B&B-lampen met een schakelaar zo’n uitweg. Ik stel voor om **op elke kast, bij elke PowerPixel, een klein schakelaartje** te plaatsen over OUT en GND, met een label per lichtkring. De PowerPixel heeft daar al een aansluiting voor. Zo kan iedereen in geval van nood elke lamp aanzetten, ook als er in die kamer geen muurschakelaar is en de gsm niets doet.
+Nu hebben alleen de drie B&B-lampen met een schakelaar zo’n uitweg. **Dat wil ik met jou bespreken:** zetten we nu systematisch bij elke kast een **rij schakelaartjes**, één over OUT en GND van elke PowerPixel, met een label per lichtkring? Daar zouden we een printje met de nodige gaten voor kunnen laten maken. De PowerPixel heeft al een aansluiting voor zo’n schakelaar. Dan kan iedereen in geval van nood elke lamp aanzetten, ook als er in die kamer geen muurschakelaar is en de gsm niets doet. Of doen we dat (nog) niet?
 
 **Welk schakelaartje:** een **miniatuur-tuimelschakelaar** (toggle), zoals hieronder. Die kan ongeveer 5 A bij 28 V gelijkstroom aan, ruim genoeg voor een lichtkring. Elk schakelaartje komt in een gat van ongeveer 6 mm, en ik zet er 8 naast elkaar in een aluminium strip, met een label per lichtkring. Ik heb er een reeks van in voorraad.
 
@@ -1623,7 +1623,8 @@ Als je wilt, neem ik je een keer mee door het hele proces, van schema tot print 
 - [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %).
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
-- [ ] **Samen beslissen** of de kamers die nu nog op een Photon draaien ook rijen gewone schakelaars krijgen, zoals in de B&B.
+- [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de B&B.
+- [ ] **Stroombegrenzing van de voedingen nakijken** (vooral de 5V van 70 A): blijft die onder wat de samengevoegde aders van 6 mm² aankunnen? Op de dikke kabels zit geen aparte zekering.
 
 ## Meer lezen
 
