@@ -275,7 +275,7 @@ De PowerQuad heeft dezelfde uitgangen als een PowerPixel, maar **vier kanalen** 
 
 ![Een module met 8 relais en een module met 2 relais](fotos/relaismodules_8_en_2.jpg)
 
-*Twee klassieke relaismodules: links met 8 relais, rechts met 2. De controller stuurt ze via de pinnen IN1, IN2 enzovoort. Op de grote module zit per kanaal een optocoupler (de kleine zwarte chipjes), net als op de PowerQuad. Het verschil zit in de schakelaar zelf: hier een relais dat klikt, op de PowerQuad een MOSFET.*
+*Twee klassieke relaismodules: links met 8 relais, rechts met 2. De controller stuurt ze via de pinnen IN1, IN2 enzovoort. De goede relaismodules, zoals de grote hier, gebruiken per kanaal dezelfde optocouplers (PC817, de kleine zwarte chipjes) als mijn PowerPixels en de PowerQuad. Het verschil zit in de schakelaar zelf: hier een relais dat klikt, op de PowerQuad een MOSFET.*
 
 ![De PowerQuad v1.0](fotos/album/de_powerquad_v1_0.jpg)
 
