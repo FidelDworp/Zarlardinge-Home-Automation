@@ -125,6 +125,10 @@ Waarom ik zo vasthoudend ben? Ik ben nu 70 en ik voel dat mijn geheugen wat acht
 
 ## In het kort
 
+![Elektrische leidingen op het dak van de schuur](fotos/dak_leidingen.jpg)
+
+*De leidingen op het dak van de schuur: waar de controllers, de bewegingsmelders en de ledlampen van het buitenlicht zitten (zones N, E, W), en welke kabels erheen lopen. Blauw is laagspanning (5, 12 of 24 V), rood 230 V en paars 400 V. Ook de zonnepanelen en de zonnecollector staan erop.*
+
 Elke kamer en elke installatie heeft een eigen klein computertje, een **controller**. Die meet, regelt en heeft een eigen webpagina. Twee centrale toestellen halen de gegevens van alle controllers op: het **Dashboard** en de **Raspberry Pi**. Alles hangt aan hetzelfde netwerk als jouw WONing.
 
 | Toestel | Waar | Wat het doet | IP-adres | Stand |
@@ -639,10 +643,6 @@ De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de 
 ![Voorraad gekochte ESP32 based relay modules](fotos/album/voorraad_gekochte_esp32_based_relay_modules.jpg)
 
 *Een voorraad van die relaismodules, zodat er altijd een reserve is.*
-
-![Elektrische leidingen op het dak van de schuur](fotos/dak_leidingen.jpg)
-
-*De leidingen op het dak van de schuur: waar de controllers, de bewegingsmelders en de ledlampen van het buitenlicht zitten (zones N, E, W), en welke kabels erheen lopen. Blauw is laagspanning (5, 12 of 24 V), rood 230 V en paars 400 V. Ook de zonnepanelen en de zonnecollector staan erop.*
 
 ### Dashboard en Raspberry Pi
 
