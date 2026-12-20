@@ -47,6 +47,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [Wat je nodig hebt](#wat-je-nodig-hebt)
   - [Een leerpad, stap voor stap](#een-leerpad-stap-voor-stap)
   - [Drie oefenprojecten van Leon](#drie-oefenprojecten-van-leon)
+  - [Mijn testsketches voor de ESP32-C6](#mijn-testsketches-voor-de-esp32-c6)
   - [Je eigen ventilatie als voorbeeld](#je-eigen-ventilatie-als-voorbeeld)
   - [De Terminal op je MacBook](#de-terminal-op-je-macbook)
   - [Mijn repo’s op GitHub](#mijn-repos-op-github)
@@ -655,6 +656,67 @@ Zo leer je het verschil tussen een sensor die een **tijd** meet (de HC-SR04) en 
 Dit is geen sketch maar een webpagina: [ECO Digital Twin](https://fideldworp.github.io/Games-with-kids/Leon/ECO_Digital_Twin/ECO_Digital_Twin.html). Je opent ze in elke browser. Ze simuleert onze zonneboiler: de collector op het dak, de pomp en de boiler. Je kunt de instellingen van de regeling (de **PID**) aanpassen en zien wat er gebeurt, zonder aan de echte installatie te komen.
 
 In `algoritme_samenvatting.txt` staat de pompregeling in het kort, in fasen. Bij een snel opwarmende collector start de pomp vroeg (vroegstart), anders warmt ze eerst op. Daarna regelt ze met een PID rond 2,5 °C temperatuurverschil, en bouwt ze af en stopt als er geen warmte meer komt. Twee beveiligingen gaan altijd voor: geen pomp als het water vanzelf rondloopt (thermosifon), en de pomp op vol vermogen vanaf 90 °C (oververhitting). Bij de README staat ook veel uitleg over hoe de echte installatie werkt.
+
+### Mijn testsketches voor de ESP32-C6
+
+Een tweede bron van inspiratie is mijn repo [ESP32C6\_Experiments](https://github.com/FidelDworp/ESP32C6_Experiments). Daar staan kleine sketches waarmee ik iets uitprobeer of nakijk, los van de echte controllers. Elke sketch staat in een eigen map: open die map in de Arduino IDE en kies *ESP32C6 Dev Module*. De meeste sketches tonen hun resultaat in de *Serial Monitor* (115200). Alles wat je nodig hebt, krijg je van mij.
+
+In twee sketches (de wifi-test en de pinnentest) staat de wifi rechtstreeks in de code. Vervang die door je eigen wifi voor je uploadt.
+
+Ik raad deze volgorde aan.
+
+#### 1. ESP32\_WIFI-Test: werkt de wifi?
+
+**Wat ze doet.** De sketch draait één keer bij het opstarten. Ze verbindt met de wifi (en geeft na 10 seconden op), en toont dan het type chip, de kloksnelheid, het geheugen, het MAC-adres en het IP-adres.
+
+**Waarom ik ze maakte.** Bij elke nieuwe ESP32 kijk ik eerst of hij goed met de wifi verbindt, en noteer ik zijn MAC-adres. Je flasht ze op het ene bordje na het andere, leest het rapport en gaat naar het volgende.
+
+**Nodig:** een ESP32-C6-bordje en een USB-kabel.
+
+#### 2. ESP32C6\_DS18B20\_ID-scanner: welke temperatuursensoren hangen er?
+
+**Wat ze doet.** Ze zoekt op de bus op GPIO3 alle DS18B20-temperatuursensoren en toont het unieke adres van elke sensor (8 bytes, beginnend met 0x28). Vindt ze niets, dan zegt ze wat je moet nakijken: de weerstand van 4,7 kΩ, de draden en de pin.
+
+**Waarom ik ze maakte.** Op één draad (de T-BUS) kunnen veel sensoren hangen. Elke sensor heeft een eigen adres, zoals een huisnummer. Om ze apart uit te lezen moest ik die adressen eerst kennen. Dit was mijn eerste sketch van Claude.
+
+**Nodig:** een ESP32-C6, één of meer DS18B20’s, een weerstand van 4,7 kΩ tussen DATA en 3,3 V, en een breadboard.
+
+#### 3. ESP32\_DS18B20\_TEST: de temperaturen uitlezen
+
+**Wat ze doet.** Elke 2 seconden leest ze 6 sensoren uit, met de adressen die de scanner vond. Eerst vraagt ze alle sensoren tegelijk om te meten, dan leest ze ze één voor één. Ze controleert elk antwoord met een controlegetal (CRC), zodat een storing geen foute temperatuur geeft.
+
+**Waarom ik ze maakte.** De gewone OneWire-library werkte niet op de ESP32-C6. Ik heb veel AI’s om hulp gevraagd. Met de library **OneWireNg** en de commando’s van de sensor zelf lukte het wel. Dit was het bewijs dat de C6 mijn sensoren kon lezen. Mijn controllers zoeken de sensoren nu zelf, maar hier zie je hoe het onder de motorkap werkt.
+
+**Nodig:** dezelfde opstelling als bij de scanner. Vervang de adressen in de sketch door die van jouw sensoren.
+
+#### 4. Pixel\_sequence\_Test: in welke volgorde liggen de pixels?
+
+**Wat ze doet.** Ze laat op GPIO4 elke pixel van een ledmatrix één voor één 5 seconden groen branden. De Serial Monitor zegt welk nummer brandt, en jij noteert in welke kolom en rij dat is. Op het einde volgt een kleine regenboog.
+
+**Waarom ik ze maakte.** In een matrix lopen de pixels vaak “slingerend” (serpentine): de eerste rij van links naar rechts, de volgende van rechts naar links. Om tekst of een grafiekje te tonen op een matrix van 12 × 4 moest ik weten waar elk nummer zit.
+
+**Nodig:** een ESP32-C6, een ledmatrix of strip met adresseerbare pixels (WS2812), een 5V-voeding voor de pixels, en de library Adafruit NeoPixel.
+
+#### 5. ESP32C6\_TEST: alle pinnen één voor één
+
+**Wat ze doet.** Je typt eerst of je een bordje van 30 of 32 pinnen hebt, en hoeveel seconden elke pin moet knipperen. Dan zoekt ze de wifi-netwerken in de buurt en toont ze de info van de chip en het geheugen. Daarna laat ze elke pin in de volgorde van het bordje knipperen. Op het einde toont het ingebouwde ledje (GPIO8) een regenboog.
+
+**Waarom ik ze maakte.** Er zijn twee versies van het ESP32-C6-bordje, met de pinnen op een andere plaats. Op een breakoutbord van Freenove zit bij elke pin een ledje. Zo zie ik meteen of elke pin werkt, en of ik de juiste versie heb.
+
+**Nodig:** een ESP32-C6 (30 of 32 pinnen) en een Freenove-breakoutbord met ledjes.
+
+#### 6. ESP32-C6\_PIN\_SELFTEST: een nieuw bordje helemaal testen
+
+**Wat ze doet.** Een volledige test zonder iets aan te sluiten. Ze test de wifi, de chip, het geheugen en het MAC-adres. Dan test ze 14 pinnen: elke pin moet hoog en laag kunnen, en de interne weerstand moet werken. Daarna volgen de analoge ingangen (ADC) en het dimmen met PWM. Op het einde staat een rapport: “ALLES GOED” of de afwijkingen. GPIO16 en 17 slaat ze over: die zijn voor de USB-verbinding.
+
+**Waarom ik ze maakte.** Ik kocht 10 ESP32-C6-bordjes tegelijk. Met deze sketch test ik ze snel na elkaar voor ik er een op een shield zet.
+
+**Nodig:** alleen een ESP32-C6 en een USB-kabel.
+
+#### En verder
+
+- **`docs/ESP32-C6_ping-optimalisatie.md`**: mijn notities over waarom een controller na een tijdje niet meer antwoordde. De wifi ging slapen om stroom te sparen. De oplossing staat erin.
+- **`old/`**: drie oudere simulaties (ROOM, HVAC en ECO-boiler) die zich met valse sensorwaarden voordoen als Matter-toestel, om Apple Home uit te proberen zonder echte sensoren. Sinds november 2026 loopt Matter niet meer via de ESP32’s, dus die gebruik ik niet meer. Ze zijn interessant om te lezen, maar begin er niet mee: ze zijn groot en vragen speciale instellingen.
 
 ### Je eigen ventilatie als voorbeeld
 
