@@ -952,6 +952,10 @@ Een **bus** is één draad (of een paar draden) waar je meerdere toestellen tege
 | **PiXel-bus** | GPIO4 | 5V, 5V, data, GND | **33 Ω in serie** (R5) in de datadraad | PowerPixels, gewone ledstrips (WS2811/WS2812, NeoPixels). Ook op pin 6 van de Option-stekker. |
 | **I2C** | SDA = GPIO13, SCL = GPIO11 | 5V, 3V3, GND, SDA, SCL | **twee keer 4,7 kΩ pull-up** (R1, R2) naar 3,3 V | Mijn lichtsensor TSL2561 en mijn nieuwe CO2-sensor SCD41, OLED-schermpjes, I/O-uitbreiding (MCP23017) en veel andere modules. |
 
+![Het schema van de drie bussen op het shield v2.0](fotos/shield_v2_bussen.png)
+
+*Uit het schema van het shield v2.0: bovenaan de PiXel-lijn met R5 (33 Ω) in de datadraad, onderaan de DS18B20-stekker met R3 (4,7 kΩ) en de I2C-stekker met R1 en R2 (4,7 kΩ), alle drie naar 3,3 V.*
+
 **De T-Bus (1-Wire).** Eén datadraad voor een hele reeks DS18B20-temperatuursensoren. Elke DS18B20 heeft een eigen, vast serienummer van 64 bits, dat de controller als adres gebruikt (de scanner in stap 5 van het leerpad zoekt die nummers op). De draad wordt nooit hoog gestuurd: de sensoren trekken hem alleen naar de massa. De **pull-up van 4,7 kΩ** trekt hem in rust naar 3,3 V. Zonder die weerstand werkt de bus niet.
 
 **De PiXel-bus.** Die ken je al van de PowerPixels: de data gaat van pixel naar pixel, en elke pixel neemt zijn eigen getallen en geeft de rest door. De **weerstand van 33 Ω** in de datadraad dempt de echo’s (“ringing”) op een lange kabel en beschermt de pin van de ESP32. De pixels krijgen hun 5 V van de voeding, niet van de ESP32.
@@ -970,10 +974,6 @@ I2C is erg populair: bijna elke moderne sensor heeft het. In de Arduino IDE gebr
 ![Recentste CO2 sensor](fotos/album/recentste_co2_sensor.jpg)
 
 *De GY-SCD41: links de stekker met SDA, SCL, GND en VCC, rechts de sensor zelf in zijn metalen huisje. Vier draadjes, en hij hangt aan de I2C-bus.*
-
-![Het schema van de drie bussen op het shield v2.0](fotos/shield_v2_bussen.png)
-
-*Uit het schema van het shield v2.0: bovenaan de PiXel-lijn met R5 (33 Ω) in de datadraad, onderaan de DS18B20-stekker met R3 (4,7 kΩ) en de I2C-stekker met R1 en R2 (4,7 kΩ), alle drie naar 3,3 V.*
 
 ### De RoomSense-box aan het plafond
 
