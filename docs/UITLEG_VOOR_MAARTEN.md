@@ -944,6 +944,8 @@ Overal hetzelfde bordje: een **ESP32-C6**, op een eigen print, het **Zarlar shie
 
 ### Een nieuwe controller in gebruik nemen
 
+> **Je staat er niet alleen voor.** Dit lijkt de eerste keer veel, maar het is telkens hetzelfde. Ik ben altijd bereid om het samen met jou te doen, tot je het onder de knie hebt. Bel me gewoon, of kom langs, en we zetten er samen een controller op.
+
 Elke nieuwe of vervangen controller doorloopt dezelfde stappen. Je hoeft niets te programmeren: de sketch is overal dezelfde, en alles wat per kamer verschilt is een **instelling**.
 
 1. **Firmware erop.** Een gloednieuwe ESP32 is leeg. De eerste keer zet je het programma er met een **USB-kabel** op; daarna gaat elke nieuwe versie via Wi-Fi (OTA). De eenvoudigste manier: open in Chrome de webpagina van Espressif (de maker van de ESP32), kies het bestand `…_VOLLEDIG.bin` uit de map `bin/` van de repo en klik op Program. Je hoeft niets te installeren, en het duurt een minuut. Er zijn nog andere manieren, zie hieronder.
