@@ -66,7 +66,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 
 Heb je maar vijf minuten? Dit moet je weten. De rest van het document is uitleg, voor wie meer wil weten.
 
-1. **In de B&B werken je gewone schakelaars altijd.** Ze hangen ze rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”). Of de andere kamers ook zulke schakelaars krijgen, beslissen we samen.
+1. **In de B&B werken je gewone schakelaars altijd.** Ze hangen rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”). Of de andere kamers ook zulke schakelaars krijgen, beslissen we samen.
 2. **Overal lage spanning.** Lampen, schakelaars en controllers werken op 5, 12 of 24 V gelijkstroom. Daar krijg je geen schok van. De 230 V blijft in de kelder, in drie metalen voedingskasten.
 3. **Eén hoofdschakelaar zet alles af.** Die zit in de zekeringkast aan de keldertrap en voedt de drie voedingskasten. Zet hem af voor je iets opendoet.
 4. **Zekeringen zoals in een auto.** Elke lichtkring heeft er een, in de DC-zekeringkast in de badkamer en in de kasten zelf. Springt er een, vervang hem door een van dezelfde waarde, nooit zwaarder. Springt hij opnieuw, laat hem dan uit.
