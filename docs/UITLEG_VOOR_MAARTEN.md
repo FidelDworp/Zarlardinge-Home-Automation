@@ -140,7 +140,7 @@ Ik zet ze in de volgorde die jij belangrijk vindt: eerst **veiligheid**, dan **e
 - **Goedkoop.** Een ESP32-C6 kost een paar euro, veel minder dan een Photon of een merkcontroller. De rest zijn gewone onderdelen: UTP-kabel, ledstrips, autozekeringen en voedingen. Mijn printen laat ik maken bij JLCPCB in Shenzhen, voor een paar euro per stuk. Er is geen licentie en geen abonnement: Tailscale, GitHub en Google Sheets zijn gratis voor gebruik thuis.
 - **PowerPixels, mijn eigen uitvinding.** Een printje dat je aanstuurt zoals een gewoon ledje in een ledstrip, maar dat zware lampen of kleurenstrips schakelt en dimt. Je hangt ze achter elkaar aan één datadraad, zodat die ene draad een hele reeks lichtkringen stuurt. Toen ik de PowerPixel bedacht, had niemand zoiets gemaakt. Daar ben ik nog altijd fier op (zie “Hoe een PowerPixel werkt”).
 - **Het Zarlar shield, ook mijn ontwerp.** Eén print voor alle controllers: de kamers, HVAC, ECO-boiler, Smart Energy en het Dashboard. Er zitten de voeding, een zekering en vaste stekkers op voor sensoren en lampen, en een 3D-geprint kapje erover. Een ESP32 van een paar euro erop, en de controller is klaar (zie “Het shield”).
-- **De RoomSenseboX en de OptioniX, ook van mij.** De RoomSenseboX bundelt alle sensoren van een kamer (temperatuur, vocht, beweging, licht) op één ronde print aan het plafond, in een elegant 3D-geprint jasje in zwart of wit. De OptioniX-print verbindt op dezelfde eenvoudige manier alle andere sensoren en toestellen die een kamer zich kan wensen. Telkens volstaat één UTP-kabel naar de controller (zie “RoomSense en Option” en “De RoomSense-box aan het plafond”).
+- **De RoomSenseboX en de OptioniX, ook van mij.** De RoomSenseboX bundelt alle sensoren van een kamer (temperatuur, vocht, beweging, licht) op één ronde print aan het plafond, in een elegant 3D-geprint jasje in zwart of wit. De OptioniX (rond, onder hetzelfde kapje) en de ConnectiX verbinden op dezelfde eenvoudige manier alle andere sensoren en toestellen die een kamer zich kan wensen. Telkens volstaat één UTP-kabel naar de controller (zie “RoomSense en Option” en “De RoomSense-box aan het plafond”).
 
 ## Brandveiligheid: zo heb ik het risico klein gemaakt
 
@@ -842,6 +842,26 @@ Zo steek je de kabel van de controller in de bus, en schroef je de draadjes van 
 ![De print van de ConnectiX v1.0](fotos/connectix_print.png)
 
 *De print (99 × 85 mm): in elke hoek een RJ45-bus met daarboven of daaronder de Molex en vier dubbele schroefklemmen. De rode banen liggen bovenop de print, de blauwe aan de onderkant.*
+
+#### De OptioniX: de ronde variant onder een kapje
+
+De **OptioniX** (2018) doet hetzelfde voor de Option-stekker, maar is rond (ongeveer 7 cm) en past onder hetzelfde zwarte of witte kapje als de RoomSenseboX. Zo kan hij netjes aan het plafond of aan de muur hangen. Ik heb er nog in voorraad, maar heb hem nog niet in huis gebruikt.
+
+Wat erop zit:
+
+- **Een RJ45-bus** voor de UTP-kabel van de controller.
+- **Een pixel-lijn** (5V, data, GND) om er een ledstrip of PowerPixels op aan te sluiten.
+- **Vier stekkertjes voor analoge sensoren** (VCC, signaal, GND), bijvoorbeeld een CO2-sensor of een tweede lichtsensor.
+- Per sensor een **jumper** waarmee je kiest of de sensor 3,3 V of 5 V krijgt.
+- Per sensor een **weerstand van 1k en een zenerdiode** in de signaaldraad. Die beschermen de ingang van de controller: geeft een sensor te veel spanning, dan leidt de zenerdiode het teveel naar de massa.
+
+![Het schema van de OptioniX](fotos/optionix_schema.png)
+
+*Het schema: links de RJ45-bus en de aansluiting voor het PhotoniX-shield, dan de pixel-lijn, en rechts vier keer dezelfde sensoringang met weerstand (R1-R4), zenerdiode (D1-D4) en 3V3/5V-jumper.*
+
+![De print van de OptioniX v1.0](fotos/optionix_print.png)
+
+*De print (70 × 70 mm, de cirkel is de rand van het kapje): bovenaan de pixel-lijn, daaronder de vier sensorstekkers met hun jumpers, onderaan de RJ45-bus.*
 
 ### Het shield: van PhotoniX naar het Zarlar shield
 
