@@ -531,6 +531,14 @@ De HVAC-controller is de **uitvoerder** van de verwarming. Hij vraagt elke 10 se
 
 *Het bedradingsschema van de HVAC in de Photon-tijd. Bovenaan de kelder: de thermostaten en CO2-sensoren van de kamers, de IO-eXboX met zijn MCP23017 (I2C-adres 0x20) en de relais van de verwarmingskringen en pompen. Daaronder de DS18B20-temperatuursensoren op de T-Bus (boilers, ventilatie, voedingen) en de controller in de living met zijn PowerPixels. Onderaan de controller van de ECO-boiler. Rechts de lijst van alle 16 in- en uitgangen van de IO-eXboX.*
 
+![HVAC-regelaar in de kelder, vereenvoudigd](fotos/hvac_regelaar_kelder.jpg)
+
+*Een eenvoudigere tekening van dezelfde HVAC in de kelder. Links de kabels van de thermostaten en temperatuursensoren, in het midden de IO-expander (MCP23017 op de I2C-bus) en de controller op zijn PhotoniX shield, rechts het relaisbord. Rechtsonder staat in gewone woorden wat elk deel doet.*
+
+![Relaisbord van de HVAC](fotos/hvac_relaisbord.jpg)
+
+*Een detail: de IO-expander (box 2) en het relaisbord (box 1) in de kelder. Elk relais schakelt een kring of een pomp: de 8-relaismodule voor de verwarming, de 4-relaismodule voor de ventilatiekleppen en de pompen van de ECO-boiler. De 230 V komt binnen via een stekker.*
+
 ![Bégétube Ventilatieunit control module aansluitingen in kelder](fotos/album/begetube_ventilatieunit_control_module_aansluitingen_in_kelder.jpg)
 
 *De aansluitingen op de stuurmodule van de Bégétube-ventilatie in de kelder. Hier komt de 0-10 V van de AnaBoX toe.*
@@ -569,6 +577,14 @@ Een boiler van 490 liter krijgt warmte van de zonnecollector op het dak en van d
 ![MAX31865 omzetter voor PT1000 sensor (S-ECO controller)](fotos/album/max31865_omzetter_voor_pt1000_sensor_s_eco_controller.jpg)
 
 *Vandaag doet dit printje (MAX31865) dat werk: het zet de PT1000 om naar een temperatuur voor de ECO-controller.*
+
+![Schema ECO-boiler en SOLAR-controller](fotos/bedrading_eco_solar.jpg)
+
+*Het schema van de Photon-controller bovenop de ECO-boiler (500 l). Hij meet de boiler op 5 hoogtes met 6 DS18B20’s op de T-Bus, en de zonnecollector op het dak met de PT1000 via de MAX31865. Is de collector warmer dan de onderkant van de boiler, dan zet hij de pomp aan, en met een PWM-signaal regelt hij hoe snel ze draait. Die 3,3 V is te weinig voor de pomp (minstens 4 V), daarom zit er een AnaBoX tussen die de spanning 3,3 keer versterkt. Een goede wifi-antenne is hier heel belangrijk.*
+
+![ECO Energie-Synergie](fotos/eco_energie_synergie.jpg)
+
+*Het grote plaatje (2019): hoe zonnepanelen, de zonnecollector, de houtkachel en de elektrische weerstand samen de 500 l-boiler opwarmen, en hoe die warmte naar het sanitair water en de vloerverwarming gaat.*
 
 ### Smart Energy: zon, net en de Tesla
 
@@ -619,6 +635,10 @@ De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de 
 ![Voorraad gekochte ESP32 based relay modules](fotos/album/voorraad_gekochte_esp32_based_relay_modules.jpg)
 
 *Een voorraad van die relaismodules, zodat er altijd een reserve is.*
+
+![Elektrische leidingen op het dak van de schuur](fotos/dak_leidingen.jpg)
+
+*De leidingen op het dak van de schuur: waar de controllers, de bewegingsmelders en de ledlampen van het buitenlicht zitten (zones N, E, W), en welke kabels erheen lopen. Blauw is laagspanning (5, 12 of 24 V), rood 230 V en paars 400 V. Ook de zonnepanelen en de zonnecollector staan erop.*
 
 ### Dashboard en Raspberry Pi
 
@@ -776,6 +796,14 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het bedradingsschema van de badkamer en de slaapkamer. Links de kast boven het bad met de zekeringen en de SparkBoX van BADK. In het plafond van de badkamer hangen 17 leds op drie drivers, en de RoomSense-box. Rechts de kast boven het bed met de PowerPixel voor de leeslampjes, de bewegingsmelders in de dakrand en de drivers van het buitenlicht aan het terras en de veldzijde.*
 
+![Uitleg badkamerverlichting, blad 1](fotos/badkamer_uitleg_1.jpg)
+
+![Uitleg badkamerverlichting, blad 2](fotos/badkamer_uitleg_2.jpg)
+
+![Uitleg badkamerverlichting, blad 3](fotos/badkamer_uitleg_3.jpg)
+
+*Mijn uitleg van de badkamerverlichting. Drie groepen van 6 leds in het plafond, elk in serie, met een stroommodule van 700 mA die ook dimt op het PWM-signaal van de PowerPixel. De modules krijgen 24 V uit de kast boven het bad (zekering 3 A). Belangrijk voor als de controller het niet doet: trek het stekkertje met de R-, G- en B-draad uit de PowerPixel in het houten kastje naast het bed, en alle drie de groepen gaan aan. Leg je die drie draden samen op GND (de min), met een schakelaar of een relais, dan gaan ze uit. Boven het badkamerraam kan een plank los (8 Torx 10-schroeven) om bij de kabels te komen.*
+
 ![SparkBoX ingebouwd voor de R-ZITPLAATS](fotos/album/sparkbox_ingebouwd_voor_de_r_zitplaats.jpg)
 
 *De SparkBoX, ingebouwd voor R-ZITPLAATS.*
@@ -788,9 +816,21 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *De controller van R-ZITPLAATS zoals hij nu is, in de tv-muur.*
 
+![Bedradingsschema R7-ZITPL](fotos/bedrading_zitplaats.jpg)
+
+*Het schema van de controller van de zitplaats. De Photon op zijn PhotoniX shield stuurt drie dingen: de muurklok met 12 Neopixel-ledjes (rood voor de seconden, blauw voor de minuten, wit voor de uren; dat programma maakte ik in 2019 met en voor Leon), en via een relaismodule met optocouplers de twee muurspots en de ledstrip achter de tv. Ik nam een module met optocouplers omdat de Photon maar 3,3 V geeft en gewone relaismodules 5 V verwachten. De kabels voor een RoomSense-box in het plafond liggen al klaar.*
+
 ![PowerPixels voor R-KEUKEN](fotos/album/powerpixels_voor_r_keuken.jpg)
 
 *De PowerPixels voor R-KEUKEN.*
+
+![Bedradingsschema KEUK](fotos/bedrading_keuken.jpg)
+
+*Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
+
+![Bedradingsschema EETPL en buro](fotos/bedrading_eetplaats_buro.jpg)
+
+*Het bedradingsschema van de eetplaats en het buro, links van het raam. Een ConnectiX in de kast naast het bureau verdeelt de UTP-kabels: naar de RoomSense-box van de eetplaats, naar de pixels in het plafond van de living, en via de kasten rond het bed naar de badkamer en het terras.*
 
 ![R-WASPLAATS & S-ACCESS kast](fotos/album/r_wasplaats_s_access_kast.jpg)
 
@@ -800,9 +840,17 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee PowerPixels (wasplaats en WC-vestiaire), de zekeringen en de klemmen naar de keuken.*
 
+![Verlichtingsplan van de wasplaats](fotos/wasplaats_verlichting_plan.jpg)
+
+*Het verlichtingsplan van de wasplaats (2020): waar elke ledspot zit, welke PWM-module (driver) hem stuurt, de ledstrip onder het werkblad, de thermostaat en de bewegingsmelder. Samen 53 W, ongeveer 2,2 A op 24 V.*
+
 ![SSRs boven aan R-INKOM in meterkast](fotos/album/ssrs_boven_aan_r_inkom_in_meterkast.jpg)
 
 *De SSR’s (halfgeleiderrelais) bovenaan bij R-INKOM, in de meterkast.*
+
+![Bedradingsschema INKOM en OUTSIDE](fotos/bedrading_inkom.jpg)
+
+*Het bedradingsschema van de inkom, boven op het palier aan de trap. Links de Photon S-OUTSIDE met de lichtsensor onder het dakraam, rechts de controller van de inkom met zijn RoomSense-box, de thermostaat, de zekeringen (1, 5 en 10 A) en de SSR’s.*
 
 ![Testen van 14 LED lampen 2.5W voor R-BADK (2016)](fotos/album/testen_van_14_led_lampen_2_5w_voor_r_badk_2016.jpg)
 
