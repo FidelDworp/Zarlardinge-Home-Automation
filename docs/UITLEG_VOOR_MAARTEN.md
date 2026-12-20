@@ -38,6 +38,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 - [Onder de motorkap](#onder-de-motorkap)
   - [Hoe de gegevens stromen](#hoe-de-gegevens-stromen)
   - [De controller zelf](#de-controller-zelf)
+  - [Een nieuwe controller in gebruik nemen](#een-nieuwe-controller-in-gebruik-nemen)
 - [Mijn eigen ontwerpen](#mijn-eigen-ontwerpen)
   - [RoomSense en Option: twee vaste stekkers per kamer](#roomsense-en-option-twee-vaste-stekkers-per-kamer)
   - [Het shield: van PhotoniX naar het Zarlar shield](#het-shield-van-photonix-naar-het-zarlar-shield)
@@ -936,6 +937,21 @@ De controllers sturen zelf niets naar het internet. Een beveiligde verbinding na
 ### De controller zelf
 
 Overal hetzelfde bordje: een **ESP32-C6**, op een eigen print, het **Zarlar shield**. Dat shield heeft de voeding (5 V, met zekering) en stekkers voor de sensoren en de lampen. Elke controller heeft een vast IP-adres, onthoudt zijn instellingen na een stroompanne, en krijgt nieuwe software via de browser.
+
+### Een nieuwe controller in gebruik nemen
+
+Elke nieuwe of vervangen controller doorloopt dezelfde stappen. Je hoeft niets te programmeren: de sketch is overal dezelfde, en alles wat per kamer verschilt is een **instelling**.
+
+1. **Firmware erop.** Je zet het programma (een `.bin`-bestand uit de repo) op de nieuwe ESP32, met een USB-kabel en Chrome, via de webpagina van Espressif. Dat duurt een minuut.
+2. **De controller maakt zijn eigen Wi-Fi.** Hij kent jouw Wi-Fi nog niet, dus wordt hij zelf een klein Wi-Fi-netwerk: een **access point** (AP). Op je gsm verschijnt een open netwerk met een naam als **ROOM-Testroom**. Verbind daarmee.
+3. **Wi-Fi invullen.** Er opent vanzelf een pagina van de controller (zoals de inlogpagina van Wi-Fi in een hotel). Gebeurt dat niet, surf dan naar `http://192.168.4.1/settings`. Vul de naam van de kamer en de naam en het wachtwoord van je thuis-Wi-Fi in, en klik **Opslaan & Reboot**.
+4. **De controller hangt nu aan je Wi-Fi.** Zet je gsm terug op je thuis-Wi-Fi en surf naar `http://<kamernaam>.local/settings`, bv. `http://eetplaats.local/settings`.
+5. **Instellen: met de hand of met een configbestand.**
+   - **Met de hand:** op `/settings` vul je alles in: het vaste IP-adres, hoeveel lampen er hangen en hoe ze heten, welke sensoren er zijn, hoe warm de kamer moet zijn, enzovoort. Elke instelling staat er met uitleg bij. Dat doe je voor een nieuwe kamer.
+   - **Met een configbestand:** dat is een klein tekstbestand (`.json`) met **alle instellingen van één kamer**, als een back-up. Je maakt het op `/settings` met **Configuratie bewaren → Downloaden**, en ik bewaar het in de map `bin/` van de repo. Gaat een controller kapot, dan zet je met **Terugzetten** dat bestand op de nieuwe, en die weet meteen alles terug, ook zijn vaste IP-adres. Wachtwoorden en de Wi-Fi-naam staan er niet in, die blijven geheim.
+6. **Nakijken.** De startpagina toont temperatuur en lampen, het Dashboard toont de kamer weer, en de lampen reageren in Apple Home.
+
+Het volledige stappenplan, met wat je doet als iets niet lukt, staat in [Controller vervangen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md). **Belangrijk:** de nieuwe controller krijgt **hetzelfde IP-adres** als de oude. Dan werken het Dashboard, de Portal en Apple Home meteen verder, zonder iets opnieuw te koppelen.
 
 ## Mijn eigen ontwerpen
 
