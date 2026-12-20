@@ -81,8 +81,8 @@ Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn ins
 | Waar | Wat je merkt | Wat je doet |
 | --- | --- | --- |
 | Kastje inkomhal (Telenet-modem) | Niets bereikbaar, geen Wi-Fi in WONing en SCHuur | Stekker van de modem 10 s uit en weer in. Wacht 5 minuten: de controllers zoeken zelf opnieuw verbinding. |
-| Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel mij. |
-| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en mij bellen. |
+| Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel mij, of Daan. |
+| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en mij of Daan bellen. |
 | Kast boven de B&B-deur | Eén lichtkring in de B&B blijft uit | Probeer de schakelaar. Werkt die ook niet: zekering van die kring nakijken. |
 | Kast boven de B&B-deur | Lampen reageren niet meer op Apple/Google Home of op beweging, schakelaars werken wel | De B&B-controller hangt. Open `http://192.168.0.75`. Opent die niet: de 5V-zekering van de controllers 10 s eruit en terug. |
 | Wandkasten van de Photon-rooms | Een oude kamer reageert niet meer | Meestal ligt het internet of de Particle Cloud plat; dat herstelt zich vanzelf. Anders de voeding van die Photon 10 s onderbreken. |
@@ -201,7 +201,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 
 **Waar je op moet letten**
 
-- **Lage spanning betekent hoge stroom.** Daarom lopen er dikke leidingen (6 mm²) van de kelder naar de DC-zekeringkast in de badkamer, en zit er op elke lichtkring een zekering. Een kortsluiting op 12 V geeft geen schok, maar kan wel een draad heet maken. De zekeringen en de brandveilige montage (Trespa en aluminium) zijn er precies daarvoor.
+- **Lage spanning betekent hoge stroom.** Daarom lopen er dikke leidingen (kabels met meerdere aders samen, ongeveer 30 mm²) van de kelder naar de DC-zekeringkast in de badkamer, en zit er op elke lichtkring een zekering. Een kortsluiting op 12 V geeft geen schok, maar kan wel een draad heet maken. De zekeringen en de brandveilige montage (Trespa en aluminium) zijn er precies daarvoor.
 - **Spanningsval:** op een lange kabel zakt 12 V merkbaar. Dat meet ik nog na, met alle lampen aan.
 - **Eén plaats voor alle voeding.** Valt de 12V-voeding in de kelder uit, dan valt alle verlichting op 12 V uit, ook via de gewone schakelaars. Een reservevoeding is dus belangrijk.
 - **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
