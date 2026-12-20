@@ -1000,6 +1000,15 @@ De namen zijn bewust kort (één of twee letters), zodat de regel klein blijft. 
 - **De Raspberry Pi** gebruikt dezelfde `/json` voor de Portal en voor Apple Home: de temperatuur en de lampen die je op je gsm ziet, komen hier vandaan.
 - **Jij**: surf naar bv. `http://192.168.0.71/json`, of haal hem op met `curl` in de Terminal (zie de oefeningen).
 
+**De logboeken in Google Sheets.** Er is één Sheet per soort controller. Voor de kamers is dat **“R-ROOMS Log”**. Alle kamers schrijven daar in hetzelfde tabblad “Data”: elke 5 minuten komt er per kamer één rij bij, onderaan, met de tijd in kolom A, de naam van de kamer in kolom C en daarna alle metingen, in dezelfde volgorde als de `/json` (bv. kolom Q = CO2). Een klein programma in de Sheet (een Apps Script) ontvangt die rijen van het Dashboard en zet ze op hun plaats. De kamer zelf schrijft niets: een nieuwe kamer verschijnt pas als ze op het Dashboard als actief staat.
+
+- **Eén kamer bekijken:** bovenaan, in cel **C1**, staat een keuzelijst. Kies je “ALL”, dan zie je alle kamers door elkaar. Kies je een kamer, dan verbergt de filter alle andere rijen. Er wordt niets gewist: zet C1 terug op ALL en alles is er weer.
+- **Grafieken:** op andere tabbladen staan grafieken die de gefilterde rijen tonen, bv. het tabblad “CO2-Vent” met de CO2 en de ventilatie. Kies je in C1 een kamer, dan tonen de grafieken alleen die kamer. Belangrijk: in de grafiek moet “Verborgen en gefilterde gegevens weergeven” **uit** staan, anders tekent hij toch alle kamers.
+- **Een vaste grafiek per kamer:** maak een nieuw tabblad, zet in A1 een formule zoals `=QUERY(Data!A3:Q; "select A, Q where C = 'Eetplaats'"; 0)` (die haalt de tijd en de CO2 van de Eetplaats op) en maak daarop een lijndiagram. Die grafiek hangt niet af van de keuze in C1.
+- **Waarschuwingsmails:** de Sheet kijkt elke 10 minuten na of er iets mis is, en stuurt dan een mail. Bijvoorbeeld als een kamer al een half uur niets meer stuurt, als het er kouder wordt dan 10 °C, als het vocht boven 80 % gaat of als de CO2 een half uur boven 2000 ppm blijft. Als het weer goed is, komt er een herstelmail.
+
+In de Sheet staat een eigen menu **“Rooms”**. Met “Installeren / herstellen” zet je de koppen, de opmaak en de filter weer goed, zonder gegevens te verliezen.
+
 Omdat al die toestellen op de namen in de `/json` rekenen, is dat een **contract**: een sleutel verandert nooit zomaar van betekenis. Een nieuwe meting krijgt een nieuwe sleutel.
 
 ## Mijn eigen ontwerpen
