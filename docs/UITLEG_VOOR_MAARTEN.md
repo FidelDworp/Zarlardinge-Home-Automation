@@ -950,7 +950,7 @@ Een **bus** is één draad (of een paar draden) waar je meerdere toestellen tege
 | --- | --- | --- | --- | --- |
 | **T-Bus** (1-Wire) | GPIO3 | 3V3, GND, data | **4,7 kΩ pull-up** (R3) naar 3,3 V | Temperatuursensoren DS18B20. Ook op pin 1 van de RoomSense-stekker. |
 | **PiXel-bus** | GPIO4 | 5V, 5V, data, GND | **33 Ω in serie** (R5) in de datadraad | PowerPixels, gewone ledstrips (WS2811/WS2812, NeoPixels). Ook op pin 6 van de Option-stekker. |
-| **I2C** | SDA = GPIO13, SCL = GPIO11 | 5V, 3V3, GND, SDA, SCL | **twee keer 4,7 kΩ pull-up** (R1, R2) naar 3,3 V | Mijn nieuwe CO2- en LUX-sensor, OLED-schermpjes, I/O-uitbreiding (MCP23017) en veel andere modules. |
+| **I2C** | SDA = GPIO13, SCL = GPIO11 | 5V, 3V3, GND, SDA, SCL | **twee keer 4,7 kΩ pull-up** (R1, R2) naar 3,3 V | Mijn lichtsensor TSL2561 en mijn nieuwe CO2-sensor, OLED-schermpjes, I/O-uitbreiding (MCP23017) en veel andere modules. |
 
 **De T-Bus (1-Wire).** Eén datadraad voor een hele reeks DS18B20-temperatuursensoren. Elke DS18B20 heeft een eigen, vast serienummer van 64 bits, dat de controller als adres gebruikt (de scanner in stap 5 van het leerpad zoekt die nummers op). De draad wordt nooit hoog gestuurd: de sensoren trekken hem alleen naar de massa. De **pull-up van 4,7 kΩ** trekt hem in rust naar 3,3 V. Zonder die weerstand werkt de bus niet.
 
@@ -961,9 +961,11 @@ Een **bus** is één draad (of een paar draden) waar je meerdere toestellen tege
 - **SCL** (klok): de controller geeft de maat aan, tik per tik.
 - **SDA** (data): op elke tik gaat er één bit over, heen of terug.
 
-De controller is de **baas**. Elk toestel op de bus heeft een vast **adres** van 7 bits (bijvoorbeeld 0x29 of 0x3C). De controller roept eerst een adres, en alleen dat toestel antwoordt. Zo kan je tientallen toestellen aan dezelfde twee draden hangen, zolang ze een ander adres hebben. Net als bij de T-Bus trekken de toestellen de draden alleen naar de massa, dus zijn er **twee pull-ups van 4,7 kΩ** nodig, op SDA en op SCL. Die zitten al op het shield. Veel modules hebben er zelf ook: met een of twee modules is dat geen probleem, hang je er veel aan, dan haal je die op de modules best weg. I2C is bedoeld voor korte afstanden, binnen een kast of een behuizing: een halve meter tot een meter.
+De controller is de **baas**. Elk toestel op de bus heeft een vast **adres** van 7 bits (bijvoorbeeld 0x39 voor de TSL2561 of 0x3C voor een OLED-schermpje). De controller roept eerst een adres, en alleen dat toestel antwoordt. Zo kan je tientallen toestellen aan dezelfde twee draden hangen, zolang ze een ander adres hebben. Net als bij de T-Bus trekken de toestellen de draden alleen naar de massa, dus zijn er **twee pull-ups van 4,7 kΩ** nodig, op SDA en op SCL. Die zitten al op het shield. Veel modules hebben er zelf ook: met een of twee modules is dat geen probleem, hang je er veel aan, dan haal je die op de modules best weg. I2C is bedoeld voor korte afstanden, binnen een kast of een behuizing: een halve meter tot een meter.
 
 I2C is erg populair: bijna elke moderne sensor heeft het. In de Arduino IDE gebruik je de bibliotheek `Wire`, en met een **I2C-scanner** (een klein voorbeeldsketchje) zie je meteen welke adressen er op de bus antwoorden. Dat is een goede eerste oefening als je een nieuwe module aansluit.
+
+**Mijn I2C-sensoren.** Nu hangen er twee soorten aan de I2C-bus: de **TSL2561**, die meet hoeveel licht er in de kamer is (in lux), en mijn **nieuwe CO2-sensor**, die meet hoe muf de lucht is. Op de foto’s bij de kamers (“De nieuwste CO2-sensor” en de voorraad voor de SCHuur) zie je op het printje van de CO2-sensor de vier aansluitingen van I2C staan: **SDA, SCL, GND en VCC**. Meer is er niet nodig: vier draadjes naar de I2C-stekker van het shield, en de sensor praat mee.
 
 ![Het schema van de drie bussen op het shield v2.0](fotos/shield_v2_bussen.png)
 
