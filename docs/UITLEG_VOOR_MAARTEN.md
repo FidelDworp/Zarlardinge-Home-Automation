@@ -1017,11 +1017,13 @@ De controller is de **baas**. Elk toestel op de bus heeft een vast **adres** van
 
 I2C is erg populair: bijna elke moderne sensor heeft het. In de Arduino IDE gebruik je de bibliotheek `Wire`, en met een **I2C-scanner** (een klein voorbeeldsketchje) zie je meteen welke adressen er op de bus antwoorden. Dat is een goede eerste oefening als je een nieuwe module aansluit.
 
-**Mijn I2C-sensoren.** Nu hangen er twee soorten aan de I2C-bus: de **TSL2561**, die meet hoeveel licht er in de kamer is (in lux, adres 0x39), en mijn nieuwe CO2-sensor, de **GY-SCD41** (een module met de SCD41 van Sensirion, adres 0x62). Die meet hoe muf de lucht is, en meet ook temperatuur en vocht. Op de foto hieronder zie je op het printje van de CO2-sensor de vier aansluitingen van I2C staan: **SDA, SCL, GND en VCC**. Meer is er niet nodig: vier draadjes naar de I2C-stekker van het shield, en de sensor praat mee.
+**Mijn I2C-sensoren.** Nu hangen er twee soorten aan de I2C-bus: de **TSL2561**, die meet hoeveel daglicht er buiten is (in lux, adres 0x39), en mijn nieuwe CO2-sensor, de **GY-SCD41** (een module met de SCD41 van Sensirion, adres 0x62). Die meet hoe muf de lucht is, en meet ook temperatuur en vocht. Op de foto hieronder zie je op het printje van de CO2-sensor de vier aansluitingen van I2C staan: **SDA, SCL, GND en VCC**. Meer is er niet nodig: vier draadjes naar de I2C-stekker van het shield, en de sensor praat mee.
 
 ![Recentste CO2 sensor](fotos/album/recentste_co2_sensor.jpg)
 
 *De GY-SCD41: links de stekker met SDA, SCL, GND en VCC, rechts de sensor zelf in zijn metalen huisje. Vier draadjes, en hij hangt aan de I2C-bus.*
+
+**Waar komt de TSL2561?** Dat laat ik nog open. Vroeger zat hij op de Photon S-OUTSIDE, die de waarde naar alle andere Photons stuurde. Alle controllers hebben die waarde nodig: de kamers om te weten of het dag of nacht is, en ACCESS voor het buitenlicht. Elke ROOM- en ACCESS-controller kan de sensor uitlezen en de waarde aan de andere doorgeven. Welke het wordt, hangt af van welke controller het best bij een raam zit, waar de sensor altijd de hemel kan zien. Eén aandachtspunt: op het testbord was een defecte TSL2561 verdacht van herstarts, dus eerst testen met een nieuwe.
 
 ### De RoomSense-box aan het plafond
 
