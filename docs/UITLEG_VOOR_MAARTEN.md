@@ -273,6 +273,10 @@ De PowerQuad heeft dezelfde uitgangen als een PowerPixel, maar **vier kanalen** 
 
 **Eigenlijk een module met vier relais, maar dan elektronisch.** Je kent misschien de blauwe modules met vier relais, die met een klein signaal van een controller vier gewone schakelaars bedienen. De PowerQuad doet hetzelfde, maar met MOSFET’s in plaats van relais: met een heel klein stuurstroompje legt hij om het even welke stroomvoerende draad aan de massa. Er klikt niets, er slijt niets, en je kunt ook dimmen. Eén verschil moet je wel kennen: een relais kan ook 230 V wisselstroom schakelen, de PowerQuad alleen **gelijkstroom tot 30 V**, aan de min-kant van de lamp.
 
+![Een module met 8 relais en een module met 2 relais](fotos/relaismodules_8_en_2.jpg)
+
+*Twee klassieke relaismodules: links met 8 relais, rechts met 2. De controller stuurt ze via de pinnen IN1, IN2 enzovoort. Op de grote module zit per kanaal een optocoupler (de kleine zwarte chipjes), net als op de PowerQuad. Het verschil zit in de schakelaar zelf: hier een relais dat klikt, op de PowerQuad een MOSFET.*
+
 ![De PowerQuad v1.0](fotos/album/de_powerquad_v1_0.jpg)
 
 *De PowerQuad v1.0: vier geschakelde uitgangen op één print (OUT-1 tot OUT-4, elk met zijn GND).*
