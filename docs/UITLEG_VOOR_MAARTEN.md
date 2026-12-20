@@ -179,6 +179,21 @@ Dit is het belangrijkste hoofdstuk voor wie de domotica niet vertrouwt: **elke l
 
 Een PowerPixel is een printje dat ik zelf ontworpen heb. Voor de controller lijkt het een gewoon ledje in een ledstrip: hij stuurt er een kleur naartoe over één datadraad. Maar in plaats van een ledje zitten er drie zware schakelaars op (MOSFET’s), die een lamp tot enkele ampère aan of uit zetten, of dimmen.
 
+**Drie kanalen: rood, groen en blauw.** Een ledje in een ledstrip zijn eigenlijk drie ledjes in één: rood, groen en blauw (RGB). Het chipje dat ze stuurt, een **WS2811**, krijgt van de controller drie getallen van 0 tot 255, één per kleur. Elke kleur dimt het apart, door ze heel snel aan en uit te zetten (PWM). Door de drie te mengen krijg je elke kleur.
+
+Op een PowerPixel zit hetzelfde chipje, maar elke uitgang stuurt een eigen MOSFET. Een PowerPixel heeft dus **drie kanalen, R, G en B**, die elk apart schakelen en dimmen. Tussen het chipje en elke MOSFET zit nog een optocoupler (PC817): een lichtje en een lichtsensor in één behuizing. Zo blijven de datadraad en de stroom van de lampen elektrisch gescheiden.
+
+- **Een RGB-strip:** het rood, groen en blauw van de strip komen elk op hun eigen kanaal. Op de pagina `/settings` kies je de kleur.
+- **Een gewone witte lamp:** dan verbind ik de drie kanalen met elkaar (zie hieronder) en kies ik in `/settings` de kleur wit. De hoogste van de drie waarden bepaalt hoe fel de lamp brandt.
+
+**Hoeveel stroom per kanaal?** De MOSFET is een **NCE30H12K**. Volgens de fabrikant kan hij tot 30 V en 120 A aan, en als hij aan staat heeft hij maar ongeveer 3 milliohm weerstand. Bij 4 A wordt zelfs één MOSFET amper warm: 4 × 4 × 0,003 = ongeveer 0,05 W. In de praktijk bepalen de koperbanen op de print, de soldeerpunten en de klemmen hoeveel stroom een kanaal veilig aankan: **enkele ampère per kanaal**. Daarom zit er op elke lichtkring een zekering op maat.
+
+**Meer stroom: kanalen parallel met brugjes.** Heeft een lamp meer stroom nodig, dan soldeer ik **brugjes** tussen de OUT-punten van de kanalen. Met twee kanalen parallel verdeelt de stroom zich over twee MOSFET’s en mag er ongeveer **dubbel** zoveel door, met drie kanalen ongeveer **driedubbel**. Zo hangen de lampen in de B&B: de badkamer trekt 4 A, verdeeld over drie kanalen.
+
+![De brugjes op de PowerPixels van de B&B](fotos/powerpixel_brugjes_bandb.jpg)
+
+*De PowerPixels van de B&B van dichtbij. De witte draadjes zijn de brugjes: ze verbinden de OUT-punten van de drie kanalen, zodat de drie MOSFET’s (de zwarte blokjes met een metalen lip) samen één lamp schakelen. De kleinere zwarte chipjes eronder zijn de optocouplers.*
+
 De lamp hangt zo:
 
 ```
