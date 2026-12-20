@@ -15,8 +15,8 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | Telenet-modem | Kastje in jouw inkomhal (WONing) | Internet en Wi-Fi voor WONing en SCHuur samen | 192.168.0.1 | Draait |
 | Raspberry Pi (RPi) | Zitplaats | De Portal (webpagina’s), de Apple Home-bridge en de energiebeslissingen | 192.168.0.50 (Portal op :3000) | Draait |
 | Dashboard | Zitplaats | Bord van 16 × 16 lampjes: één rij per controller. Logt alles elke 5 minuten in Google Sheets | 192.168.0.60 | Draait |
-| S-HVAC | Nog in te vullen | Stuurt nog de echte verwarming, en kiest of de ECO-warmte naar de SCHuur of de WONing gaat. Wordt vervangen door HVAC | via de cloud (later 192.168.0.70) | Photon |
-| S-OUTSIDE | Nog in te vullen | Meet het zonlicht (lux) en zegt aan alle Photon-rooms of het dag of nacht is | via de cloud (192.168.0.72 gereserveerd) | Photon |
+| S-HVAC | In de kelder, op de muur bij de zitplaats, naast de boiler van 300 liter van de warmtepomp van de SCHuur | Stuurt nog de echte verwarming, en kiest of de ECO-warmte naar de SCHuur of de WONing gaat. Wordt vervangen door HVAC | via de cloud (later 192.168.0.70) | Photon |
+| S-OUTSIDE | Op de muur naast de dressing, naast de controller R3-INKOM | Meet het zonlicht (lux) en zegt aan alle Photon-rooms of het dag of nacht is | via de cloud (192.168.0.72 gereserveerd) | Photon |
 | HVAC | Mijn slaapkamer, op een testbord | Verwarmingskringen en ventilatie. De echte verwarming stuurt nog de oude Photon S-HVAC | 192.168.0.70 | Test |
 | ECO-boiler | Mijn slaapkamer, op een bordje | Zonneboiler van 490 liter: pomp van de zonnecollector en warmte in de boiler | 192.168.0.71 | Draait |
 | Smart Energy | Mijn slaapkamer, op een bordje | Zonnepanelen, net, stroomprijs en het laden van de Tesla. Meet nog in simulatie | 192.168.0.73 | Test |
@@ -444,7 +444,7 @@ Sinds oktober 2026 gebruik ik een kleine bewegingsmelder op 3,3 V (AM312) in pla
 
 Mijn eerste prints, zoals de oude PowerPixel v4.0 (2018), de RoomSenseboX v3.0 en het Zarlar shield, tekende ik in **Eagle**. Enkele jaren geleden kocht Autodesk (van AutoCAD) Eagle over. Ik probeerde die versie, maar wat gratis was, werd betalend, en de gratis versie kon te weinig. **EasyEDA** stond me meer aan, en de overstap vanuit Eagle was niet moeilijk. De nieuwste print, de PowerPixel-TRIO, is in EasyEDA getekend.
 
-EasyEDA werkt in de browser en is rechtstreeks verbonden met de leveranciers in China: de onderdelen kies je uit de catalogus van LCSC, en de fabriek maakt de prints. Als ik dat vraag, soldeert ze er ook de kleine SMD-onderdelen op. Dat is veel directer en eenvoudiger dan vroeger.
+EasyEDA werkt in de browser en is rechtstreeks verbonden met de leveranciers in China: de onderdelen kies je uit de catalogus van LCSC, en de fabriek JLCPCB in Shenzhen maakt de prints. Shenzhen is mijn favoriete Chinese stad: in augustus waren we er nog met onze groep van de Autonomous Masterclass. Als ik dat vraag, soldeert ze er ook de kleine SMD-onderdelen op. Dat is veel directer en eenvoudiger dan vroeger.
 
 ### Al mijn ontwerpen
 
