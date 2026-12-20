@@ -212,6 +212,10 @@ Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervan
 
 *De verdeelkast in de westwand van de badkamer. Hier komen de dikke leidingen uit de kelder toe, en krijgt elke kring zijn eigen zekering.*
 
+![Voeding en verdeling van de laagspanning (ZLVS)](fotos/zlvs_voeding_verdeling.jpg)
+
+*De laagspanning van de SCHuur in één tekening. Links de drie voedingen in de kelder (24, 12 en 5 V), in het midden de verdeelkast hierboven (in de westwand van de badkamer, aan de kant van de slaapkamer), rechts twee Power Boxen. Bij de dikke kabels zijn telkens meerdere aders samen op één klem gezet, zoals je op de foto ziet. Rood is plus, zwart is min (GND). De stippellijntjes zijn de zekeringen.*
+
 ![Voorbereiding bedrading op muur](fotos/album/voorbereiding_bedrading_op_muur.jpg)
 
 *De bedrading op de muur, in voorbereiding.*
@@ -852,10 +856,6 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het bedradingsschema van de inkom, boven op het palier aan de trap. Links de Photon S-OUTSIDE met de lichtsensor onder het dakraam, rechts de controller van de inkom met zijn RoomSense-box, de thermostaat, de zekeringen (1, 5 en 10 A) en de SSR’s.*
 
-![Testen van 14 LED lampen 2.5W voor R-BADK (2016)](fotos/album/testen_van_14_led_lampen_2_5w_voor_r_badk_2016.jpg)
-
-*Een test met 14 ledlampjes van 2,5 W voor R-BADK (2016).*
-
 ![Verlichtingsdetail in slaapkamer (R-BADK)](fotos/album/verlichtingsdetail_in_slaapkamer_r_badk.jpg)
 
 *Een detail van de verlichting in de slaapkamer (R-BADK).*
@@ -929,15 +929,11 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 **Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
 
 1. **Voeding in de kelder.** Drie voedingen zetten 230 V (16 A) om: 24 V (6,5 A, 150 W), 12 V (16,7 A, 200 W) en 5 V (70 A, 350 W). Elke voeding heeft haar eigen rij klemmen, met een zekering per uitgang.
-2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de slaapkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg bijna niet zakt.
-3. **Verdeling in de slaapkamer.** Daar komt elke spanning op een eigen klemmenstrook, met kleine zekeringen (0,75 mm²-draadjes) per vertrek. Alle minnen (GND) komen samen op een gemeenschappelijke strook.
+2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de verdeelkast in de westwand van de badkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg bijna niet zakt.
+3. **Verdeelkast in de badkamer.** Daar komt elke spanning op een eigen klemmenstrook, met kleine zekeringen (0,75 mm²-draadjes) per vertrek. Alle minnen (GND) komen samen op een gemeenschappelijke strook.
 4. **Power Boxen.** Van daaruit gaat een 2G6-kabel naar een Power Box voor 24 V en een voor 12 V. Elke Power Box heeft weer 7 uitgangen met elk een zekering van 0,5 mm², voor de controllers en lampen in de buurt.
 
-Zo heeft elke draad, van de kelder tot aan de lamp, zijn eigen zekering die past bij zijn dikte.
-
-![Voeding en verdeling van de laagspanning (ZLVS)](fotos/zlvs_voeding_verdeling.jpg)
-
-*De laagspanning van de SCHuur in één tekening. Links de drie voedingen in de kelder (24, 12 en 5 V), in het midden de verdeling in de slaapkamer, rechts twee Power Boxen. Rood is plus, zwart is min (GND). De stippellijntjes zijn de zekeringen.*
+Zo heeft elke draad, van de kelder tot aan de lamp, zijn eigen zekering die past bij zijn dikte. De tekening van dit alles staat bij de foto van de verdeelkast, onder “Brandveiligheid”.
 
 Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen en schakelaars, dan kan dat per kamer. De controller blijft dan alleen meten en de verwarming vragen.
 
@@ -1000,34 +996,6 @@ Van de PhotoniX maakte ik een vijftal versies. Het was een bordje dat alles kon:
 ![Eerste PhotoniX Shield PCB](fotos/album/eerste_photonix_shield_pcb.jpg)
 
 *Het eerste PhotoniX shield, voor de Particle Photon.*
-
-![Vroege PhotoniX shield met enkele elementen gemonteerd](fotos/album/vroege_photonix_shield_met_enkele_elementen_gemonteerd.jpg)
-
-*Een vroeg PhotoniX shield, met nog maar een paar onderdelen erop.*
-
-![PhotoniX shield met Transmitter 455Mhz module](fotos/album/photonix_shield_met_transmitter_455mhz_module.jpg)
-
-*Een PhotoniX met een radiozender.*
-
-![PhotoniX met EMIC text-to-speech module](fotos/album/photonix_met_emic_text_to_speech_module.jpg)
-
-*Een PhotoniX die kan spreken, met een EMIC-module die tekst omzet in spraak.*
-
-![PhotoniX met fingerprint module](fotos/album/photonix_met_fingerprint_module.jpg)
-
-*Een PhotoniX met een vingerafdruklezer.*
-
-![2 Oled displays op breadboard w Particle SPARK (2016)](fotos/album/2_oled_displays_op_breadboard_w_particle_spark_2016.jpg)
-
-*Proef met twee kleine OLED-schermpjes op een Particle Spark (2016).*
-
-![OLED display in werking](fotos/album/oled_display_in_werking.jpg)
-
-*Zo’n OLED-schermpje aan het werk.*
-
-![Experiment met Particle SPARK controller met SD kaart music box module & LCD display (2017)](fotos/album/experiment_met_particle_spark_controller_met_sd_kaart_music_box_module.jpg)
-
-*Een proef met een muziekmodule op SD-kaart en een LCD-scherm (2017).*
 
 ![Oude PhotoniX shield met OLED display en knopcel (R-INKOM)](fotos/album/oude_photonix_shield_met_oled_display_en_knopcel_r_inkom.jpg)
 
@@ -1264,28 +1232,6 @@ In de loop der jaren tekende ik een hele reeks prints, bijna allemaal met een na
 | Vermogen schakelen | PowerPiXel-ONE, PowerpiXel-TRIO, ControlPiXel-TRIO, FadepiXel, RelaypiXel, PowerQuad, PowerDot en RelayDot, oudere SparkBoX-ontwerpen | PowerPiXel v1.0, PowerPiXel-Trio v5.0, ControlPiXel-Trio v4.0 en v5.0, PowerQuad v1.0 |
 | Bediening door mensen | ControlliX scherm en toetsenbord (in afwachting) | — |
 | Andere ideeën | Battery-CapX, ChiXbox, USB-voedingsverdeling, WaterLevelX, HumanX (in afwachting) | — |
-
-Een paar van die ontwerpen in het echt:
-
-![Batt-CapX pcb (2017)](fotos/album/batt_capx_pcb_2017.jpg)
-
-*De print van de Batt-CapX (2017).*
-
-![Mijn ontwerp voor een Analoog automatisch kippendeurtje (2016)](fotos/album/mijn_ontwerp_voor_een_analoog_automatisch_kippendeurtje_2016.jpg)
-
-*Mijn ontwerp voor een automatisch kippendeurtje, helemaal analoog (2016).*
-
-![Ontwikkeling van WaterlevelX om nivo van regenwaterputten te meten](fotos/album/ontwikkeling_van_waterlevelx_om_nivo_van_regenwaterputten_te_meten.jpg)
-
-*De ontwikkeling van de WaterlevelX, die meet hoe vol de regenwaterputten zijn.*
-
-![WaterlevelX module met Arduino en OLED display](fotos/album/waterlevelx_module_met_arduino_en_oled_display.jpg)
-
-*De WaterlevelX-module, met een Arduino en een OLED-schermpje.*
-
-![Arduino Nano met OLED display](fotos/album/arduino_nano_met_oled_display.jpg)
-
-*Een Arduino Nano met een OLED-schermpje.*
 
 ## Zelf leren en experimenteren
 
