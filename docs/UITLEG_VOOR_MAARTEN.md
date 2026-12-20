@@ -946,7 +946,7 @@ Overal hetzelfde bordje: een **ESP32-C6**, op een eigen print, het **Zarlar shie
 
 Elke nieuwe of vervangen controller doorloopt dezelfde stappen. Je hoeft niets te programmeren: de sketch is overal dezelfde, en alles wat per kamer verschilt is een **instelling**.
 
-1. **Firmware erop.** Je zet het programma (een `.bin`-bestand uit de repo) op de nieuwe ESP32, met een USB-kabel en Chrome, via de webpagina van Espressif. Dat duurt een minuut.
+1. **Firmware erop.** Een gloednieuwe ESP32 is leeg. De eerste keer zet je het programma er met een **USB-kabel** op; daarna gaat elke nieuwe versie via Wi-Fi (OTA). De eenvoudigste manier: open in Chrome de webpagina van Espressif (de maker van de ESP32), kies het bestand `…_VOLLEDIG.bin` uit de map `bin/` van de repo en klik op Program. Je hoeft niets te installeren, en het duurt een minuut. Er zijn nog andere manieren, zie hieronder.
 2. **De controller maakt zijn eigen Wi-Fi.** Hij kent jouw Wi-Fi nog niet, dus wordt hij zelf een klein Wi-Fi-netwerk: een **access point** (AP). Op je gsm verschijnt een open netwerk met een naam als **ROOM-Testroom**. Verbind daarmee.
 3. **Wi-Fi invullen.** Er opent vanzelf een pagina van de controller (zoals de inlogpagina van Wi-Fi in een hotel). Gebeurt dat niet, surf dan naar `http://192.168.4.1/settings`. Vul de naam van de kamer en de naam en het wachtwoord van je thuis-Wi-Fi in, en klik **Opslaan & Reboot**.
 4. **De controller hangt nu aan je Wi-Fi.** Zet je gsm terug op je thuis-Wi-Fi en surf naar `http://<kamernaam>.local/settings`, bv. `http://eetplaats.local/settings`.
@@ -954,6 +954,15 @@ Elke nieuwe of vervangen controller doorloopt dezelfde stappen. Je hoeft niets t
    - **Met de hand:** op `/settings` vul je alles in: het vaste IP-adres, hoeveel lampen er hangen en hoe ze heten, welke sensoren er zijn, hoe warm de kamer moet zijn, enzovoort. Elke instelling staat er met uitleg bij. Dat doe je voor een nieuwe kamer.
    - **Met een configbestand:** dat is een klein tekstbestand (`.json`) met **alle instellingen van één kamer**, als een back-up. Je maakt het op `/settings` met **Configuratie bewaren → Downloaden**, en ik bewaar het in de map `bin/` van de repo. Gaat een controller kapot, dan zet je met **Terugzetten** dat bestand op de nieuwe, en die weet meteen alles terug, ook zijn vaste IP-adres. Wachtwoorden en de Wi-Fi-naam staan er niet in, die blijven geheim.
 6. **Nakijken.** De startpagina toont temperatuur en lampen, het Dashboard toont de kamer weer, en de lampen reageren in Apple Home.
+
+**Andere manieren om de firmware erop te zetten.** Kies wat je het liefst doet; het resultaat is hetzelfde.
+
+- **De webpagina van Espressif** (hierboven): het eenvoudigst. Neem het bestand dat eindigt op `_VOLLEDIG.bin`, en laat het adres op `0x0` staan.
+- **De Terminal:** met het programma `esptool` van Espressif zet je hetzelfde bestand erop met één commando. Handig als je de Terminal al kent; Gemini helpt je het commando te typen.
+- **Via Wi-Fi (OTA):** alleen voor een controller die al draait. Dan gebruik je het gewone `.bin`-bestand (zonder `_VOLLEDIG`) op de pagina `/update`, of met `curl` (zie de Terminal-oefeningen). Een `_VOLLEDIG`-bestand weigert de controller hier, zodat hij niet stuk kan.
+- **Zelf compileren in de Arduino IDE:** je opent de sketch, en de IDE maakt er zelf een `.bin` van en zet die erop. Dat heb je pas nodig als je de sketch wilt veranderen. Het werkt alleen als alles juist staat: het bord **ESP32C6 Dev Module**, **16 MB** flash, de eigen partitietabel, **USB CDC On Boot = Disabled**, en de juiste bibliotheken in de juiste versie. Staat één ding fout, dan krijg je foutmeldingen of een controller die vreemd doet. De juiste instellingen staan in [TECHNIEK](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/TECHNIEK.md), hoofdstuk 1. Begin daarom met een kant-en-klaar `.bin`-bestand, en compileer pas zelf als je de rest kent.
+
+Steek de USB-kabel altijd in de poort met **UART** op de ESP32, niet in de poort met **USB**.
 
 Het volledige stappenplan, met wat je doet als iets niet lukt, staat in [Controller vervangen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md). **Belangrijk:** de nieuwe controller krijgt **hetzelfde IP-adres** als de oude. Dan werken het Dashboard, de Portal en Apple Home meteen verder, zonder iets opnieuw te koppelen.
 
