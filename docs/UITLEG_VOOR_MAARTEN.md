@@ -926,6 +926,19 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 - **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
 - **Eerst afzetten.** De drie voedingen in de kelder krijgen 230 V via één lijn met een hoofdschakelaar in de zekeringkast aan de keldertrap. Zet die eerst af voor je een voedingskastje opent.
 
+**Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
+
+1. **Voeding in de kelder.** Drie voedingen zetten 230 V (16 A) om: 24 V (6,5 A, 150 W), 12 V (16,7 A, 200 W) en 5 V (70 A, 350 W). Elke voeding heeft haar eigen rij klemmen, met een zekering per uitgang.
+2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de slaapkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg bijna niet zakt.
+3. **Verdeling in de slaapkamer.** Daar komt elke spanning op een eigen klemmenstrook, met kleine zekeringen (0,75 mm²-draadjes) per vertrek. Alle minnen (GND) komen samen op een gemeenschappelijke strook.
+4. **Power Boxen.** Van daaruit gaat een 2G6-kabel naar een Power Box voor 24 V en een voor 12 V. Elke Power Box heeft weer 7 uitgangen met elk een zekering van 0,5 mm², voor de controllers en lampen in de buurt.
+
+Zo heeft elke draad, van de kelder tot aan de lamp, zijn eigen zekering die past bij zijn dikte.
+
+![Voeding en verdeling van de laagspanning (ZLVS)](fotos/zlvs_voeding_verdeling.jpg)
+
+*De laagspanning van de SCHuur in één tekening. Links de drie voedingen in de kelder (24, 12 en 5 V), in het midden de verdeling in de slaapkamer, rechts twee Power Boxen. Rood is plus, zwart is min (GND). De stippellijntjes zijn de zekeringen.*
+
 Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen en schakelaars, dan kan dat per kamer. De controller blijft dan alleen meten en de verwarming vragen.
 
 ## Mijn eigen ontwerpen
