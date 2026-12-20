@@ -40,6 +40,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
   - [RoomSense en Option: twee vaste stekkers per kamer](#roomsense-en-option-twee-vaste-stekkers-per-kamer)
   - [Het shield: van PhotoniX naar het Zarlar shield](#het-shield-van-photonix-naar-het-zarlar-shield)
   - [De RoomSense-box aan het plafond](#de-roomsense-box-aan-het-plafond)
+  - [Twee optionele printen op de Option-kabel](#twee-optionele-printen-op-de-option-kabel)
   - [Van tekenprogramma naar print uit China](#van-tekenprogramma-naar-print-uit-china)
   - [Al mijn ontwerpen](#al-mijn-ontwerpen)
 - [Als er iets misloopt](#als-er-iets-misloopt)
@@ -803,6 +804,8 @@ Naast de PowerPixel heb ik nog meer zelf ontworpen: de vaste stekkers **RoomSens
 
 Elke kamercontroller heeft twee **RJ45-bussen**, dezelfde als voor een netwerkkabel. Er gaat geen netwerk over, wel 8 gewone draden: voeding (5 V en 3,3 V), massa en de signalen van de sensoren. Een gewone UTP-kabel vind je overal, de stekker past maar op één manier en je hoeft niets te solderen.
 
+**Wat is een UTP-kabel?** Het is de gewone netwerkkabel die je ook achter je router of computer ziet. UTP staat voor “Unshielded Twisted Pair”: binnenin zitten 8 dunne koperdraadjes, twee aan twee in elkaar gedraaid (4 paartjes, elk met een eigen kleur). Aan elk uiteinde zit een **RJ45-stekker** met 8 contactjes. Ik gebruik die kabel niet voor internet, maar als een handig bundeltje van 8 draden: elke draad krijgt een vaste taak (zie de tabel hieronder). Je koopt hem kant-en-klaar in elke lengte, voor weinig geld.
+
 | Stekker | Taak | Wat erop zit |
 | --- | --- | --- |
 | RoomSense | De vaste sensoren die elke kamer heeft | Temperatuur (1 tot 6 DS18B20-sensoren), beweging (PIR), temperatuur en vocht (DHT22), licht (LDR), plus 2 vrije pinnen |
@@ -828,40 +831,6 @@ Eén regel is heilig: **een ESP32-pin ziet nooit meer dan 3,3 V**. De voeding va
 ![Roomsense en Option connectors op de Zarlar shield](fotos/album/roomsense_en_option_connectors_op_de_zarlar_shield.jpg)
 
 *De RoomSense- (RS) en Option-bus (OP) op het Zarlar shield, met daaronder de I2C-aansluiting.*
-
-#### De ConnectiX: een UTP-kabel makkelijk aansluiten
-
-Aan het andere eind van zo’n UTP-kabel zit een sensor of een toestel, en die hebben geen RJ45-stekker. Daarvoor ontwierp ik in 2018 de **ConnectiX** (“Connecting data cables with PCBs easier...”). Het is een print van ongeveer 10 op 8,5 cm met vier RJ45-bussen. Elke bus is pin voor pin (1 tot 8) doorverbonden met een Molex-stekkertje en met acht schroefklemmen. Er zitten geen onderdelen op, alleen koperbanen.
-
-Zo steek je de kabel van de controller in de bus, en schroef je de draadjes van een sensor, een schakelaar of een lamp vast in de klemmen. Je hoeft geen RJ45-stekker te krimpen en niets te solderen. Wil je iets anders aansluiten, dan draai je gewoon de klemmen los.
-
-![Het schema van de ConnectiX](fotos/connectix_schema.png)
-
-*Het schema: vier keer hetzelfde. Links de acht schroefklemmen, in het midden de RJ45-bus (X5, X10, X15, X20), rechts de Molex. Pin 1 gaat naar klem 1 en Molex 1, enzovoort.*
-
-![De print van de ConnectiX v1.0](fotos/connectix_print.png)
-
-*De print (99 × 85 mm): in elke hoek een RJ45-bus met daarboven of daaronder de Molex en vier dubbele schroefklemmen. De rode banen liggen bovenop de print, de blauwe aan de onderkant.*
-
-#### De OptioniX: de ronde variant onder een kapje
-
-De **OptioniX** (2018) doet hetzelfde voor de Option-stekker, maar is rond (ongeveer 7 cm) en past onder hetzelfde zwarte of witte kapje als de RoomSenseboX. Zo kan hij netjes aan het plafond of aan de muur hangen. Ik heb er nog in voorraad, maar heb hem nog niet in huis gebruikt.
-
-Wat erop zit:
-
-- **Een RJ45-bus** voor de UTP-kabel van de controller.
-- **Een pixel-lijn** (5V, data, GND) om er een ledstrip of PowerPixels op aan te sluiten.
-- **Vier stekkertjes voor analoge sensoren** (VCC, signaal, GND), bijvoorbeeld een CO2-sensor of een tweede lichtsensor.
-- Per sensor een **jumper** waarmee je kiest of de sensor 3,3 V of 5 V krijgt.
-- Per sensor een **weerstand van 1k en een zenerdiode** in de signaaldraad. Die beschermen de ingang van de controller: geeft een sensor te veel spanning, dan leidt de zenerdiode het teveel naar de massa.
-
-![Het schema van de OptioniX](fotos/optionix_schema.png)
-
-*Het schema: links de RJ45-bus en de aansluiting voor het PhotoniX-shield, dan de pixel-lijn, en rechts vier keer dezelfde sensoringang met weerstand (R1-R4), zenerdiode (D1-D4) en 3V3/5V-jumper.*
-
-![De print van de OptioniX v1.0](fotos/optionix_print.png)
-
-*De print (70 × 70 mm, de cirkel is de rand van het kapje): bovenaan de pixel-lijn, daaronder de vier sensorstekkers met hun jumpers, onderaan de RJ45-bus.*
 
 ### Het shield: van PhotoniX naar het Zarlar shield
 
@@ -1043,6 +1012,44 @@ Hoe de RoomSenseboX gegroeid is, in foto’s:
 ![Experimenten met RADAR sensors ipv PIR sensors en DUST sensor](fotos/album/experimenten_met_radar_sensors_ipv_pir_sensors_en_dust_sensor.jpg)
 
 *Nog een proef met radarsensoren, samen met een stofsensor.*
+
+### Twee optionele printen op de Option-kabel
+
+De RoomSenseboX hangt aan de **RoomSense-kabel**. Aan de tweede UTP-kabel, de **Option-kabel**, kan je een van deze twee printen hangen. Ze zijn niet nodig, maar maken het aansluiten van extra sensoren en toestellen veel makkelijker.
+
+#### De ConnectiX: een UTP-kabel makkelijk aansluiten
+
+Aan het andere eind van zo’n UTP-kabel zit een sensor of een toestel, en die hebben geen RJ45-stekker. Daarvoor ontwierp ik in 2018 de **ConnectiX** (“Connecting data cables with PCBs easier...”). Het is een print van ongeveer 10 op 8,5 cm met vier RJ45-bussen. Elke bus is pin voor pin (1 tot 8) doorverbonden met een Molex-stekkertje en met acht schroefklemmen. Er zitten geen onderdelen op, alleen koperbanen.
+
+Zo steek je de kabel van de controller in de bus, en schroef je de draadjes van een sensor, een schakelaar of een lamp vast in de klemmen. Je hoeft geen RJ45-stekker te krimpen en niets te solderen. Wil je iets anders aansluiten, dan draai je gewoon de klemmen los.
+
+![Het schema van de ConnectiX](fotos/connectix_schema.png)
+
+*Het schema: vier keer hetzelfde. Links de acht schroefklemmen, in het midden de RJ45-bus (X5, X10, X15, X20), rechts de Molex. Pin 1 gaat naar klem 1 en Molex 1, enzovoort.*
+
+![De print van de ConnectiX v1.0](fotos/connectix_print.png)
+
+*De print (99 × 85 mm): in elke hoek een RJ45-bus met daarboven of daaronder de Molex en vier dubbele schroefklemmen. De rode banen liggen bovenop de print, de blauwe aan de onderkant.*
+
+#### De OptioniX: de ronde variant onder een kapje
+
+De **OptioniX** (2018) doet hetzelfde voor de Option-stekker, maar is rond (ongeveer 7 cm) en past onder hetzelfde zwarte of witte kapje als de RoomSenseboX. Zo kan hij netjes aan het plafond of aan de muur hangen. Ik heb er nog in voorraad, maar heb hem nog niet in huis gebruikt.
+
+Wat erop zit:
+
+- **Een RJ45-bus** voor de UTP-kabel van de controller.
+- **Een pixel-lijn** (5V, data, GND) om er een ledstrip of PowerPixels op aan te sluiten.
+- **Vier stekkertjes voor analoge sensoren** (VCC, signaal, GND), bijvoorbeeld een CO2-sensor of een tweede lichtsensor.
+- Per sensor een **jumper** waarmee je kiest of de sensor 3,3 V of 5 V krijgt.
+- Per sensor een **weerstand van 1k en een zenerdiode** in de signaaldraad. Die beschermen de ingang van de controller: geeft een sensor te veel spanning, dan leidt de zenerdiode het teveel naar de massa.
+
+![Het schema van de OptioniX](fotos/optionix_schema.png)
+
+*Het schema: links de RJ45-bus en de aansluiting voor het PhotoniX-shield, dan de pixel-lijn, en rechts vier keer dezelfde sensoringang met weerstand (R1-R4), zenerdiode (D1-D4) en 3V3/5V-jumper.*
+
+![De print van de OptioniX v1.0](fotos/optionix_print.png)
+
+*De print (70 × 70 mm, de cirkel is de rand van het kapje): bovenaan de pixel-lijn, daaronder de vier sensorstekkers met hun jumpers, onderaan de RJ45-bus.*
 
 ### Van tekenprogramma naar print uit China
 
