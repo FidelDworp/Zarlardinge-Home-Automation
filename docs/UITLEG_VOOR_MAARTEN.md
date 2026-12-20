@@ -286,7 +286,7 @@ Zo werkt hij:
 3. **De uitgang** is precies dezelfde als bij de PowerPixel: per kanaal een **NCE30H12K**, met 1 kOhm naar de gate, 10 kOhm naar PGND en een indicatieledje (CH1 tot CH4). De vier uitgangen heten O-1 tot O-4, elk met een eigen PGND.
 4. Ook hier zijn de signaalmassa (SGND) en de massa van de lampen (PGND) gescheiden.
 
-**Het verschil met de PowerPixel.** Een PowerPixel hangt in een ketting aan één datadraad, dus je kunt er veel achter elkaar hangen. Een PowerQuad heeft vier pinnen van de controller nodig, maar is eenvoudiger: er zit geen chipje tussen, en een gewoon PWM-signaal volstaat.
+**Het verschil met de PowerPixel.** Een PowerPixel hangt in een ketting aan één datadraad, dus je kunt er veel achter elkaar hangen. Een PowerQuad heeft vier pinnen van de controller nodig, maar is eenvoudiger: er zit geen chipje tussen. Wil je dimmen, dan stuurt de controller een PWM-signaal. Wil je niet dimmen, dan volstaat zelfs een **gewone pin die aan of uit staat**: dan kan elke controller hem sturen, ook een die geen PWM kan.
 
 **Stroom per kanaal.** De print is op dezelfde manier getekend. Ik heb ze nagemeten: de koperbaan van elke MOSFET naar zijn OUT- en GND-klem is ongeveer 3 mm breed, en wordt ongeveer 2 mm aan de soldeerpunten van de klem. Met hetzelfde koper (35 µm) kom je dus op dezelfde grens als bij de PowerPixel: **ongeveer 4 A per kanaal**. Met brugjes tussen de uitgangen ongeveer 8 A voor twee kanalen, 12 A voor drie en 16 A voor alle vier, als de draden en de zekering dat ook aankunnen.
 
