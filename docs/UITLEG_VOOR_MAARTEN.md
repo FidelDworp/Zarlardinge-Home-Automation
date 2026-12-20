@@ -3,6 +3,8 @@
 *Van papa (Filip, FiDel). Dit is een kopie in de repo van het Claude Doc [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu). Het doc is de originele versie; deze kopie wordt bijgewerkt als het doc verandert.*
 
 > **Work in progress.** De SCHuur is nog lang niet af. Veel toestellen draaien nog in een testopstelling of op de oude Photon-controllers. Ik werk dit document bij telkens als er iets verandert. Ik maak het voor jou en mama (Mireille), zodat het systeem onderhoudbaar blijft, ook als ik er niet meer zelf aan kan werken.
+>
+> Printen heeft dus nog niet veel zin: het doc verandert nog vaak. Laat me weten wat je nog aangepast of aangevuld wilt zien. Eens het af is, kunnen we er een boekje van maken, als je dat wilt.
 
 Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toestellen er zijn, waar ze zitten, waarom ik het zo gebouwd heb, en wat je doet als er iets hapert. Je hoeft niets van domotica te kennen om het te lezen. De technische details staan in mijn repo’s op GitHub; de links vind je onderaan.
 
