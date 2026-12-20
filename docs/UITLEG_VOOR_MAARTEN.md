@@ -249,10 +249,6 @@ De lamp hangt zo:
 
 *PowerPixel 4.0, zoals ze uit China geleverd worden.*
 
-![De PowerQuad v1.0](fotos/album/de_powerquad_v1_0.jpg)
-
-*De PowerQuad v1.0: vier geschakelde uitgangen op één print (OUT-1 tot OUT-4, elk met zijn GND).*
-
 ![WS2811S = Addresseerbare pixel IC voor PowerPiXel](fotos/album/ws2811s_addresseerbare_pixel_ic_voor_powerpixel.jpg)
 
 *Het hart van elke PowerPixel: een WS2811S, hetzelfde chipje als in een adresseerbare ledstrip. Daarom denkt de controller dat hij gewoon een ledje aanstuurt.*
@@ -274,6 +270,10 @@ De lamp hangt zo:
 Naast de PowerPixel tekende ik nog een tweede printje om zware lampen te schakelen: de **PowerQuad**, of kortweg de Quattro. Hij doet hetzelfde werk, maar op een andere manier. Je gebruikt hem als je vier lampen dicht bij de controller wilt schakelen en dimmen, en daarvoor vier pinnen van de controller vrij hebt.
 
 De PowerQuad heeft dezelfde uitgangen als een PowerPixel, maar **vier kanalen** in plaats van drie. Er zit **geen WS2811-chipje** op: de controller stuurt elk kanaal rechtstreeks, met een eigen pin en een eigen PWM-signaal, via een RJ45-stekker (“4x PWM IN”). Eén gewone UTP-kabel brengt zo vier lampen onder controle.
+
+![De PowerQuad v1.0](fotos/album/de_powerquad_v1_0.jpg)
+
+*De PowerQuad v1.0: vier geschakelde uitgangen op één print (OUT-1 tot OUT-4, elk met zijn GND).*
 
 ![Het schema van de PowerQuad](fotos/powerquad_schema.png)
 
