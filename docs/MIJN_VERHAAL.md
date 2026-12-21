@@ -76,6 +76,10 @@ Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor traininge
 
 *Ons "landscape"-kantoor in Aalst, nu naast de fabriek, in 1987: één grote open ruimte vol bureaus.*
 
+![Nog een beeld van het kantoor in Aalst](fotos/verhaal/landscape_office_aalst_b.jpg)
+
+*Hetzelfde kantoor in volle drukte: telefoons, typemachines en stapels papier, lang voor de e-mail.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
