@@ -48,6 +48,10 @@ Ik gaf vele jaren training. De nadruk lag op het zwakste punt van de Honda-techn
 
 *Dezelfde training, van de andere kant: op tafel de demoborden, de generatoren en de meettoestellen, met de cursisten errond.*
 
+![Training motorelektronica in Aalst, 1981](fotos/verhaal/honda_training_elektronica_1981.jpg)
+
+*Ook zo'n training over motorelektronica in Aalst, in 1981. Ik geef de uitleg vooraan in de klas.*
+
 ![Trainingsmateriaal: het bedradingsschema van de Honda NSS250A](fotos/verhaal/honda_training_schema_nss250.jpg)
 
 *Trainingsmateriaal aan de muur: het volledige bedradingsschema van de Honda NSS250A-scooter, met kleuren gemarkeerd, en daaronder tekeningen die tonen waar elk onderdeel op de scooter zit.*
