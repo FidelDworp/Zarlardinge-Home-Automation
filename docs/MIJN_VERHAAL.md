@@ -24,6 +24,8 @@ Toen ik 18 werd, had ik mijn eerste zware motorfiets: een Triumph Thunderbird va
 
 *Mireille op de Triumph. Ze was toen mijn lief.*
 
+Mijn Triumph, een Thunderbird uit 1952, staat vandaag in het motormuseum van Beaulieu, in Engeland.
+
 ## Honda
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
