@@ -14,7 +14,7 @@ Mijn andere hobby in mijn collegeperiode, naast de elektronica, waren brommers. 
 
 *1971, thuis in de tuin, met twee brommers: links een Flandria 50, rechts een racebrommer met nummer 8 en Honda-stickers.*
 
-Toen ik 18 werd, kocht ik mijn eerste zware motorfiets: een Triumph Thunderbird van 650 cc.
+Toen ik 18 werd, had ik mijn eerste zware motorfiets: een Triumph Thunderbird van 650 cc. Ik kocht hem in onderdelen, in houten bakken, in Hondzocht (Lembeek, bij Halle), van iemand die hem niet meer in elkaar kreeg. Ik zette hem zelf weer in elkaar.
 
 ![Ik met mijn Triumph Thunderbird 650](fotos/verhaal/triumph_thunderbird_650.jpg)
 
