@@ -110,7 +110,7 @@ Ons atelier in Aalst was vanaf toen beter uitgerust.
 
 ![Ons kleine klaslokaal in Aalst](fotos/verhaal/klein_klaslokaal_aalst.jpg)
 
-*Ons kleine klaslokaal in Aalst, door het raam vanuit het atelier gezien.*
+*Ons kleine klaslokaal in Aalst, door het raam vanuit het atelier gezien. Je herkent er "mijn" Crypton-scope op.*
 
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
