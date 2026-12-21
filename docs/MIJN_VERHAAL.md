@@ -108,6 +108,10 @@ Ons atelier in Aalst was vanaf toen beter uitgerust.
 
 *Ook in 1996 stonden de batterijen weer op het programma.*
 
+![Ons kleine klaslokaal in Aalst](fotos/verhaal/klein_klaslokaal_aalst.jpg)
+
+*Ons kleine klaslokaal in Aalst, door het raam vanuit het atelier gezien.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
