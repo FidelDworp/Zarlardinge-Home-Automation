@@ -20,6 +20,10 @@ Toen ik 18 werd, had ik mijn eerste zware motorfiets: een Triumph Thunderbird va
 
 *Ik, in leren jas, aan het sleutelen aan mijn Triumph Thunderbird 650.*
 
+![Mireille op de Triumph Thunderbird 650](fotos/verhaal/mireille_op_triumph_650.jpg)
+
+*Mireille op de Triumph. Ze was toen mijn lief.*
+
 ## Honda
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
