@@ -16,6 +16,10 @@ Mijn andere hobby in mijn collegeperiode, naast de elektronica, waren brommers. 
 
 Toen ik 18 werd, kocht ik mijn eerste zware motorfiets: een Triumph Thunderbird van 650 cc.
 
+![Ik met mijn Triumph Thunderbird 650](fotos/verhaal/triumph_thunderbird_650.jpg)
+
+*Ik, in leren jas, aan het sleutelen aan mijn Triumph Thunderbird 650.*
+
 ## Honda
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
