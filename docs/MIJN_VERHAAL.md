@@ -40,6 +40,8 @@ Mijn eerste bedrijfsmoto bij Honda, in 1979, was een **CBX**, de zescilinder.
 
 *Zo zag ze eruit: een Honda CBX met zijn zes cilinders (voorbeeldfoto, niet mijn eigen moto).*
 
+Ik reed ook regelmatig met collega's rond op onze moto's.
+
 Nakajima-san was mijn eerste general manager.
 
 ![Bij HELO in december 1980](fotos/verhaal/helo_1980_nakajima.jpg)
