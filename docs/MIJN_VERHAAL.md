@@ -156,6 +156,10 @@ Het begon met een training specifiek over de Yuasa-batterijtjes: de introductie 
 
 *Aalst, 1990: ik toon een van de nieuwe MF-batterijtjes van Yuasa tijdens een training.*
 
+![Dezelfde MF-training, aan het bord](fotos/verhaal/1990_yuasa_mf_batterij_training_b.jpg)
+
+*Dezelfde training: aan het bord teken ik hoe zo'n MF-batterij van binnen opgebouwd is.*
+
 Met **MackX** maakte ik ook toestellen voor diagnose, en ik installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
 
 ![TecMate verkoopt al mijn Diagnose en Service electronics uitvindingen (2014)](fotos/album/tecmate_verkoopt_al_mijn_diagnose_en_service_electronics_uitvindingen.jpg)
