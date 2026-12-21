@@ -8,9 +8,17 @@ Elektronica boeit me al sinds mijn achtste. Onder mijn bed stonden experimenten 
 
 Op de opendeurdagen van het college verraste ik iedereen met mijn projecten, zoals de **lichtstraalzender**. Medeleerlingen en leraren praten er nog altijd over.
 
+Mijn andere hobby in mijn collegeperiode, naast de elektronica, waren brommers. Dankzij die brommers kreeg ik later de job bij Honda.
+
+![1971: thuis met de brommers](fotos/verhaal/1971_brommers.jpg)
+
+*1971, thuis in de tuin, met twee brommers: links een Flandria 50, rechts een racebrommer met nummer 8 en Honda-stickers.*
+
 ## Honda
 
-Bij Honda bouwde ik die kennis verder uit. Ik gebruikte ze voor trainingen en demonstraties van de elektronica in Honda-producten. Ik werkte er 36 jaar in de automotive engineering. Bij een reorganisatie werd ik onverwacht ontslagen, en die tijd gebruikte ik om met de domotica te beginnen (zie "Waarom ik dit systeem bouw" in het [SCHuur-doc](UITLEG_VOOR_MAARTEN.md)).
+Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
+
+Daar bouwde ik mijn kennis van elektronica verder uit. Ik gebruikte ze voor trainingen en demonstraties van de elektronica in Honda-producten. Ik werkte er 36 jaar in de automotive engineering. Bij een reorganisatie werd ik onverwacht ontslagen, en die tijd gebruikte ik om met de domotica te beginnen (zie "Waarom ik dit systeem bouw" in het [SCHuur-doc](UITLEG_VOOR_MAARTEN.md)).
 
 Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor trainingen met Europese trainers moest ik uitwijken naar de ruimtes van Honda Benelux, dat de eerste fabriek van Honda buiten Japan bouwde.
 
