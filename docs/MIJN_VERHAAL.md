@@ -86,6 +86,9 @@ Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor traininge
 
 *Hetzelfde kantoor in volle drukte: telefoons, typemachines en stapels papier, lang voor de e-mail.*
 
+![Nog een beeld van het landscape-kantoor in Aalst](fotos/verhaal/landscape_office_aalst_c.jpg)
+*Nog een blik op het landscape-kantoor in Aalst: lange rijen bureaus, zonder muren ertussen.*
+
 Ons atelier in Aalst was vanaf toen beter uitgerust.
 
 ![Een training in het atelier in Aalst, 1996](fotos/verhaal/1996_atelier_aalst.jpg)
