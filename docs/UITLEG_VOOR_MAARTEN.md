@@ -230,6 +230,10 @@ Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervan
 
 *De witte Trespa-plaat van de B&B-kast, nog op tafel. Links de klemmen met zekeringen voor 5, 12 en 24 V, daarna de controllers van ACCESS3 en de B&B (onder de blauwe kapjes) en de PowerPixels. Daarboven de bedradingstekening. Niets zit op hout: alles op Trespa, en die plaat gaat in een aluminium kast.*
 
+![De open aluminium kast van de B&B met de Trespa-plaat](fotos/bandb_alukast_open.jpg)
+
+*Dezelfde plaat, nu in haar aluminium kast, die open op tafel ligt. Achteraan zie je het geplooide aluminium, onderaan de witte Trespa-plaat waar alles op vastzit. Op het aluminium zitten de autozekeringen in hun houders (geel en rood) en de verdeelstrips voor GND en +V. Elke draad heeft een label. Dicht hangt de kast boven de ingangsdeur van de B&B.*
+
 ![3 voedingskasten in de SCH kelder](fotos/album/3_voedingskasten_in_de_sch_kelder.jpg)
 
 *De drie voedingskasten in de kelder van de SCHuur. Op de deur staat wat erin gaat en eruit komt: 230 V (16 A) in, en 5 V (70 A), 12 V (13 A) en 24 V (6,5 A) gelijkstroom uit.*
