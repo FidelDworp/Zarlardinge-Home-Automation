@@ -112,6 +112,10 @@ Ons atelier in Aalst was vanaf toen beter uitgerust.
 
 *Ons kleine klaslokaal in Aalst, door het raam vanuit het atelier gezien.*
 
+![Het atelier in Aalst, met de Crypton-scope vooraan](fotos/verhaal/atelier_aalst_crypton_scope.jpg)
+
+*Het atelier in Aalst tijdens een training. Vooraan links herken je "mijn" rode Crypton-scope.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
