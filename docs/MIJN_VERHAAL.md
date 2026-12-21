@@ -89,7 +89,7 @@ Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor traininge
 ![Nog een beeld van het landscape-kantoor in Aalst](fotos/verhaal/landscape_office_aalst_c.jpg)
 *Nog een blik op het landscape-kantoor in Aalst: lange rijen bureaus, zonder muren ertussen.*
 
-In die tijd werkten er in ons kantoor, dat toen **EHO** heette (European Head Office), heel wat meer Japanners dan Belgen.
+In die tijd werkten er in ons kantoor, dat toen **EHO** heette (Euro Head Office van **Honda Motor Europe Ltd.**, zoals op mijn visitekaartje), heel wat meer Japanners dan Belgen.
 
 ![Kerstfeest met de collega's van EHO](fotos/verhaal/eho_kerstfeest.jpg)
 *Een kerstfeest met de collega's van EHO, met de kerstman en een grote taart. Je ziet hoeveel Japanse collega's er toen waren.*
