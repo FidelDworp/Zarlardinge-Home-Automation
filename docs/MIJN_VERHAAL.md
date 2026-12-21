@@ -86,6 +86,10 @@ Ons atelier in Aalst was vanaf toen beter uitgerust.
 
 *Een training in het vernieuwde atelier in Aalst, in 1996: een ontmantelde moto op een hefbrug, met gereedschapswanden erachter.*
 
+![En maar sleutelen, Aalst 1996](fotos/verhaal/1996_atelier_aalst_b.jpg)
+
+*En maar sleutelen: nog een beeld van dezelfde training in 1996.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
