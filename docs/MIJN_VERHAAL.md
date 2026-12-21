@@ -160,6 +160,10 @@ Het begon met een training specifiek over de Yuasa-batterijtjes: de introductie 
 
 *Dezelfde training ging ook over andere onderwerpen. Aan het bord leg ik waarschijnlijk de tandwielaandrijving (gear train) van de nokkenassen van de VFR750 uit.*
 
+![Tandwielen uit de gear train in de hand](fotos/verhaal/1990_training_aalst_tandwielen.jpg)
+
+*Nog een beeld van dezelfde training: ik toon twee tandwielen uit de gear train, met hun tekening op het projectiescherm achter mij.*
+
 Met **MackX** maakte ik ook toestellen voor diagnose, en ik installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
 
 ![TecMate verkoopt al mijn Diagnose en Service electronics uitvindingen (2014)](fotos/album/tecmate_verkoopt_al_mijn_diagnose_en_service_electronics_uitvindingen.jpg)
