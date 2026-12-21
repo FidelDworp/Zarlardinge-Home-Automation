@@ -100,6 +100,10 @@ Ons atelier in Aalst was vanaf toen beter uitgerust.
 
 *Sleutelen in Aalst, tijdens dezelfde training in 1996.*
 
+![Uitleg bij de nieuwe modellen, 1996](fotos/verhaal/1996_uitleg_nieuwe_modellen.jpg)
+
+*Uitleg bij de nieuwe modellen, met de cursisten rond een motorblok. Stilaan kwamen er computers die mijn taak overnamen.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
