@@ -276,7 +276,7 @@ Op een PowerPixel zit hetzelfde chipje, maar elke uitgang stuurt een eigen MOSFE
 
 **Waarom ik er fier op ben.** Toen ik de PowerPixel bedacht, had niemand zoiets gemaakt. Adresseerbare ledstrips bestonden al, maar niemand gebruikte dat slimme dataprotocol om zware lampen te schakelen en te dimmen. Ik wel.
 
-**Daisy-chainen: één draad voor alle lampen.** Elke PowerPixel heeft een ingang (IN) en een uitgang (OUT), met elk drie draden: GND, data en +5 V. Je hangt ze achter elkaar, als de kralen van een ketting: de OUT van de ene in de IN van de volgende. Zo gaat het:
+**Daisy-chainen: één draad voor alle lampen.** (Daisy-chainen is Engels voor “als een madeliefjesketting aan elkaar rijgen”: elk toestel hangt aan het vorige, in plaats van dat elk een eigen draad naar de controller krijgt. De controller praat alleen met het eerste toestel, en dat geeft het bericht door aan het volgende.) Elke PowerPixel heeft een ingang (IN) en een uitgang (OUT), met elk drie draden: GND, data en +5 V. Je hangt ze achter elkaar, als de kralen van een ketting: de OUT van de ene in de IN van de volgende. Zo gaat het:
 
 1. De controller stuurt over de datadraad een lange reeks getallen: drie per pixel (rood, groen, blauw), voor alle pixels na elkaar.
 2. De eerste PowerPixel houdt de eerste drie getallen voor zichzelf en stuurt de rest door naar zijn OUT.
