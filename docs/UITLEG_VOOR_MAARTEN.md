@@ -105,6 +105,8 @@ Na gesprekken met veel domoticaspecialisten zag ik er brood in. Bij een reorgani
 
 *Wat ik vóór de domotica uitvond: TecMate verkocht al mijn toestellen voor diagnose en service (2014).*
 
+Elektronica boeit me al sinds mijn achtste. Onder mijn bed stonden experimenten op een grote Unalit-plaat, met een paar autobatterijen. Op de opendeurdagen van het college verraste ik iedereen met mijn projecten, zoals de lichtstraalzender, waar medeleerlingen en leraren nog altijd over praten. Bij Honda bouwde ik die kennis verder uit en gebruikte ik ze voor trainingen en demonstraties van de elektronica in Honda-producten. Daarna richtte ik Mackx bvba op: ik maakte toestellen voor diagnose en installeerde scheepselektronica. Samen met mij werd TecMate opgericht, en intussen is er ook een [TecMate North America](https://tecmate.com). Dat hele verhaal vertel ik later verder in een apart document.
+
 ![iTroniX ontwerpen voor boot-electronica](fotos/album/itronix_ontwerpen_voor_boot_electronica.jpg)
 
 *Onder de naam iTroniX ontwierp ik ook elektronica voor boten.*
