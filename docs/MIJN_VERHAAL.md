@@ -24,6 +24,10 @@ Ik gaf vele jaren training. De nadruk lag op het zwakste punt van de Honda-techn
 
 *Trainingsmateriaal aan de muur: het volledige bedradingsschema van de Honda NSS250A-scooter, met kleuren gemarkeerd, en daaronder tekeningen die tonen waar elk onderdeel op de scooter zit.*
 
+![Een stuk bibliotheek met mijn Honda-cursussen bij een dealer (2002)](fotos/verhaal/honda_cursussen_bibliotheek_2002.jpg)
+
+*Een stuk bibliotheek met mijn cursussen, bij een Honda-dealer, toen alles nog op papier gebeurde. Onderaan de mappen per jaar (1991 tot 1997), bovenaan de boeken van 1998 tot 2001. Foto uit 2002.*
+
 ## Mackx bvba en TecMate
 
 Daarna richtte ik **Mackx bvba** op. Ik maakte toestellen voor diagnose en installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
