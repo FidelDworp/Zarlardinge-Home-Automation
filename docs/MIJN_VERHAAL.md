@@ -221,6 +221,12 @@ Het begon met een training specifiek over de Yuasa-batterijtjes: de introductie 
 
 *Nog een beeld van dezelfde training: ik toon twee tandwielen uit de gear train, met hun tekening op het projectiescherm achter mij.*
 
+De BatteryMate was mijn eerste uitvinding.
+
+![De BatteryMate: doos en handleiding](fotos/verhaal/batterymate_doos_handleiding.jpg)
+
+*De BatteryMate, met zijn doos en de grote handleiding van Honda Motor Europe: een tester en lader in één, voor batterijen tot 30 Ah, speciaal ontwikkeld voor de nieuwe MF-batterijen.*
+
 Met **MackX** maakte ik ook toestellen voor diagnose, en ik installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
 
 ![TecMate verkoopt al mijn Diagnose en Service electronics uitvindingen (2014)](fotos/album/tecmate_verkoopt_al_mijn_diagnose_en_service_electronics_uitvindingen.jpg)
