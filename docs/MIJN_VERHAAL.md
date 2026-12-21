@@ -38,6 +38,10 @@ De naam **MackX** komt van de Macs, de Apple-computers waarmee ik dat werk deed.
 
 Voor mijn job ging ik heel dikwijls op reis naar Japan: volgens mijn verzamelde paspoorten ongeveer zestig keer. Daar sleutelde ik samen met collega's uit andere werelddelen.
 
+![Sleutelen in Japan met collega's uit andere werelddelen](fotos/verhaal/japan_sleutelen_turbo.jpg)
+
+*In een Honda-werkplaats in Japan, aan het sleutelen met collega's uit andere werelddelen. Vooraan een moto met turbo, waarschijnlijk een CX Turbo.*
+
 ## MackX en TecMate
 
 Met **MackX** maakte ik ook toestellen voor diagnose, en ik installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
