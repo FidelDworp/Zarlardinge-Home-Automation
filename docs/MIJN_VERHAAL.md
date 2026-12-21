@@ -34,6 +34,10 @@ Mijn Triumph, een Thunderbird uit 1952, staat vandaag in het motormuseum van Bea
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
 
+![De parking aan de Honda-fabriek in Aalst, 1979](fotos/verhaal/1979_parking_fabriek_aalst.jpg)
+
+*De parking aan de Honda-fabriek en HELO in Aalst, in 1979 (nummerplaten vervaagd).*
+
 Mijn eerste bedrijfsmoto bij Honda, in 1979, was een **CBX**, de zescilinder.
 
 ![Een Honda CBX met zes cilinders](fotos/verhaal/cbx_voorbeeld.jpg)
