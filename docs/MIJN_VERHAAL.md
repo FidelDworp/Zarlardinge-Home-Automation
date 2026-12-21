@@ -1,0 +1,33 @@
+# Mijn verhaal: een leven met elektronica
+
+*Voor Maarten, van papa. Dit hoort bij [SCHuur: hoe ze slim werkt](UITLEG_VOOR_MAARTEN.md). Work in progress: ik vertel dit verhaal stap voor stap verder.*
+
+## Van mijn achtste tot het college
+
+Elektronica boeit me al sinds mijn achtste. Onder mijn bed stonden experimenten op een grote Unalit-plaat, met een paar autobatterijen.
+
+Op de opendeurdagen van het college verraste ik iedereen met mijn projecten, zoals de **lichtstraalzender**. Medeleerlingen en leraren praten er nog altijd over.
+
+## Honda
+
+Bij Honda bouwde ik die kennis verder uit. Ik gebruikte ze voor trainingen en demonstraties van de elektronica in Honda-producten. Ik werkte er 36 jaar in de automotive engineering. Bij een reorganisatie werd ik onverwacht ontslagen, en die tijd gebruikte ik om met de domotica te beginnen (zie "Waarom ik dit systeem bouw" in het [SCHuur-doc](UITLEG_VOOR_MAARTEN.md)).
+
+## Mackx bvba en TecMate
+
+Daarna richtte ik **Mackx bvba** op. Ik maakte toestellen voor diagnose en installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
+
+![TecMate verkoopt al mijn Diagnose en Service electronics uitvindingen (2014)](fotos/album/tecmate_verkoopt_al_mijn_diagnose_en_service_electronics_uitvindingen.jpg)
+
+*Wat ik vóór de domotica uitvond: TecMate verkocht al mijn toestellen voor diagnose en service (2014).*
+
+## iTroniX
+
+![iTroniX ontwerpen voor boot-electronica](fotos/album/itronix_ontwerpen_voor_boot_electronica.jpg)
+
+*Onder de naam iTroniX ontwierp ik ook elektronica voor boten.*
+
+Wat ik daarna allemaal ontwierp voor de domotica, staat in [Mijn eigen ontwerpen](MIJN_ONTWERPEN.md).
+
+## Wordt vervolgd
+
+Dit verhaal vertel ik verder.
