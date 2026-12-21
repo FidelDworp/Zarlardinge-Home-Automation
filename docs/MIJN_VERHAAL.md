@@ -38,6 +38,9 @@ Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), bov
 
 *De parking aan de Honda-fabriek en HELO in Aalst, in 1979 (nummerplaten vervaagd).*
 
+![Mijn eerste bureau bij HELO in Aalst, augustus 1979](fotos/verhaal/1979_eerste_bureau_helo.jpg)
+*Mijn eerste bureau bij HELO in Aalst, in augustus 1979 (de datum staat rechtsonder op de foto). Ik zit in het midden, in de gestreepte trui.*
+
 ![De Honda-fabriek in Aalst in actie](fotos/verhaal/fabriek_aalst_in_actie.jpg)
 
 *De fabriek in actie: brommers op de montageband, de voorste met een ruiker bloemen op het stuur.*
