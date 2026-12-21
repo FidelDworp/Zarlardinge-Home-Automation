@@ -144,6 +144,10 @@ Ik had een heel nauwe band met de ingenieurs van de afdeling R&D, die me alle ge
 
 Het begon met een training specifiek over de Yuasa-batterijtjes: de introductie van de zogenaamde **MF-types** (maintenance free), die geen water meer nodig hebben. Dat was de start van mijn studie van de laad- en testproblemen met motorbatterijen. Daaruit groeide de ontwikkeling van de **BatteryMate** door mijn bedrijfje MackX.
 
+![1990: training over de MF-batterijen van Yuasa](fotos/verhaal/1990_yuasa_mf_batterij_training.jpg)
+
+*Aalst, 1990: ik toon een van de nieuwe MF-batterijtjes van Yuasa tijdens een training.*
+
 Met **MackX** maakte ik ook toestellen voor diagnose, en ik installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
 
 ![TecMate verkoopt al mijn Diagnose en Service electronics uitvindingen (2014)](fotos/album/tecmate_verkoopt_al_mijn_diagnose_en_service_electronics_uitvindingen.jpg)
