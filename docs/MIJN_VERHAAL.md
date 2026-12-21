@@ -91,6 +91,9 @@ Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor traininge
 
 In die tijd werkten er in ons kantoor, dat toen **EHO** heette (European Head Office), heel wat meer Japanners dan Belgen.
 
+![Kerstfeest met de collega's van EHO](fotos/verhaal/eho_kerstfeest.jpg)
+*Een kerstfeest met de collega's van EHO, met de kerstman en een grote taart. Je ziet hoeveel Japanse collega's er toen waren.*
+
 Ons atelier in Aalst was vanaf toen beter uitgerust.
 
 ![Een training in het atelier in Aalst, 1996](fotos/verhaal/1996_atelier_aalst.jpg)
