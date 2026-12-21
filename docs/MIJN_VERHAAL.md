@@ -68,6 +68,12 @@ Ik gaf vele jaren training. De nadruk lag op het zwakste punt van de Honda-techn
 
 *Een stuk bibliotheek met mijn cursussen, bij een Honda-dealer, toen alles nog op papier gebeurde. Onderaan de mappen per jaar (1991 tot 1997), bovenaan de boeken van 1998 tot 2001. Foto uit 2002.*
 
+Later werkte ik in Gent. Daar tekende ik op mijn Mac de job-aid-schema's van alle systemen, voor de trainingen.
+
+![Op mijn Mac in Gent, aan de job-aid-schema's](fotos/verhaal/gent_mac_jobaid_schemas.jpg)
+
+*Mijn eerste bureau in het trainingscentrum in Gent (HME-TC): op mijn Mac aan het tekenen, met de afgedrukte schema's over het hele bureau.*
+
 Ik bracht Honda ook in de wereld van de e-learning, eerst op cd's (van 1997 tot 2009). Dat kon door mijn eigen ervaring: met mijn firma **MackX Multimedia bvba** maakte ik al jaren commerciële programma's voor bedrijven. Ik gebruikte daarvoor de **Apple Media Tool**, software die in België ontwikkeld werd en de wereldstandaard werd voor multimedia.
 
 De naam **MackX** komt van de Macs, de Apple-computers waarmee ik dat werk deed. In die periode was ik de enige bij Honda die op een Mac werkte: ik had bewezen dat ik daarmee creatiever en productiever was. In die periode investeerde ik ook €10.000 in Apple Computer Inc. In 2012 had dat dertig keer zoveel opgebracht. Tegen windmolens vechten heb ik altijd moeten doen.
