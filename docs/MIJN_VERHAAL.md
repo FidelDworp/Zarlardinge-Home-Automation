@@ -12,6 +12,12 @@ Op de opendeurdagen van het college verraste ik iedereen met mijn projecten, zoa
 
 Bij Honda bouwde ik die kennis verder uit. Ik gebruikte ze voor trainingen en demonstraties van de elektronica in Honda-producten. Ik werkte er 36 jaar in de automotive engineering. Bij een reorganisatie werd ik onverwacht ontslagen, en die tijd gebruikte ik om met de domotica te beginnen (zie "Waarom ik dit systeem bouw" in het [SCHuur-doc](UITLEG_VOOR_MAARTEN.md)).
 
+Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor trainingen met Europese trainers moest ik uitwijken naar de ruimtes van Honda Benelux, dat de eerste fabriek van Honda buiten Japan bouwde.
+
+![Mijn eerste atelier bij Honda in Aalst (1980)](fotos/verhaal/honda_atelier_aalst_1980.jpg)
+
+*Mijn eerste atelier bij Honda in Aalst, in 1980: een werkbank met gereedschap, een motorblok op een bok, en rechts de rode testapparatuur.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
