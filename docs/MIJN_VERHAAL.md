@@ -30,7 +30,7 @@ Ik gaf vele jaren training. De nadruk lag op het zwakste punt van de Honda-techn
 
 Ik bracht Honda ook in de wereld van de e-learning, eerst op cd's (van 1997 tot 2009). Dat kon door mijn eigen ervaring: met mijn firma **MackX Multimedia bvba** maakte ik al jaren commerciële programma's voor bedrijven. Ik gebruikte daarvoor de **Apple Media Tool**, software die in België ontwikkeld werd en de wereldstandaard werd voor multimedia.
 
-De naam **MackX** komt van de Macs, de Apple-computers waarmee ik dat werk deed. In die periode was ik de enige bij Honda die op een Mac werkte: ik had bewezen dat ik daarmee creatiever en productiever was. Tegen windmolens vechten heb ik altijd moeten doen.
+De naam **MackX** komt van de Macs, de Apple-computers waarmee ik dat werk deed. In die periode was ik de enige bij Honda die op een Mac werkte: ik had bewezen dat ik daarmee creatiever en productiever was. In die periode investeerde ik ook €10.000 in Apple Computer Inc. In 2012 had dat dertig keer zoveel opgebracht. Tegen windmolens vechten heb ik altijd moeten doen.
 
 ![Een Honda-cursus op cd bij een dealer](fotos/verhaal/honda_elearning_cd.jpg)
 
