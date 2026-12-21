@@ -38,6 +38,10 @@ Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), bov
 
 *De parking aan de Honda-fabriek en HELO in Aalst, in 1979 (nummerplaten vervaagd).*
 
+![De Honda-fabriek in Aalst in actie](fotos/verhaal/fabriek_aalst_in_actie.jpg)
+
+*De fabriek in actie: brommers op de montageband, de voorste met een ruiker bloemen op het stuur.*
+
 Mijn eerste bedrijfsmoto bij Honda, in 1979, was een **CBX**, de zescilinder.
 
 ![Een Honda CBX met zes cilinders](fotos/verhaal/cbx_voorbeeld.jpg)
