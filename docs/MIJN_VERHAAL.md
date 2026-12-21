@@ -18,6 +18,12 @@ Bij Honda bouwde ik die kennis verder uit. Ik gebruikte ze voor trainingen en de
 
 Er bestond al een gelijkaardig toestel voor auto's, maar dat was niet bruikbaar voor motorfietsen: die gebruiken zowel positieve als negatieve bougiekabels. Ik vond een manier om het toestel daarvoor aan te passen. Er werden er een driehonderdtal geleverd aan het Europese Honda-netwerk.
 
+Ik gaf vele jaren training. De nadruk lag op het zwakste punt van de Honda-technici: de oprukkende elektronica en de alsmaar ingewikkelder wordende schema's.
+
+![Trainingsmateriaal: het bedradingsschema van de Honda NSS250A](fotos/verhaal/honda_training_schema_nss250.jpg)
+
+*Trainingsmateriaal aan de muur: het volledige bedradingsschema van de Honda NSS250A-scooter, met kleuren gemarkeerd, en daaronder tekeningen die tonen waar elk onderdeel op de scooter zit.*
+
 ## Mackx bvba en TecMate
 
 Daarna richtte ik **Mackx bvba** op. Ik maakte toestellen voor diagnose en installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
