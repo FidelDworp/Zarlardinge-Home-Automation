@@ -57,7 +57,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 Heb je maar vijf minuten? Dit moet je weten. De rest van het document is uitleg, voor wie meer wil weten.
 
 1. **In de B&B werken je gewone schakelaars altijd.** Ze hangen rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”). Of de andere kamers ook zulke schakelaars krijgen, beslissen we samen.
-2. **Overal lage spanning.** Lampen, schakelaars en controllers werken op 5, 12 of 24 V gelijkstroom. Daar krijg je geen schok van. De 230 V blijft in de kelder, in drie metalen voedingskasten.
+2. **Overal lage spanning.** Lampen, schakelaars en controllers werken op 5, 12 of 24 V gelijkstroom. Daar krijg je geen schok van. De 230 V voor de verlichting blijft in de kelder, in drie metalen voedingskasten. Boven is er alleen 230 V aan de stopcontacten.
 3. **Eén hoofdschakelaar zet alles af.** Die zit in de zekeringkast aan de keldertrap en voedt de drie voedingskasten. Zet hem af voor je iets opendoet.
 4. **Zekeringen zoals in een auto.** Elke lichtkring heeft er een, in de DC-zekeringkast in de badkamer en in de kasten zelf. Springt er een, vervang hem door een van dezelfde waarde, nooit zwaarder. Springt hij opnieuw, laat hem dan uit.
 5. **Bijna alles herstelt zich na een herstart.** Stekker 10 seconden uit en weer in. Wat je per kast doet, staat in de tabel hieronder.
@@ -206,7 +206,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 
 Zo heeft elke draad, van de kelder tot aan de lamp, zijn eigen zekering die past bij zijn dikte. De tekening van dit alles staat hieronder, bij de foto van de verdeelkast in “Brandveiligheid”. Daarna volgen de details: de PowerPixels, de bediening, de systemen en de elektronica.
 
-Wil je later een deel vereenvoudigen, bv. een kamer terug met gewone 230V-lampen en schakelaars, dan kan dat per kamer. De controller blijft dan alleen meten en de verwarming vragen.
+**Alle verlichting in de SCHuur werkt op zeer lage veiligheidsspanning (ZLVS).** Boven is er geen 230 V, behalve de leidingen naar de stopcontacten. De enige lampen op 230 V zijn de staande lampen in de slimme Eve-stopcontacten. Lichtkringen terug naar 230 V brengen is dus niet de bedoeling. Wil je later een kamer vereenvoudigen, dan doe je dat op dezelfde laagspanning: gewone schakelaars over OUT en GND van de PowerPixels (zie “Licht zonder domotica”). De controller blijft dan alleen meten en de verwarming vragen.
 
 ## Brandveiligheid: zo heb ik het risico klein gemaakt
 
@@ -218,7 +218,7 @@ Ik weet dat je bang bent voor brand. Dat neem ik ernstig. Ik heb 36 jaar bij Hon
 | **Alles gemonteerd op een Trespa-plaat** | Een harde, brandvertragende plaat in plaats van hout of karton. De printjes, drivers en klemmen zitten erop vast. |
 | **Een zekering per lichtkring, en voor de controllers** | Autozekeringen, zoals in elke wagen, berekend op 1,25 à 1,5 keer de stroom van die kring (minstens 2 A). Bij een kortsluiting of een te zware lamp springt de zekering lang voor een draad warm kan worden. |
 | **Lage spanning, beperkte stroom per kring** | Elke lichtkring trekt maar enkele ampère. Er is geen enkele plaats waar alle stroom samen door één dun draadje loopt. |
-| **Geen 230 V in de kamers** | De 230 V blijft in de kelder, in drie metalen voedingskastjes, achter één hoofdschakelaar in de zekeringkast aan de keldertrap. |
+| **Geen 230 V aan de verlichting** | Boven is er alleen 230 V aan de stopcontacten. De 230 V voor de verlichting blijft in de kelder, in drie metalen voedingskastjes, achter één hoofdschakelaar in de zekeringkast aan de keldertrap. |
 | **Elke draad gelabeld en nagemeten** | Voor het opstarten meet ik elke kring op kortsluiting, ook tegen de aluminium plaat. Na een uur branden voel ik of er iets warm wordt en trek ik de klemmen na. |
 
 Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervangen. Springt er een, vervang ze dan door een van **dezelfde waarde**, nooit zwaarder. Springt ze opnieuw, laat ze dan uit en zoek de oorzaak.
