@@ -80,6 +80,12 @@ Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor traininge
 
 *Hetzelfde kantoor in volle drukte: telefoons, typemachines en stapels papier, lang voor de e-mail.*
 
+Ons atelier in Aalst was vanaf toen beter uitgerust.
+
+![Een training in het atelier in Aalst, 1996](fotos/verhaal/1996_atelier_aalst.jpg)
+
+*Een training in het vernieuwde atelier in Aalst, in 1996: een ontmantelde moto op een hefbrug, met gereedschapswanden erachter.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
