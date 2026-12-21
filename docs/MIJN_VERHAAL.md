@@ -54,6 +54,10 @@ Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor traininge
 
 *Mijn eerste atelier bij Honda in Aalst, in 1980: een werkbank met gereedschap, een motorblok op een bok, en rechts de rode testapparatuur.*
 
+![Onze tweede trainingswerkplaats in Aalst](fotos/verhaal/aalst_tweede_werkplaats_cbr1000f.jpg)
+
+*Onze tweede trainingswerkplaats in Aalst, tijdens een training over de CBR1000F.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
