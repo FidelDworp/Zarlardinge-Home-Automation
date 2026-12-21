@@ -188,6 +188,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 - **Veel veiliger voor gasten en kinderen.** Aan een lamp, een schakelaar of een draad in de B&B staat nergens 230 V.
 - **Ledlampen werken van nature op gelijkstroom.** Een 230V-ledlamp heeft een ingebouwde voeding. Daarin gaat energie verloren als warmte, en meestal maakt ze de lamp ook moeilijk of niet dimbaar. Hier zit die voeding centraal in de kelder in plaats van in elke lamp. Zo zijn alle leds makkelijk en zuinig te dimmen.
 - **Dimmen en schakelen is eenvoudig, en veel goedkoper** met een PowerPixel. Er komt geen duur gekeurd 230V-relais of -dimmer per lamp aan te pas.
+- **Licht, ook bij een stroompanne.** Ledlampen op laagspanning verbruiken weinig. Komt er ooit een periode met blackouts, dan kunnen we de verlichting eenvoudig en lang uit een thuisbatterij voeden, zonder omvormer naar 230 V.
 
 **Waar je op moet letten**
 
