@@ -68,6 +68,10 @@ Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor traininge
 
 *Onze tweede trainingswerkplaats in Aalst, tijdens een training over de CBR1000F.*
 
+![Ons landscape-kantoor in Aalst, 1987](fotos/verhaal/1987_landscape_office_aalst.jpg)
+
+*Ons "landscape"-kantoor in Aalst, nu naast de fabriek, in 1987: één grote open ruimte vol bureaus.*
+
 ![1979: introductie van de Crypton-diagnoseoscilloscoop bij Honda](fotos/verhaal/1979_crypton_oscilloscoop.jpg)
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
