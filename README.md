@@ -11,6 +11,7 @@ Dit is de **overkoepelende repo**: hier begint wie het geheel wil begrijpen. Elk
 | Ik wil… | Lees |
 |---|---|
 | **Maarten: alles in één document** (toestellen, licht zonder domotica, brandveiligheid, eerste hulp) | [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) (Claude Doc, work in progress), kopie in de repo: [`docs/UITLEG_VOOR_MAARTEN.md`](docs/UITLEG_VOOR_MAARTEN.md) |
+| **Maarten: mijn eigen ontwerpen** (printen, shields, sensorboxen, geschiedenis) | [`docs/MIJN_ONTWERPEN.md`](docs/MIJN_ONTWERPEN.md) |
 | **Maarten: zelf leren en experimenteren** | [Leertraject](https://github.com/FidelDworp/ESP32C6_Experiments/blob/main/docs/LEERTRAJECT_MAARTEN.md) in ESP32C6_Experiments |
 | Het geheel begrijpen in 10 minuten | [`docs/ARCHITECTUUR.md`](docs/ARCHITECTUUR.md) |
 | Netwerken thuis, Sjalay en Ysermonde: adressen, DHCP of vast IP, een eigen router voor de woning, problemen oplossen (voor Maarten) | [`docs/NETWERK_VOOR_BEGINNERS.md`](docs/NETWERK_VOOR_BEGINNERS.md) (ook als [PDF](docs/Netwerkbeheer_voor_beginners.pdf)) |
