@@ -18,6 +18,12 @@ Mijn andere hobby in mijn collegeperiode, naast de elektronica, waren brommers. 
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
 
+Nakajima-san was mijn eerste general manager.
+
+![Bij HELO in december 1980](fotos/verhaal/helo_1980_nakajima.jpg)
+
+*Een feestelijke bijeenkomst bij HELO in Aalst, 23 december 1980, met mijn Japanse collega's.*
+
 Daar bouwde ik mijn kennis van elektronica verder uit. Ik gebruikte ze voor trainingen en demonstraties van de elektronica in Honda-producten. Ik werkte er 36 jaar in de automotive engineering. Bij een reorganisatie werd ik onverwacht ontslagen, en die tijd gebruikte ik om met de domotica te beginnen (zie "Waarom ik dit systeem bouw" in het [SCHuur-doc](UITLEG_VOOR_MAARTEN.md)).
 
 Mijn eerste atelier bij Honda was in Aalst. Het was heel beperkt. Voor trainingen met Europese trainers moest ik uitwijken naar de ruimtes van Honda Benelux, dat de eerste fabriek van Honda buiten Japan bouwde.
