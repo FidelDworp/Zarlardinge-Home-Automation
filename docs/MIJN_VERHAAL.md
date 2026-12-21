@@ -16,6 +16,8 @@ Bij Honda bouwde ik die kennis verder uit. Ik gebruikte ze voor trainingen en de
 
 *1979: ik in actie bij de introductie van de Crypton-diagnoseoscilloscoop, op een Honda-stand met een moto vooraan.*
 
+Er bestond al een gelijkaardig toestel voor auto's, maar dat was niet bruikbaar voor motorfietsen: die gebruiken zowel positieve als negatieve bougiekabels. Ik vond een manier om het toestel daarvoor aan te passen. Er werden er een driehonderdtal geleverd aan het Europese Honda-netwerk.
+
 ## Mackx bvba en TecMate
 
 Daarna richtte ik **Mackx bvba** op. Ik maakte toestellen voor diagnose en installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
