@@ -224,6 +224,12 @@ Ik weet dat je bang bent voor brand. Dat neem ik ernstig. Ik heb 36 jaar bij Hon
 
 Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervangen. Springt er een, vervang ze dan door een van **dezelfde waarde**, nooit zwaarder. Springt ze opnieuw, laat ze dan uit en zoek de oorzaak.
 
+**Zo ziet dat eruit in de praktijk.** Hieronder de montageplaat van de B&B-kast, voor ze in haar aluminium kast ging. Meer foto’s van de kasten, open en op hun plaats, staan bij elk systeem verderop: de B&B-kast op tafel met haar geplooide aluminium plaat (bij de B&B), en de kast van de Wasplaats en ACCESS in de houten wand.
+
+![Trespa-montageplaat van de B&B-kast](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_trespa_2026-11-29.jpg)
+
+*De witte Trespa-plaat van de B&B-kast, nog op tafel. Links de klemmen met zekeringen voor 5, 12 en 24 V, daarna de controllers van ACCESS3 en de B&B (onder de blauwe kapjes) en de PowerPixels. Daarboven de bedradingstekening. Niets zit op hout: alles op Trespa, en die plaat gaat in een aluminium kast.*
+
 ![3 voedingskasten in de SCH kelder](fotos/album/3_voedingskasten_in_de_sch_kelder.jpg)
 
 *De drie voedingskasten in de kelder van de SCHuur. Op de deur staat wat erin gaat en eruit komt: 230 V (16 A) in, en 5 V (70 A), 12 V (13 A) en 24 V (6,5 A) gelijkstroom uit.*
