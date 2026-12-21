@@ -140,6 +140,12 @@ Een hoogtepunt in mijn carrière was de training over de **Honda NR750** in 1991
 
 Later werkte ik in Gent. Daar tekende ik op mijn Mac de job-aid-schema's van alle systemen, voor de trainingen.
 
+Zelfs na onze verhuis naar Gent bleven we nog een tijd verbonden met Aalst.
+
+![Mijn visitekaartje als Training Development Manager](fotos/verhaal/visitekaartje_training_development_manager.jpg)
+
+*Mijn visitekaartje als Training Development Manager bij Honda Motor Europe, met het kantoor in Aalst en het trainingscentrum in Gent (telefoon en e-mail vervaagd).*
+
 ![Op mijn Mac in Gent, aan de job-aid-schema's](fotos/verhaal/gent_mac_jobaid_schemas.jpg)
 
 *Mijn eerste bureau in het trainingscentrum in Gent (HME-TC): op mijn Mac aan het tekenen, met de afgedrukte schema's over het hele bureau.*
