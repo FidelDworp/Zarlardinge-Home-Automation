@@ -14,6 +14,8 @@ Mijn andere hobby in mijn collegeperiode, naast de elektronica, waren brommers. 
 
 *1971, thuis in de tuin, met twee brommers: links een Flandria 50, rechts een racebrommer met nummer 8 en Honda-stickers.*
 
+Toen ik 18 werd, kocht ik mijn eerste zware motorfiets: een Triumph Thunderbird van 650 cc.
+
 ## Honda
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
