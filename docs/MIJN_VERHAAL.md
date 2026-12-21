@@ -78,6 +78,12 @@ Ik gaf vele jaren training. De nadruk lag op het zwakste punt van de Honda-techn
 
 *Een stuk bibliotheek met mijn cursussen, bij een Honda-dealer, toen alles nog op papier gebeurde. Onderaan de mappen per jaar (1991 tot 1997), bovenaan de boeken van 1998 tot 2001. Foto uit 2002.*
 
+Een hoogtepunt in mijn carrière was de training over de **Honda NR750** in 1991: de moto met de ovale zuigers, toen een van de meest geavanceerde motorfietsen ter wereld.
+
+![1991: de training over de Honda NR750](fotos/verhaal/1991_nr750_training.jpg)
+
+*1991: de groep van de NR750-training, samen rond de rode NR750.*
+
 Later werkte ik in Gent. Daar tekende ik op mijn Mac de job-aid-schema's van alle systemen, voor de trainingen.
 
 ![Op mijn Mac in Gent, aan de job-aid-schema's](fotos/verhaal/gent_mac_jobaid_schemas.jpg)
