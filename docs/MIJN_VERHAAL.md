@@ -28,6 +28,12 @@ Ik gaf vele jaren training. De nadruk lag op het zwakste punt van de Honda-techn
 
 *Een stuk bibliotheek met mijn cursussen, bij een Honda-dealer, toen alles nog op papier gebeurde. Onderaan de mappen per jaar (1991 tot 1997), bovenaan de boeken van 1998 tot 2001. Foto uit 2002.*
 
+Ik bracht Honda ook in de wereld van de e-learning, eerst op cd's (van 1997 tot 2009). Dat kon door mijn eigen ervaring: met mijn firma **MackX Multimedia bvba** maakte ik al jaren commerciële programma's voor bedrijven. Ik gebruikte daarvoor de **Apple Media Tool**, software die in België ontwikkeld werd en de wereldstandaard werd voor multimedia.
+
+![Een Honda-cursus op cd bij een dealer](fotos/verhaal/honda_elearning_cd.jpg)
+
+*Een van mijn Honda-cursussen op cd, op de computer van een dealer, tussen de moto's in de showroom.*
+
 ## Mackx bvba en TecMate
 
 Daarna richtte ik **Mackx bvba** op. Ik maakte toestellen voor diagnose en installeerde scheepselektronica. Samen met mij werd **TecMate** opgericht, dat al mijn toestellen voor diagnose en service verkocht. Intussen is er ook een [TecMate North America](https://tecmate.com).
