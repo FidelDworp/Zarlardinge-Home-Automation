@@ -42,6 +42,10 @@ Mijn eerste bedrijfsmoto bij Honda, in 1979, was een **CBX**, de zescilinder.
 
 Ik reed ook regelmatig met collega's rond op onze moto's.
 
+![1983: op motortrip met Japanse collega's](fotos/verhaal/1983_moto_trip_collegas.jpg)
+
+*1983, op motortrip met collega's, onder wie Keijiro ("Steve") Koinuma en Shinichi Oda. De namen staan op de foto.*
+
 Nakajima-san was mijn eerste general manager.
 
 ![Bij HELO in december 1980](fotos/verhaal/helo_1980_nakajima.jpg)
