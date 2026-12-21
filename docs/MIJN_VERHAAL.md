@@ -26,6 +26,10 @@ Toen ik 18 werd, had ik mijn eerste zware motorfiets: een Triumph Thunderbird va
 
 Mijn Triumph, een Thunderbird uit 1952, staat vandaag in het motormuseum van Beaulieu, in Engeland.
 
+![Mijn Triumph Thunderbird uit 1952](fotos/verhaal/triumph_thunderbird_1952_beaulieu.jpg)
+
+*Mijn Triumph Thunderbird uit 1952, volledig in originele staat. Uit een tijdschriftartikel, nummerplaat vervaagd.*
+
 ## Honda
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
