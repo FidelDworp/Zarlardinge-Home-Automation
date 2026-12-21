@@ -42,6 +42,12 @@ Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), bov
 
 *De fabriek in actie: brommers op de montageband, de voorste met een ruiker bloemen op het stuur.*
 
+Onder HELO werden de brommertjes klaargemaakt om naar de hele wereld verscheept te worden.
+
+![Eindcontrole van de brommertjes in de fabriek in Aalst](fotos/verhaal/fabriek_aalst_camino_eindcontrole.jpg)
+
+*De eindcontrole in de fabriek: elk brommertje draait even op de rollenbank, voor het naar de wereld vertrekt. Op de achtergrond staan de klaargemaakte Camino's.*
+
 Mijn eerste bedrijfsmoto bij Honda, in 1979, was een **CBX**, de zescilinder.
 
 ![Een Honda CBX met zes cilinders](fotos/verhaal/cbx_voorbeeld.jpg)
