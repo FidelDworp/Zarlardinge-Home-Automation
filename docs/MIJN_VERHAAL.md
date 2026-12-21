@@ -36,6 +36,10 @@ Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), bov
 
 Mijn eerste bedrijfsmoto bij Honda, in 1979, was een **CBX**, de zescilinder.
 
+![Een Honda CBX met zes cilinders](fotos/verhaal/cbx_voorbeeld.jpg)
+
+*Zo zag ze eruit: een Honda CBX met zijn zes cilinders (voorbeeldfoto, niet mijn eigen moto).*
+
 Nakajima-san was mijn eerste general manager.
 
 ![Bij HELO in december 1980](fotos/verhaal/helo_1980_nakajima.jpg)
