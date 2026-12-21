@@ -54,7 +54,13 @@ Voor mijn job ging ik heel dikwijls op reis naar Japan: volgens mijn verzamelde 
 
 ![Sleutelen in Japan met collega's uit andere werelddelen](fotos/verhaal/japan_sleutelen_turbo.jpg)
 
-*In een Honda-werkplaats in Japan, aan het sleutelen met collega's uit andere werelddelen. Vooraan een moto met turbo, waarschijnlijk een CX Turbo.*
+*In een Honda-werkplaats in Japan, aan het sleutelen met collega's uit andere werelddelen. Vooraan de CX500TC, de CX500 Turbo.*
+
+Ik had een heel nauwe band met de ingenieurs van de afdeling R&D, die me alle geheimen onthulden.
+
+![De CX500TC-training in Japan](fotos/verhaal/japan_cx500tc_training.jpg)
+
+*De training over de CX500TC (turbo!) in Japan, met veel topmensen rond de tafel.*
 
 ## MackX en TecMate
 
