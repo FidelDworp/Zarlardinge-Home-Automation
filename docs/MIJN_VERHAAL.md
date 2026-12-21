@@ -30,6 +30,8 @@ Mijn Triumph, een Thunderbird uit 1952, staat vandaag in het motormuseum van Bea
 
 Ik begon op 1 april 1979 in Aalst, bij HELO (Honda European Liaison Office), boven de fabriek.
 
+Mijn eerste bedrijfsmoto bij Honda, in 1979, was een **CBX**, de zescilinder.
+
 Nakajima-san was mijn eerste general manager.
 
 ![Bij HELO in december 1980](fotos/verhaal/helo_1980_nakajima.jpg)
