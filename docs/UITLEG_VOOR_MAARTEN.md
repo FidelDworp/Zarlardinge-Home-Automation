@@ -109,7 +109,7 @@ Waarom ik zo vasthoudend ben? Ik ben nu 70 en ik voel dat mijn geheugen wat acht
 
 ## In het kort
 
-![Elektrische leidingen op het dak van de schuur](fotos/dak_leidingen.jpg)
+*Image: Elektrische leidingen op het dak van de schuur*
 
 *De leidingen op het dak van de schuur: waar de controllers, de bewegingsmelders en de ledlampen van het buitenlicht zitten (zones N, E, W), en welke kabels erheen lopen. Blauw is laagspanning (5, 12 of 24 V), rood 230 V en paars 400 V. Ook de zonnepanelen en de zonnecollector staan erop.*
 
@@ -143,7 +143,7 @@ In het Claude Doc zijn de rijen van de oude Photons roze en die van de nieuwe ES
 
 De namen van de oude Photons volgen een vaste regel: **S-** staat voor een **systeem** (zoals S-HVAC, S-ECO-boiler en S-OUTSIDE), **R-** voor een **room**, een kamer (zoals R2-BADK en R3-INKOM). Bij de nieuwe ESP32-controllers hou ik die regel waarschijnlijk niet aan.
 
-![Mijn Photons in de Particle-app](fotos/particle_app_photons.jpg)
+*Image: Mijn Photons in de Particle-app*
 
 *Zo zie je de oude Photons in de app van Particle: de kamers R2 tot R8, en de systemen S-ECO-boiler, S-HVAC en S-OUTSIDE.*
 
@@ -220,35 +220,35 @@ Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervan
 
 **Zo ziet dat eruit in de praktijk.** Hieronder de montageplaat van de B&B-kast, voor ze in haar aluminium kast ging. Meer foto’s van de kasten, open en op hun plaats, staan bij elk systeem verderop: de B&B-kast op tafel met haar geplooide aluminium plaat (bij de B&B), en de kast van de Wasplaats en ACCESS in de houten wand.
 
-![Trespa-montageplaat van de B&B-kast](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_trespa_2026-11-29.jpg)
+*Image: Trespa-montageplaat van de B&B-kast*
 
 *De witte Trespa-plaat van de B&B-kast, nog op tafel. Links de klemmen met zekeringen voor 5, 12 en 24 V, daarna de controllers van ACCESS3 en de B&B (onder de blauwe kapjes) en de PowerPixels. Daarboven de bedradingstekening. Niets zit op hout: alles op Trespa, en die plaat gaat in een aluminium kast.*
 
-![De open aluminium kast van de B&B met de Trespa-plaat](fotos/bandb_alukast_open.jpg)
+*Image: De open aluminium kast van de B&B met de Trespa-plaat*
 
 *Dezelfde plaat, nu in haar aluminium kast, die open op tafel ligt. Achteraan zie je het geplooide aluminium, onderaan de witte Trespa-plaat waar alles op vastzit. Op het aluminium zitten de autozekeringen in hun houders (geel en rood) en de verdeelstrips voor GND en +V. Elke draad heeft een label. Dicht hangt de kast boven de ingangsdeur van de B&B.*
 
-![3 voedingskasten in de SCH kelder](fotos/album/3_voedingskasten_in_de_sch_kelder.jpg)
+*Image: 3 voedingskasten in de SCH kelder*
 
 *De drie voedingskasten in de kelder van de SCHuur. Op de deur staat wat erin gaat en eruit komt: 230 V (16 A) in, en 5 V (70 A), 12 V (13 A) en 24 V (6,5 A) gelijkstroom uit.*
 
-![Eén van de 3 voedingskasten in de SCH kelder](fotos/album/een_van_de_3_voedingskasten_in_de_sch_kelder.jpg)
+*Image: Eén van de 3 voedingskasten in de SCH kelder*
 
 *Eén voedingskast open: de voeding (rechts) en twee verdeelstrips, in een metalen kast.*
 
-![Verdeelkast met fuses in de badkamer W wand](fotos/album/verdeelkast_met_fuses_in_de_badkamer_w_wand.jpg)
+*Image: Verdeelkast met fuses in de badkamer W wand*
 
 *De verdeelkast in de westwand van de badkamer. Hier komen de dikke leidingen uit de kelder toe, en krijgt elke kring zijn eigen zekering.*
 
-![Voeding en verdeling van de laagspanning (ZLVS)](fotos/zlvs_voeding_verdeling.jpg)
+*Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
 *De laagspanning van de SCHuur in één tekening. Links de drie voedingen in de kelder (24, 12 en 5 V), in het midden de verdeelkast hierboven (in de westwand van de badkamer, aan de kant van de slaapkamer), rechts twee Power Boxen. Bij de dikke kabels zijn telkens meerdere aders samen op één klem gezet, zoals je op de foto ziet. Rood is plus, zwart is min (GND). De stippellijntjes zijn de zekeringen.*
 
-![Voorbereiding bedrading op muur](fotos/album/voorbereiding_bedrading_op_muur.jpg)
+*Image: Voorbereiding bedrading op muur*
 
 *De bedrading op de muur, in voorbereiding.*
 
-![De bedradingskast in voorbereiding](fotos/album/de_bedradingskast_in_voorbereiding.jpg)
+*Image: De bedradingskast in voorbereiding*
 
 *Een bedradingskast in voorbereiding.*
 
@@ -269,13 +269,13 @@ Op een PowerPixel zit hetzelfde chipje, maar elke uitgang stuurt een eigen MOSFE
 
 **Hoeveel stroom per kanaal?** De MOSFET is een **NCE30H12K**. Volgens de fabrikant kan hij tot 30 V en 120 A aan, en als hij aan staat heeft hij maar ongeveer 3 milliohm weerstand. Bij 4 A wordt hij dus amper warm: 4 × 4 × 0,003 = ongeveer 0,05 W. De grens ligt dus niet bij de MOSFET, maar bij het **koper op de print**. Op de PowerPiXel-TRIO v4.0 is de smalste baan van een kanaal, die van de MOSFET naar de OUT-klem, ongeveer **2 mm** breed. De baan naar GND is ongeveer 3 mm breed. Het koper is de standaarddikte van JLCPCB: 35 µm (1 oz). Volgens de gangbare rekenregel voor prints (IPC-2221) kan zo’n baan van 2 mm ongeveer **4 A** dragen als ze 10 °C warmer mag worden, en ongeveer 5 A bij 20 °C. Ik reken dus op **4 A per kanaal**. Daarom zit er op elke lichtkring een zekering op maat.
 
-![De print van de PowerPiXel-TRIO v4.0](fotos/powerpixel_trio_print.jpg)
+*Image: De print van de PowerPiXel-TRIO v4.0*
 
 *De print van de PowerPiXel-TRIO v4.0 (EasyEDA). Bovenaan de datadraad (PiXel-line) met het chipje (IC) en de drie optocouplers (OC-R, OC-G, OC-B). Onderaan de drie MOSFET’s (QR, QG, QB), elk met een brede koperbaan naar zijn OUT- en GND-klem. Rood is koper aan de bovenkant, blauw aan de onderkant.*
 
 **Meer stroom: kanalen parallel met brugjes.** Heeft een lamp meer stroom nodig, dan soldeer ik **brugjes** tussen de OUT-punten van de kanalen. Dan verdeelt de stroom zich over twee of drie MOSFET’s en koperbanen: met twee kanalen ongeveer **8 A**, met alle drie ongeveer **12 A**. Het brugje, de draad naar de lamp en de GND-draad moeten dan wel de hele stroom aankunnen, en de zekering past zich daaraan aan. In de B&B blijft alles ruim binnen de grens: de badkamer trekt 4 A, verdeeld over drie kanalen, dus ongeveer 1,3 A per kanaal.
 
-![De brugjes op de PowerPixels van de B&B](fotos/powerpixel_brugjes_bandb.jpg)
+*Image: De brugjes op de PowerPixels van de B&B*
 
 *De PowerPixels van de B&B van dichtbij. De witte draadjes zijn de brugjes: ze verbinden de OUT-punten van de drie kanalen, zodat de drie MOSFET’s (de zwarte blokjes met een metalen lip) samen één lamp schakelen. De kleinere zwarte chipjes eronder zijn de optocouplers.*
 
@@ -300,7 +300,7 @@ De voordelen:
 
 **Het schema, van links naar rechts.** Zo loopt het signaal door de PowerPixel:
 
-![Het schema van de PowerPiXel-TRIO](fotos/powerpixel_trio_schema.png)
+*Image: Het schema van de PowerPiXel-TRIO*
 
 *Het schema van de PowerPiXel-TRIO (rev 5.0, december 2020, getekend in EasyEDA).*
 
@@ -325,23 +325,23 @@ De lamp hangt zo:
 - De PowerPixel zit aan de **min-kant**. Als de controller “aan” zegt, verbindt hij **OUT met GND** en brandt de lamp.
 - Een klein ledje op de print toont of het kanaal aan staat.
 
-![PowerPixel_4.0 geleverd uit China](fotos/album/powerpixel_4_0_geleverd_uit_china.jpg)
+*Image: PowerPixel\_4.0 geleverd uit China*
 
 *PowerPixel 4.0, zoals ze uit China geleverd worden.*
 
-![WS2811S = Addresseerbare pixel IC voor PowerPiXel](fotos/album/ws2811s_addresseerbare_pixel_ic_voor_powerpixel.jpg)
+*Image: WS2811S = Addresseerbare pixel IC voor PowerPiXel*
 
 *Het hart van elke PowerPixel: een WS2811S, hetzelfde chipje als in een adresseerbare ledstrip. Daarom denkt de controller dat hij gewoon een ledje aanstuurt.*
 
-![Eerste PowerpiXel-TRIO experiment](fotos/album/eerste_powerpixel_trio_experiment.jpg)
+*Image: Eerste PowerpiXel-TRIO experiment*
 
 *Zo begon het: mijn eerste proef met een PowerPixel met drie kanalen (TRIO).*
 
-![FadePiXel & PowerPiXel QUATTRO experiment](fotos/album/fadepixel_powerpixel_quattro_experiment.jpg)
+*Image: FadePiXel & PowerPiXel QUATTRO experiment*
 
 *Proeven met de FadePiXel en de PowerPiXel QUATTRO, met vier kanalen.*
 
-![Eerste generatie PowerPiXel met zware MosFETs](fotos/album/eerste_generatie_powerpixel_met_zware_mosfets.jpg)
+*Image: Eerste generatie PowerPiXel met zware MosFETs*
 
 *De eerste generatie PowerPixels, met zware MOSFETs als schakelaar.*
 
@@ -353,15 +353,15 @@ De PowerQuad heeft dezelfde uitgangen als een PowerPixel, maar **vier kanalen** 
 
 **Eigenlijk een module met vier relais, maar dan elektronisch.** Je kent misschien de blauwe modules met vier relais, die met een klein signaal van een controller vier gewone schakelaars bedienen. De PowerQuad doet hetzelfde, maar met MOSFET’s in plaats van relais: met een heel klein stuurstroompje legt hij om het even welke stroomvoerende draad aan de massa. Er klikt niets, er slijt niets, en je kunt ook dimmen. Eén verschil moet je wel kennen: een relais kan ook 230 V wisselstroom schakelen, de PowerQuad alleen **gelijkstroom tot 30 V**, aan de min-kant van de lamp.
 
-![Een module met 8 relais en een module met 2 relais](fotos/relaismodules_8_en_2.jpg)
+*Image: Een module met 8 relais en een module met 2 relais*
 
 *Twee klassieke relaismodules: links met 8 relais, rechts met 2. De controller stuurt ze via de pinnen IN1, IN2 enzovoort. De goede relaismodules, zoals de grote hier, gebruiken per kanaal dezelfde optocouplers (PC817, de kleine zwarte chipjes) als mijn PowerPixels en de PowerQuad. Het verschil zit in de schakelaar zelf: hier een relais dat klikt, op de PowerQuad een MOSFET.*
 
-![De PowerQuad v1.0](fotos/album/de_powerquad_v1_0.jpg)
+*Image: De PowerQuad v1.0*
 
 *De PowerQuad v1.0: vier geschakelde uitgangen op één print (OUT-1 tot OUT-4, elk met zijn GND).*
 
-![Het schema van de PowerQuad](fotos/powerquad_schema.png)
+*Image: Het schema van de PowerQuad*
 
 *Het schema van de PowerQuad (rev 1.0, december 2020, EasyEDA).*
 
@@ -378,7 +378,7 @@ Zo werkt hij:
 
 **Aan een ESP32: VCC op 3,3 V.** Het schema rekent met 5 V op VCC, zoals bij de Photon. Een pin van de ESP32 verdraagt geen 5 V, dus aan een ESP32 zet je **3,3 V op VCC**. Er loopt dan ongeveer 9 mA door het lichtje van de optocoupler, en dat is genoeg: op 3,3 V werken de optocouplers en de MOSFET’s perfect, dat heb ik getest.
 
-![De print van de PowerQuad v1.0](fotos/powerquad_print.jpg)
+*Image: De print van de PowerQuad v1.0*
 
 *De print van de PowerQuad v1.0. Bovenaan de RJ45 voor de vier PWM-signalen, in het midden de vier optocouplers (OC-1 tot OC-4), onderaan de vier MOSFET’s (Q1 tot Q4) met hun brede koperbanen naar OUT en GND.*
 
@@ -405,11 +405,11 @@ Nu hebben alleen de drie B&B-lampen met een schakelaar zo’n uitweg. **Dat wil 
 
 **Welk schakelaartje:** een **miniatuur-tuimelschakelaar** (toggle), zoals hieronder. Die kan ongeveer 5 A bij 28 V gelijkstroom aan, ruim genoeg voor een lichtkring. Elk schakelaartje komt in een gat van ongeveer 6 mm, en ik zet er 8 naast elkaar in een aluminium strip, met een label per lichtkring. Ik heb er een reeks van in voorraad.
 
-![Miniatuur-tuimelschakelaar met schroefdraad om in een plaat te monteren](fotos/toggle_mcmaster.png)
+*Image: Miniatuur-tuimelschakelaar met schroefdraad om in een plaat te monteren*
 
 *Een miniatuur-tuimelschakelaar zoals bij [McMaster-Carr](https://mcmaster.com/products/miniature-toggle-switches). Met de schroefdraad en de moer zet je hem vast in een geboorde alu-strip.*
 
-![Miniatuur-tuimelschakelaar van E-Switch met moeren en sluitringen](fotos/toggle_eswitch.png)
+*Image: Miniatuur-tuimelschakelaar van E-Switch met moeren en sluitringen*
 
 *Een gelijkaardig type van [E-Switch](https://e-switch.com/product-catalog/power-rated), met de moeren en sluitringen voor de montage.*
 
@@ -467,7 +467,7 @@ Je hoort vaak: “koop een Raspberry Pi 5 en installeer Home Assistant”. Dat i
 
 Elk toestel heeft een eigen webpagina. Je hebt geen app nodig: een browser op je gsm, MacBook of Chromebook volstaat. Thuis werken alle links hieronder meteen. Van buitenaf gaat het via Tailscale (zie Bediening), en de Portal vraagt dan een login.
 
-![Schema van de SCHuur: jij, de Raspberry Pi en het Dashboard, en daaronder alle controllers, elk apart bereikbaar](fotos/schuur_schema.png)
+*Image: Schema van de SCHuur: jij, de Raspberry Pi en het Dashboard, en daaronder alle controllers, elk apart bereikbaar*
 
 *Alles vormt één geheel: de Raspberry Pi en het Dashboard lezen alle controllers uit (grijze lijnen). Maar elke controller heeft ook zijn eigen pagina, die je rechtstreeks opent (blauwe stippellijn). Valt de RPi of het Dashboard uit, dan werkt alles eronder gewoon verder.*
 
@@ -523,63 +523,63 @@ De HVAC-controller is de **uitvoerder** van de verwarming. Hij vraagt elke 10 se
 
 **Stand:** testopstelling op een bord in mijn slaapkamer. De **echte verwarming wordt nog gestuurd door de oude Photon S-HVAC**. Pas als de nieuwe controller weken zonder fouten draait, neemt hij het over.
 
-![Beide huidige kastjes voor S-HVAC met Photon](fotos/album/beide_huidige_kastjes_voor_s_hvac_met_photon.jpg)
+*Image: Beide huidige kastjes voor S-HVAC met Photon*
 
 *De twee huidige kastjes van S-HVAC in de kelder, nog met de Photon: links de relaiskast, rechts de controller.*
 
-![HVAC testopstelling (opvolger voor in kelder)](fotos/album/hvac_testopstelling_opvolger_voor_in_kelder.jpg)
+*Image: HVAC testopstelling (opvolger voor in kelder)*
 
 *De HVAC-testopstelling op het Zarlar shield met de ESP32-C6. Die komt later in de plaats van de Photon in de kelder.*
 
-![AnaBoX zoals voor 0-10V ventilatieunit](fotos/album/anabox_zoals_voor_0_10v_ventilatieunit.jpg)
+*Image: AnaBoX zoals voor 0-10V ventilatieunit*
 
 *Het schema van de AnaBoX v2.0: die maakt van het PWM-signaal van de controller 0 tot 10 V voor de ventilatie-unit.*
 
-![Demo bordje voor maarten voor de ventilatie 0-10V DC regeling](fotos/album/demo_bordje_voor_maarten_voor_de_ventilatie_0_10v_dc_regeling.jpg)
+*Image: Demo bordje voor maarten voor de ventilatie 0-10V DC regeling*
 
 *Een demobordje voor jou, Maarten: een ESP32 met een AnaBoX om de 0-10 V-regeling van de ventilatie te leren kennen.*
 
-![S-HVAC relaismodule kast in kelder SCHuur](fotos/album/s_hvac_relaismodule_kast_in_kelder_schuur.jpg)
+*Image: S-HVAC relaismodule kast in kelder SCHuur*
 
 *Van dichtbij: de relaiskast van S-HVAC in de kelder van de SCHuur.*
 
-![S-HVAC Photon controller kastje in de kelder](fotos/album/s_hvac_photon_controller_kastje_in_de_kelder.jpg)
+*Image: S-HVAC Photon controller kastje in de kelder*
 
 *Het kastje met de Photon van S-HVAC, ook in de kelder.*
 
-![S-HVAC Photon Thermostaat en Ventilatieaansluitingen](fotos/album/s_hvac_photon_thermostaat_en_ventilatieaansluitingen.jpg)
+*Image: S-HVAC Photon Thermostaat en Ventilatieaansluitingen*
 
 *De aansluitingen voor de thermostaten en de ventilatie op S-HVAC.*
 
-![IO-eXboX assembled (2017)](fotos/album/io_exbox_assembled_2017.jpg)
+*Image: IO-eXboX assembled (2017)*
 
 *De IO-eXboX (2017): een print met extra in- en uitgangen.*
 
-![IO-eXboX IO expander gebruikt in S-HVAC](fotos/album/io_exbox_io_expander_gebruikt_in_s_hvac.jpg)
+*Image: IO-eXboX IO expander gebruikt in S-HVAC*
 
 *De IO-eXboX in S-HVAC. Zo krijgt de Photon genoeg uitgangen voor alle kringen en pompen.*
 
-![Bedradingsschema HVAC](fotos/bedrading_hvac.jpg)
+*Image: Bedradingsschema HVAC*
 
 *Het bedradingsschema van de HVAC in de Photon-tijd. Bovenaan de kelder: de thermostaten en CO2-sensoren van de kamers, de IO-eXboX met zijn MCP23017 (I2C-adres 0x20) en de relais van de verwarmingskringen en pompen. Daaronder de DS18B20-temperatuursensoren op de T-Bus (boilers, ventilatie, voedingen) en de controller in de living met zijn PowerPixels. Onderaan de controller van de ECO-boiler. Rechts de lijst van alle 16 in- en uitgangen van de IO-eXboX.*
 
-![HVAC-regelaar in de kelder, vereenvoudigd](fotos/hvac_regelaar_kelder.jpg)
+*Image: HVAC-regelaar in de kelder, vereenvoudigd*
 
 *Een eenvoudigere tekening van dezelfde HVAC in de kelder. Links de kabels van de thermostaten en temperatuursensoren, in het midden de IO-expander (MCP23017 op de I2C-bus) en de controller op zijn PhotoniX shield, rechts het relaisbord. Rechtsonder staat in gewone woorden wat elk deel doet.*
 
-![Relaisbord van de HVAC](fotos/hvac_relaisbord.jpg)
+*Image: Relaisbord van de HVAC*
 
 *Een detail: de IO-expander (box 2) en het relaisbord (box 1) in de kelder. Elk relais schakelt een kring of een pomp: de 8-relaismodule voor de verwarming, de 4-relaismodule voor de ventilatiekleppen en de pompen van de ECO-boiler. De 230 V komt binnen via een stekker.*
 
-![Bégétube Ventilatieunit control module aansluitingen in kelder](fotos/album/begetube_ventilatieunit_control_module_aansluitingen_in_kelder.jpg)
+*Image: Bégétube Ventilatieunit control module aansluitingen in kelder*
 
 *De aansluitingen op de stuurmodule van de Bégétube-ventilatie in de kelder. Hier komt de 0-10 V van de AnaBoX toe.*
 
-![Eerste AnaBoX PCB (2017)](fotos/album/eerste_anabox_pcb_2017.jpg)
+*Image: Eerste AnaBoX PCB (2017)*
 
 *De eerste print van de AnaBoX (2017).*
 
-![Nieuwe HVAC kastjes met Zarlar shield](fotos/album/nieuwe_hvac_kastjes_met_zarlar_shield.jpg)
+*Image: Nieuwe HVAC kastjes met Zarlar shield*
 
 *De nieuwe HVAC-kastjes met het Zarlar shield. Die komen in de plaats van de Photon-kastjes hierboven.*
 
@@ -594,27 +594,27 @@ Een boiler van 490 liter krijgt warmte van de zonnecollector op het dak en van d
 
 **Stand:** draait echt, sinds begin 2026.
 
-![40A SSR module voor ECO boiler bediening (R-INKOM)](fotos/album/40a_ssr_module_voor_eco_boiler_bediening_r_inkom.jpg)
+*Image: 40A SSR module voor ECO boiler bediening (R-INKOM)*
 
 *De 40 A SSR (halfgeleiderrelais) die de ECO-boiler schakelt. Hij hangt bij R-INKOM.*
 
-![Eerste ECO-boiler controller (OEG)](fotos/album/eerste_eco_boiler_controller_oeg.jpg)
+*Image: Eerste ECO-boiler controller (OEG)*
 
 *Mijn eerste controller voor de ECO-boiler.*
 
-![PT1000 sensor TC opamp test (2015)](fotos/album/pt1000_sensor_tc_opamp_test_2015.jpg)
+*Image: PT1000 sensor TC opamp test (2015)*
 
 *Een PT1000 is een temperatuursensor die hoge temperaturen aankan. Hier een eerste proef met zo’n sensor en een versterker (2015).*
 
-![MAX31865 omzetter voor PT1000 sensor (S-ECO controller)](fotos/album/max31865_omzetter_voor_pt1000_sensor_s_eco_controller.jpg)
+*Image: MAX31865 omzetter voor PT1000 sensor (S-ECO controller)*
 
 *Vandaag doet dit printje (MAX31865) dat werk: het zet de PT1000 om naar een temperatuur voor de ECO-controller.*
 
-![Schema ECO-boiler en SOLAR-controller](fotos/bedrading_eco_solar.jpg)
+*Image: Schema ECO-boiler en SOLAR-controller*
 
 *Het schema van de Photon-controller bovenop de ECO-boiler (500 l). Hij meet de boiler op 5 hoogtes met 6 DS18B20’s op de T-Bus, en de zonnecollector op het dak met de PT1000 via de MAX31865. Is de collector warmer dan de onderkant van de boiler, dan zet hij de pomp aan, en met een PWM-signaal regelt hij hoe snel ze draait. Die 3,3 V is te weinig voor de pomp (minstens 4 V), daarom zit er een AnaBoX tussen die de spanning 3,3 keer versterkt. Een goede wifi-antenne is hier heel belangrijk.*
 
-![ECO Energie-Synergie](fotos/eco_energie_synergie.jpg)
+*Image: ECO Energie-Synergie*
 
 *Het grote plaatje (2019): hoe zonnepanelen, de zonnecollector, de houtkachel en de elektrische weerstand samen de 500 l-boiler opwarmen, en hoe die warmte naar het sanitair water en de vloerverwarming gaat.*
 
@@ -652,19 +652,32 @@ Op de ESP32 kan elke zone dimmen, met de Photon kon dat alleen aan of uit. De dr
 
 De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de controller kan dimmen. Bij ACCESS3 werkte op 18/11 alleen E2 goed: N2 gaf geen licht en E1 hapert. Dat moeten we samen herstellen, met een ladder.
 
-![SCHuur toegangscontrole module aan de achterdeur. 2e relais is nu Bovendeur (B&B)](fotos/album/schuur_toegangscontrole_module_aan_de_achterdeur_2e_relais_is_nu_boven.jpg)
+#### De deursloten
+
+De drie deuren met een elektrisch slot hangen **niet** aan ACCESS. Ze hebben hun eigen kant-en-klare module van **Athom**, een Chinees merk: een bordje met **twee relais en een ingebouwde ESP32**. Zo’n module zie je op de foto’s hieronder.
+
+Werkt zo’n module niet, of is de stroom weg, dan sta je nooit opgesloten:
+
+- **Naar buiten gaan kan altijd.**
+- **Binnenkomen** doe je met de gewone sleutel.
+
+Dat geldt voor alle drie de deuren.
+
+Het zijn **winkelsloten**. Verzet je het palletje in het slot (de **winkelstand**), dan gaat de deur niet op slot. Staat het palletje in de andere stand, dan blijft de grendel dicht.
+
+*Image: SCHuur toegangscontrole module aan de achterdeur. 2e relais is nu Bovendeur (B&B)*
 
 *De module voor de toegang aan de achterdeur. Het tweede relais stuurt nu de bovendeur van de B&B.*
 
-![300 mA stroommodule voor 24 LEDs in serie](fotos/album/300_ma_stroommodule_voor_24_leds_in_serie.jpg)
+*Image: 300 mA stroommodule voor 24 LEDs in serie*
 
 *Een driver van 300 mA, zoals die van het buitenlicht. Hij stuurt 24 ledjes in serie.*
 
-![Een ESP32 based dual relay module gebruikt voor SCHuur toegangscontrole](fotos/album/een_esp32_based_dual_relay_module_gebruikt_voor_schuur_toegangscontrol.jpg)
+*Image: Een ESP32 based dual relay module gebruikt voor SCHuur toegangscontrole*
 
 *Zo’n ESP32-module met twee relais gebruik ik voor de toegangscontrole van de SCHuur.*
 
-![Voorraad gekochte ESP32 based relay modules](fotos/album/voorraad_gekochte_esp32_based_relay_modules.jpg)
+*Image: Voorraad gekochte ESP32 based relay modules*
 
 *Een voorraad van die relaismodules, zodat er altijd een reserve is.*
 
@@ -680,27 +693,27 @@ De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de 
 
 Valt de RPi uit, dan werken alle controllers gewoon verder. Alleen Apple Home en de Portal zijn dan weg.
 
-![Zarlar matrix met controller op achterkant](fotos/album/zarlar_matrix_met_controller_op_achterkant.jpg)
+*Image: Zarlar matrix met controller op achterkant*
 
 *De Zarlar MATRIX: elk lichtje toont een waarde van een controller, met de legende eronder. De controller zit op de achterkant.*
 
-![Experiment voor een status strip wat later de Matrix werd](fotos/album/experiment_voor_een_status_strip_wat_later_de_matrix_werd.jpg)
+*Image: Experiment voor een status strip wat later de Matrix werd*
 
 *Zo begon de matrix: een proef met een statusstrip.*
 
-![MatriXpiXel pcb (2017)](fotos/album/matrixpixel_pcb_2017.jpg)
+*Image: MatriXpiXel pcb (2017)*
 
 *De print van de MatriXpiXel (2017).*
 
-![16x16 matrix met addresseerbare pixels](fotos/album/16x16_matrix_met_addresseerbare_pixels.jpg)
+*Image: 16x16 matrix met addresseerbare pixels*
 
 *Een matrix van 16 × 16 adresseerbare pixels, zoals in het Dashboard.*
 
-![Twee RPi aangekocht jan 2018](fotos/album/twee_rpi_aangekocht_jan_2018.jpg)
+*Image: Twee RPi aangekocht jan 2018*
 
 *Mijn eerste twee Raspberry Pi’s, gekocht in januari 2018.*
 
-![Experimenten met RPi april 2018](fotos/album/experimenten_met_rpi_april_2018.jpg)
+*Image: Experimenten met RPi april 2018*
 
 *Proeven met de Raspberry Pi in april 2018.*
 
@@ -713,11 +726,11 @@ Elke kamer heeft een **ROOM-controller**. Allemaal draaien ze dezelfde sketch, e
 - **vocht bewaken:** dreigt er condens, dan vraagt de kamer net genoeg warmte om dat te voorkomen;
 - **licht schakelen:** elke lamp heeft een eigen modus: met de hand, op beweging, of als nachtlampje.
 
-![Recentste CO2 sensor](fotos/album/recentste_co2_sensor.jpg)
+*Image: Recentste CO2 sensor*
 
 *De nieuwste CO2-sensor. Wordt de lucht te benauwd, dan vraagt de kamer ventilatie.*
 
-![Voorraad CO2 sensors voor SCHuur](fotos/album/voorraad_co2_sensors_voor_schuur.jpg)
+*Image: Voorraad CO2 sensors voor SCHuur*
 
 *Een voorraad CO2-sensors, één voor elke kamer van de SCHuur.*
 
@@ -725,11 +738,11 @@ Elke kamer heeft een **ROOM-controller**. Allemaal draaien ze dezelfde sketch, e
 
 Eind 2015, elf jaar geleden, bouwde ik mijn eerste kamers met de **Particle Photon**: een klein Wi-Fi-bordje met een gratis cloud erbij. Je kon het meteen van overal bedienen, zonder iets aan je router te doen. Dat was toen ideaal.
 
-![SparkBoX experiments (2014)](fotos/album/sparkbox_experiments_2014.jpg)
+*Image: SparkBoX experiments (2014)*
 
 *Mijn eerste proeven met de SparkBoX (2014).*
 
-![Particle Spark Core-Relay shield (2016)](fotos/album/particle_spark_core_relay_shield_2016.jpg)
+*Image: Particle Spark Core-Relay shield (2016)*
 
 *De Spark Core, de voorganger van de Photon, op een shield met relais (2016).*
 
@@ -759,19 +772,19 @@ De B&B is de eerste kamer die van de Photon naar de ESP32-C6 overging. De contro
 - In de B&B meten een bewegingsmelder in de kamer, een tweede aan de trap, een CO2-sensor en een gewone thermostaat mee.
 - **Nog open:** de ledstrip onder de vloermat is te fel en krijgt een weerstand; de 5 V zakte op 9/12 even weg bij het schakelen (te meten); en we moeten nog beslissen wat er met de lijnen voor de douche en het leeslampje in de mansarde gebeurt.
 
-![De B&B-kast op haar plaats boven de ingangsdeur](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_deur_2026-12-08.jpg)
+*Image: De B&B-kast op haar plaats boven de ingangsdeur*
 
 *De kast boven de ingangsdeur van de B&B, onder het dak. Rechtsboven komen 5, 12 en 24 V binnen uit de kelder; links vertrekken de kabels naar de lichtkringen en het buitenlicht.*
 
-![De bedradingskast van de B&B en ACCESS3 op tafel, met de tekening ervoor](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_klaar_2026-12-02.jpg)
+*Image: De bedradingskast van de B&B en ACCESS3 op tafel, met de tekening ervoor*
 
 *Dezelfde kast op tafel, voor de montage. Bovenaan op het aluminium: de zekeringen, één per lichtkring, allemaal gelabeld. Onderaan op de Trespa-plaat, van links naar rechts: de drivers van het buitenlicht, ACCESS3 (blauw), de vijf PowerPixels en de B&B-controller. Ervoor ligt het schema.*
 
-![Bedradingsschema B&B en ACCESS3](fotos/bedrading_access3_bandb.jpg)
+*Image: Bedradingsschema B&B en ACCESS3*
 
 *Het bedradingsschema van deze kast (december 2026). Bovenaan staan de stappen om veilig te monteren en op te starten, en de pinnen van de RoomSense- en Option-stekker van ACCESS3. Rechtsboven: waar de buitenlichten en bewegingsmelders rond het huis hangen. Onderaan de kast zelf: links de drivers van het buitenlicht en ACCESS3, rechts de vijf PowerPixels (0 tot 4) met de schakelaars erover, en de B&B-controller. In het midden de zekeringen voor 5, 12 en 24 V.*
 
-![De vijf PowerPixels van de B&B](https://raw.githubusercontent.com/FidelDworp/ESP32C6_ROOMS/main/docs/fotos/bandb_powerpixels_2026-11-29.jpg)
+*Image: De vijf PowerPixels van de B&B*
 
 *De vijf PowerPixels, elk voor één lichtkring. Aan de witte klemmetjes hangen jouw drie schakelaars.*
 
@@ -812,107 +825,107 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 #### Zo ziet het eruit in de andere kamers
 
-![Eerste ontwerp van SparkBoX-150W shield (2016)](fotos/album/eerste_ontwerp_van_sparkbox_150w_shield_2016.jpg)
+*Image: Eerste ontwerp van SparkBoX-150W shield (2016)*
 
 *Het eerste ontwerp van de SparkBoX-150W (2016): het shield waar de Photon van een kamer op zit.*
 
-![SparkBoX met R-BADK photon controller](fotos/album/sparkbox_met_r_badk_photon_controller.jpg)
+*Image: SparkBoX met R-BADK photon controller*
 
 *De SparkBoX met de Photon van R-BADK.*
 
-![Bedradingsschema BADK en SLAK](fotos/bedrading_badk_slak.jpg)
+*Image: Bedradingsschema BADK en SLAK*
 
 *Het bedradingsschema van de badkamer en de slaapkamer. Links de kast boven het bad met de zekeringen en de SparkBoX van BADK. In het plafond van de badkamer hangen 17 leds op drie drivers, en de RoomSense-box. Rechts de kast boven het bed met de PowerPixel voor de leeslampjes, de bewegingsmelders in de dakrand en de drivers van het buitenlicht aan het terras en de veldzijde.*
 
-![Uitleg badkamerverlichting, blad 1](fotos/badkamer_uitleg_1.jpg)
+*Image: Uitleg badkamerverlichting, blad 1*
 
-![Uitleg badkamerverlichting, blad 2](fotos/badkamer_uitleg_2.jpg)
+*Image: Uitleg badkamerverlichting, blad 2*
 
-![Uitleg badkamerverlichting, blad 3](fotos/badkamer_uitleg_3.jpg)
+*Image: Uitleg badkamerverlichting, blad 3*
 
 *Mijn uitleg van de badkamerverlichting. Drie groepen van 6 leds in het plafond, elk in serie, met een stroommodule van 700 mA die ook dimt op het PWM-signaal van de PowerPixel. De modules krijgen 24 V uit de kast boven het bad (zekering 3 A). Belangrijk voor als de controller het niet doet: trek het stekkertje met de R-, G- en B-draad uit de PowerPixel in het houten kastje naast het bed, en alle drie de groepen gaan aan. Leg je die drie draden samen op GND (de min), met een schakelaar of een relais, dan gaan ze uit. Boven het badkamerraam kan een plank los (8 Torx 10-schroeven) om bij de kabels te komen.*
 
-![SparkBoX ingebouwd voor de R-ZITPLAATS](fotos/album/sparkbox_ingebouwd_voor_de_r_zitplaats.jpg)
+*Image: SparkBoX ingebouwd voor de R-ZITPLAATS*
 
 *De SparkBoX, ingebouwd voor R-ZITPLAATS.*
 
-![Voorbereiding in R-Zitpl kast](fotos/album/voorbereiding_in_r_zitpl_kast.jpg)
+*Image: Voorbereiding in R-Zitpl kast*
 
 *De kast van R-ZITPLAATS in voorbereiding.*
 
-![Huidige R-Zitplaats controller](fotos/album/huidige_r_zitplaats_controller.jpg)
+*Image: Huidige R-Zitplaats controller*
 
 *De controller van R-ZITPLAATS zoals hij nu is, in de tv-muur.*
 
-![Bedradingsschema R7-ZITPL](fotos/bedrading_zitplaats.jpg)
+*Image: Bedradingsschema R7-ZITPL*
 
 *Het schema van de controller van de zitplaats. De Photon op zijn PhotoniX shield stuurt drie dingen: de muurklok met 12 Neopixel-ledjes (rood voor de seconden, blauw voor de minuten, wit voor de uren; dat programma maakte ik in 2019 met en voor Leon), en via een relaismodule met optocouplers de twee muurspots en de ledstrip achter de tv. Ik nam een module met optocouplers omdat de Photon maar 3,3 V geeft en gewone relaismodules 5 V verwachten. De kabels voor een RoomSense-box in het plafond liggen al klaar.*
 
-![PowerPixels voor R-KEUKEN](fotos/album/powerpixels_voor_r_keuken.jpg)
+*Image: PowerPixels voor R-KEUKEN*
 
 *De PowerPixels voor R-KEUKEN.*
 
-![Bedradingsschema KEUK](fotos/bedrading_keuken.jpg)
+*Image: Bedradingsschema KEUK*
 
 *Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
 
-![Bedradingsschema EETPL en buro](fotos/bedrading_eetplaats_buro.jpg)
+*Image: Bedradingsschema EETPL en buro*
 
 *Het bedradingsschema van de eetplaats en het buro, links van het raam. Een ConnectiX in de kast naast het bureau verdeelt de UTP-kabels: naar de RoomSense-box van de eetplaats, naar de pixels in het plafond van de living, en via de kasten rond het bed naar de badkamer en het terras.*
 
-![R-WASPLAATS & S-ACCESS kast](fotos/album/r_wasplaats_s_access_kast.jpg)
+*Image: R-WASPLAATS & S-ACCESS kast*
 
 *De kast van R-WASPLAATS en S-ACCESS.*
 
-![Bedradingsschema WASPL en ACCESS](fotos/bedrading_access1_waspl.jpg)
+*Image: Bedradingsschema WASPL en ACCESS*
 
 *Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee PowerPixels (wasplaats en WC-vestiaire), de zekeringen en de klemmen naar de keuken.*
 
-![Verlichtingsplan van de wasplaats](fotos/wasplaats_verlichting_plan.jpg)
+*Image: Verlichtingsplan van de wasplaats*
 
 *Het verlichtingsplan van de wasplaats (2020): waar elke ledspot zit, welke PWM-module (driver) hem stuurt, de ledstrip onder het werkblad, de thermostaat en de bewegingsmelder. Samen 53 W, ongeveer 2,2 A op 24 V.*
 
-![SSRs boven aan R-INKOM in meterkast](fotos/album/ssrs_boven_aan_r_inkom_in_meterkast.jpg)
+*Image: SSRs boven aan R-INKOM in meterkast*
 
 *De SSR’s (halfgeleiderrelais) bovenaan bij R-INKOM, in de meterkast.*
 
-![Bedradingsschema INKOM en OUTSIDE](fotos/bedrading_inkom.jpg)
+*Image: Bedradingsschema INKOM en OUTSIDE*
 
 *Het bedradingsschema van de inkom, boven op het palier aan de trap. Links de Photon S-OUTSIDE met de lichtsensor onder het dakraam, rechts de controller van de inkom met zijn RoomSense-box, de thermostaat, de zekeringen (1, 5 en 10 A) en de SSR’s.*
 
-![Verlichtingsdetail in slaapkamer (R-BADK)](fotos/album/verlichtingsdetail_in_slaapkamer_r_badk.jpg)
+*Image: Verlichtingsdetail in slaapkamer (R-BADK)*
 
 *Een detail van de verlichting in de slaapkamer (R-BADK).*
 
-![RGB strips onder ons Zwevend bed (nog niet op R-BADK controller)](fotos/album/rgb_strips_onder_ons_zwevend_bed_nog_niet_op_r_badk_controller.jpg)
+*Image: RGB strips onder ons Zwevend bed (nog niet op R-BADK controller)*
 
 *RGB-strips onder ons zwevend bed. Die hangen nog niet aan de controller van R-BADK.*
 
-![RGB matrices in de West plint (nog niet op R-BADK controller)](fotos/album/rgb_matrices_in_de_west_plint_nog_niet_op_r_badk_controller.jpg)
+*Image: RGB matrices in de West plint (nog niet op R-BADK controller)*
 
 *RGB-matrices in de westplint. Ook die hangen nog niet aan de controller van R-BADK.*
 
-![Een RGB matriX in de West plint (voorkant)](fotos/album/een_rgb_matrix_in_de_west_plint_voorkant.jpg)
+*Image: Een RGB matriX in de West plint (voorkant)*
 
 *Eén RGB-matrix uit de westplint, langs voren…*
 
-![Een RGB matriX in de West plint (achterkant)](fotos/album/een_rgb_matrix_in_de_west_plint_achterkant.jpg)
+*Image: Een RGB matriX in de West plint (achterkant)*
 
 *…en langs achteren.*
 
-![Dressing verlichting op verdieping](fotos/album/dressing_verlichting_op_verdieping.jpg)
+*Image: Dressing verlichting op verdieping*
 
 *De verlichting van de dressing op de verdieping.*
 
-![Addresseerbare strips voor op muur voorbereid](fotos/album/addresseerbare_strips_voor_op_muur_voorbereid.jpg)
+*Image: Addresseerbare strips voor op muur voorbereid*
 
 *Adresseerbare strips, klaar om op de muur te hangen.*
 
-![RGB strips voor traptreden](fotos/album/rgb_strips_voor_traptreden.jpg)
+*Image: RGB strips voor traptreden*
 
 *RGB-strips voor de traptreden.*
 
-![RGB strips voor traptreden voorbereid met edge connectors](fotos/album/rgb_strips_voor_traptreden_voorbereid_met_edge_connectors.jpg)
+*Image: RGB strips voor traptreden voorbereid met edge connectors*
 
 *De strips voor de traptreden, met stekkers op de rand van de print (edge connectors).*
 
@@ -1035,7 +1048,7 @@ Zo zijn de 8 aders verdeeld (stand van de ROOM-sketch; GP = vrije pin):
 
 Eén regel is heilig: **een ESP32-pin ziet nooit meer dan 3,3 V**. De voeding van een sensor mag 5 V zijn, het signaal niet.
 
-![Roomsense en Option connectors op de Zarlar shield](fotos/album/roomsense_en_option_connectors_op_de_zarlar_shield.jpg)
+*Image: Roomsense en Option connectors op de Zarlar shield*
 
 *De RoomSense- (RS) en Option-bus (OP) op het Zarlar shield, met daaronder de I2C-aansluiting.*
 
@@ -1051,11 +1064,11 @@ Een controllerbordje alleen is te kwetsbaar om in een kast te hangen. Daarom zit
   - De ESP32 heeft geen cloud nodig en kost amper 2,5 euro per stuk.
   - Een **3D-geprint kapje** met het iTroniX-logo klikt erover. Alle kabels komen langs de zijkant naar buiten en de antenne steekt door het dak, zodat het Wi-Fi-signaal niet gehinderd wordt.
 
-![Een ESP32C6 op de Zarlar shield](fotos/album/een_esp32c6_op_de_zarlar_shield.jpg)
+*Image: Een ESP32C6 op de Zarlar shield*
 
 *Een ESP32-C6 op het Zarlar shield.*
 
-![Zarlar ESP32 shield met kapje](fotos/album/zarlar_esp32_shield_met_kapje.jpg)
+*Image: Zarlar ESP32 shield met kapje*
 
 *Het Zarlar shield in zijn 3D-geprint kapje.*
 
@@ -1068,7 +1081,7 @@ De laatste versie is **v2.0 van maart 2026**, nog getekend in Eagle (de versie v
 - de aansluitingen voor de pixel-line, de T-BUS (DS18B20), I2C, de seriële poort (UART) en een strook met extra pinnen (SPI) links;
 - onderaan de voeding: een omvormer van 6–23 V naar 5 V, beveiligd met een zelfherstellende zekering (PTC) van 500 mA.
 
-![Het schema van het ESP32-C6 Zarlar shield v2.0](fotos/shield_v2_schema.png)
+*Image: Het schema van het ESP32-C6 Zarlar shield v2.0*
 
 *Het schema: welke pin met welke pin verbonden is. Rechtsboven de twee RJ45-bussen met hun 8 pinnen, rechtsonder de ESP32-C6.*
 
@@ -1082,7 +1095,7 @@ Een **bus** is één draad (of een paar draden) waar je meerdere toestellen tege
 | **PiXel-bus** | GPIO4 | 5V, 5V, data, GND | **33 Ω in serie** (R5) in de datadraad | PowerPixels, gewone ledstrips (WS2811/WS2812, NeoPixels). Ook op pin 6 van de Option-stekker. |
 | **I2C** | SDA = GPIO13, SCL = GPIO11 | 5V, 3V3, GND, SDA, SCL | **twee keer 4,7 kΩ pull-up** (R1, R2) naar 3,3 V | Mijn lichtsensor TSL2561 en mijn nieuwe CO2-sensor SCD41, OLED-schermpjes, I/O-uitbreiding (MCP23017) en veel andere modules. |
 
-![Het schema van de drie bussen op het shield v2.0](fotos/shield_v2_bussen.png)
+*Image: Het schema van de drie bussen op het shield v2.0*
 
 *Uit het schema van het shield v2.0: bovenaan de PiXel-lijn met R5 (33 Ω) in de datadraad, onderaan de DS18B20-stekker met R3 (4,7 kΩ) en de I2C-stekker met R1 en R2 (4,7 kΩ), alle drie naar 3,3 V.*
 
@@ -1101,7 +1114,7 @@ I2C is erg populair: bijna elke moderne sensor heeft het. In de Arduino IDE gebr
 
 **Mijn I2C-sensoren.** Nu hangen er twee soorten aan de I2C-bus: de **TSL2561**, die meet hoeveel daglicht er buiten is (in lux, adres 0x39), en mijn nieuwe CO2-sensor, de **GY-SCD41** (een module met de SCD41 van Sensirion, adres 0x62). Die meet hoe muf de lucht is, en meet ook temperatuur en vocht. Op de foto hieronder zie je op het printje van de CO2-sensor de vier aansluitingen van I2C staan: **SDA, SCL, GND en VCC**. Meer is er niet nodig: vier draadjes naar de I2C-stekker van het shield, en de sensor praat mee.
 
-![Recentste CO2 sensor](fotos/album/recentste_co2_sensor.jpg)
+*Image: Recentste CO2 sensor*
 
 *De GY-SCD41: links de stekker met SDA, SCL, GND en VCC, rechts de sensor zelf in zijn metalen huisje. Vier draadjes, en hij hangt aan de I2C-bus.*
 
@@ -1120,11 +1133,11 @@ Daarover komt een **3D-geprint kapje** van 80 mm, in **zwart of wit** naargelang
 
 Sinds oktober 2026 gebruik ik een kleine bewegingsmelder op 3,3 V (AM312) in plaats van de grote van 5 V. Die zit naast de RJ45-stekker, en daarom is de kegel van het nieuwe kapje scheef. Ik tekende het kapje in **OpenSCAD**, samen met een AI: alle maten staan als getallen in een tekstbestand, dus een aanpassing is snel gedaan. Het printen laat ik doen bij een 3D-printer in de buurt.
 
-![RoomsenseboX met nieuwe PIR sensor](fotos/album/roomsensebox_met_nieuwe_pir_sensor.jpg)
+*Image: RoomsenseboX met nieuwe PIR sensor*
 
 *De RoomSenseboX met de nieuwe PIR-sensor.*
 
-![Roomsense en wit kapje](fotos/album/roomsense_en_wit_kapje.jpg)
+*Image: Roomsense en wit kapje*
 
 *De RoomSense-print in een wit kapje.*
 
