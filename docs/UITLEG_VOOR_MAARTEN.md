@@ -99,6 +99,8 @@ Ik begon eraan in 2014. Ik wilde in ons eigen huis een voorbeeld maken van een *
 
 Toen waren bijna alle domoticasystemen centraal en “proprietary”. Eén fabrikant levert alles en sluit je in: je zit eraan vast. Een voorbeeld is het huis van Sven, je neef. Daar stuurde één Windows-module het hele huis, met alle problemen van dien.
 
+Dat ik het systeem op laagspanning bouwde, komt uit mijn eigen werk. Met mijn eerste vennootschap deed ik jarenlang de elektrische installaties op boten: op onze eigen boot van 35 voet, en op die van vrienden en kennissen. Ik integreerde er ook de boot-elektronica: batterijen, laders, regelaars, omvormers naar 230 V, plotters, AIS-zenders (transponders) en -ontvangers, vooruitkijkende sonars, fishfinders, weerstations en ontvangers. Ik was onder meer dealer van Garmin en Digital Yacht. Ik werkte ook aan campers en caravans, die dezelfde voedingstechniek op laagspanning gebruiken. En daarvoor werkte ik 36 jaar in automotive engineering bij Honda Motor Co., Ltd., ook met die techniek.
+
 Na gesprekken met veel domoticaspecialisten zag ik er brood in. Bij een reorganisatie werd ik onverwacht ontslagen bij Honda, en ik kreeg drie jaar uitbetaald. Die tijd wilde ik gebruiken om er mijn tweede carrière van te maken. Commercieel is het niet gelukt, om de redenen die je leest bij “Mijn eigen ontwerpen”. Maar het systeem draaide wel.
 
 Hoe ik bij de elektronica kwam (van mijn achtste, over Honda, tot MackX en [TecMate](https://tecmate.com)) vertel ik in **[Mijn verhaal](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/MIJN_VERHAAL.md)**. Wat ik daarna ontwierp, staat in **[Mijn eigen ontwerpen](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/MIJN_ONTWERPEN.md)**.
