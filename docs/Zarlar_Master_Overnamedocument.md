@@ -90,7 +90,7 @@ Elke controller publiceert enkel zijn `/json` endpoint — het Dashboard doet de
 | **Tesla-proxy** | tesla-key-esp32 (`tesla-key-esp32.local`) | 192.168.0.134 (in S-ENERGY: NVS `t1_host`) | — | ESP32-C6 30-pin P4 (4 MB), apart board, niet op het Zarlar shield | — | ✅ BLE-proxy naar Tesla1 (§6.10) |
 | **ROOM / Eetplaats** | ESP32_EETPLAATS | 192.168.0.80 | 58:8C:81:32:2F:48 | 32-pin clone | v3.1 | ✅ Zonder Matter (v3.0), landingspagina (v3.1, 48 u-test loopt) |
 | **Zarlar Dashboard** | ESP32_ZARLAR | 192.168.0.60 | A8:42:E3:4B:FA:BC | 32-pin DevKitM-1 | v6.4 (in test) | ✅ Matrix 16×16 · zonder Matter · OTA |
-| **RPi Portal** | zarlar-rpi | 192.168.0.50 | — | Raspberry Pi 3B+ | server.js v2.15 (9/12: buitenlichten ACCESS1–3 en B&B in Apple Home, plugin v0.10) | ✅ Actief (Tailscale) · Matter-bridge plugin v0.8 |
+| **RPi Portal** | zarlar-rpi | 192.168.0.50 | — | Raspberry Pi 3B+ | server.js v2.15 (9/12: buitenlichten ACCESS1–3 en gastenkamer in Apple Home, plugin v0.10) | ✅ Actief (Tailscale) · Matter-bridge plugin v0.8 |
 
 **Plaats (testopstelling, nov 2026):** alles draait echt, maar nog niet op de definitieve plaats. RPi en Dashboard: zitplaats. ECO en Smart Energy: elk op een bordje in de slaapkamer. room80 (experimenteerbord: een ROOM met alle sensoren): op tafel in de eetplaats tot de testen afgerond zijn. HVAC: bord met sensoren en relais in de slaapkamer. Tesla-proxy: wasplaats, naast de parking en de lader van de Tesla Model 3.
 
@@ -125,10 +125,10 @@ Het Dashboard pollt hun data via een **Cloudflare Worker** die de Particle Cloud
 | 10 | R-WASPL | 192.168.0.79 | 58:8C:81:32:2F:9C | Room |
 | 12 | R-ZITPL | 192.168.0.81 | 58:8C:81:32:2D:14 | Room |
 | 13 | ACCESS1 | 192.168.0.82 | 58:8C:81:32:26:9C | **Nog te ontwerpen.** Buitenverlichting met PIR, muren **zuid** en **west**. Neemt het werk over van de Photon R8-ACCESS (westmuur slaapkamer), die vandaag de buitenlichten Z en W bedient |
-| — | ACCESS2 | 192.168.0.83 | — | Nog te ontwerpen. Buitenlicht met PIR, muur **noord** (B&B) |
-| — | ACCESS3 | 192.168.0.84 | — | Nog te ontwerpen. Buitenlicht met PIR, muur **oost** (B&B) |
+| — | ACCESS2 | 192.168.0.83 | — | Nog te ontwerpen. Buitenlicht met PIR, muur **noord** (Gastenkamer) |
+| — | ACCESS3 | 192.168.0.84 | — | Nog te ontwerpen. Buitenlicht met PIR, muur **oost** (Gastenkamer) |
 
-**ACCESS1, 2 en 3 horen samen:** zelfde sketch `ESP32_C6_ACCESS`, drie opeenvolgende IP-adressen. **Checkpunt (ACCESS1):** volgens de R8-code zet beweging aan W1 ook W2 aan ("tot de W2-PIR hersteld is"), maar het W2-blok zet W2 meteen weer uit zonder eigen beweging; `lw2` bleef 0 bij beweging aan de voordeur (6/11), terwijl FiDel 4 lampen links en rechts van de voordeur ziet branden. Nagaan welke lampen W1 en W2 zijn en of de koppeling werkt. **Open (ACCESS1):** de terraslichten (zone S) gaan niet aan, ook niet met de knop in Apple Home (die sinds `server.js` v2.12 wel naar R8-ACCESS stuurt). Andere oorzaak, nog te onderzoeken. De uitgangen N en E (oost) van R8-ACCESS waren gepland, maar verhuizen naar ACCESS2/3 in de B&B. Op het Dashboard komen later **alle 4 muren op één rij**, ook al bedienen 3 controllers ze (rij nog te kiezen in v6.3). De rooms staan in de volgorde van ombouw (B&B eerst, op basis van room80).
+**ACCESS1, 2 en 3 horen samen:** zelfde sketch `ESP32_C6_ACCESS`, drie opeenvolgende IP-adressen. **Checkpunt (ACCESS1):** volgens de R8-code zet beweging aan W1 ook W2 aan ("tot de W2-PIR hersteld is"), maar het W2-blok zet W2 meteen weer uit zonder eigen beweging; `lw2` bleef 0 bij beweging aan de voordeur (6/11), terwijl FiDel 4 lampen links en rechts van de voordeur ziet branden. Nagaan welke lampen W1 en W2 zijn en of de koppeling werkt. **Open (ACCESS1):** de terraslichten (zone S) gaan niet aan, ook niet met de knop in Apple Home (die sinds `server.js` v2.12 wel naar R8-ACCESS stuurt). Andere oorzaak, nog te onderzoeken. De uitgangen N en E (oost) van R8-ACCESS waren gepland, maar verhuizen naar ACCESS2/3 in de gastenkamer. Op het Dashboard komen later **alle 4 muren op één rij**, ook al bedienen 3 controllers ze (rij nog te kiezen in v6.3). De rooms staan in de volgorde van ombouw (Gastenkamer eerst, op basis van room80).
 
 ---
 

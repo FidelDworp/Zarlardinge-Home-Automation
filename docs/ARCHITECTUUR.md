@@ -16,11 +16,11 @@ Dit document legt uit hoe het geheel in elkaar zit: welke toestellen er zijn, ho
 
 | Keuze | Waarom dat goed is |
 |---|---|
-| **Alleen laagspanning (24, 12 en 5 V DC)** in de verlichting en de controllers | Veilig bij aanraking, geschikt voor een B&B. 230 V blijft binnen gekeurde toestellen |
+| **Alleen laagspanning (24, 12 en 5 V DC)** in de verlichting en de controllers | Veilig bij aanraking, geschikt voor een gastenkamer. 230 V blijft binnen gekeurde toestellen |
 | **Lokaal, zonder cloud** (ESP32's + RPi in huis) | Geen afhankelijkheid van een fabrikant die zijn dienst stopzet (zoals de Aqara-hub en, op termijn, de Particle Cloud) |
 | **Eén standaard per soort controller** (één ROOM-sketch, [ROOM-standaard](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/ROOM_STANDAARD.md)) | Eén sketch onderhouden in plaats van een variant per kamer, zoals in de Photon-tijd |
 | **Gespreid:** elke kamer of installatie regelt zichzelf | Valt één controller, het netwerk of de RPi uit, dan blijven de andere werken |
-| **Faalveilig:** gewone schakelaars blijven werken zonder domotica (bv. die van Maarten in de B&B, parallel over de Powerpixel) | Licht werkt ook als een controller of de wifi uitvalt |
+| **Faalveilig:** gewone schakelaars blijven werken zonder domotica (bv. die van Maarten in de gastenkamer, parallel over de Powerpixel) | Licht werkt ook als een controller of de wifi uitvalt |
 | **Bediening via Apple Home en Google Home** (Matter-bridge op de RPi), geen eigen app | Vertrouwde apps voor iedereen in huis; niets eigens te onderhouden op de telefoon |
 | **Brandveilige montage:** elektronica op Trespa, stroomverdeling op aluminium, een zekering per kring | Onbrandbare of brandvertragende dragers, beperkte stroom per kring |
 | **Alles gedocumenteerd in de repo's** (README, standaarden, overdracht per repo) | Iemand anders, of een AI, kan verder zonder dat alles in één hoofd zit. Zie ook het [plan voor de overnamedocumentatie](OVERNAME_PLAN.md) |
@@ -66,7 +66,7 @@ flowchart LR
 | ECO-boiler | 192.168.0.71 | Pomp van de zonnecollector, warmte-inhoud van de boiler | `ESP32C6_ECO-boiler` |
 | Smart Energy | 192.168.0.73 | Zonne-opbrengst, net, EPEX-prijzen, Tesla-laden | `ESP32C6_Smart-Energy` |
 | ROOM | 192.168.0.75–81 | Per kamer: temperatuur, vocht, CO2, beweging, licht, verwarmingsvraag, verlichting | `ESP32C6_ROOMS` |
-| ACCESS1–3 | 192.168.0.82–84 (gepland) | Buitenverlichting per zone; ACCESS2/3 voor de B&B (noord, oost). Horen samen | `ESP32C6_ACCESS` |
+| ACCESS1–3 | 192.168.0.82–84 (gepland) | Buitenverlichting per zone; ACCESS2/3 voor de gastenkamer (noord, oost). Horen samen | `ESP32C6_ACCESS` |
 | Tesla-proxy | 192.168.0.134 | BLE-verbinding met de Tesla, aangestuurd via Smart Energy | `ESP32C6_Smart-Energy` |
 | S-OUTSIDE | 192.168.0.72 (gereserveerd) | Alleen een idee: buitenmetingen centraliseren | — |
 | Photon-rooms | via de Particle Cloud | De oude kamercontrollers, tot ze vervangen zijn | `PHOTON_ROOMS` |
@@ -134,7 +134,7 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 **Onderverdeelkast 1 (toilet inkom)**
 
 - C25, 3-polig: laadpaal.
-- C20, 2-polig, telkens één kring: gastenkamer, e-bikes en poort, inkom, werkblad, wasmachine 1, wasmachine 2.
+- C20, 2-polig, telkens één kring: Gastenkamer, e-bikes en poort, inkom, werkblad, wasmachine 1, wasmachine 2.
 
 **Onderverdeelkast 2 (verdieping)**
 
@@ -153,11 +153,11 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 - **Kelder:** drie metalen voedingskastjes (5 V, 12 V, 24 V), gevoed via één kring van 230 V met een **automaat C20 ("ZLVS")** in de hoofdkast aan de keldertrap (geen 16 A, zoals hier vroeger stond). **Eerst daar afzetten** vóór je een kastje opent.
 - **Stijgleidingen:** per spanning een dubbele leiding van **6 mm²** (te bevestigen: het kunnen ook bundels van 2,5 mm² zijn) van de kelder naar de **DC-hoofdzekeringkast in de badkamer** erboven.
 - **Vanuit de badkamer** vertrekken de drie kabeltrossen in twee richtingen:
-  1. langs de **zuidmuur naar de westmuur**, tot in de **noordwesthoek van de B&B** (ACCESS2);
-  2. **onder de badkamervloer naar de oostmuur**, tot **boven de buitendeur van de B&B** (kast met de B&B-room en ACCESS3).
+  1. langs de **zuidmuur naar de westmuur**, tot in de **noordwesthoek van de gastenkamer** (ACCESS2);
+  2. **onder de badkamervloer naar de oostmuur**, tot **boven de buitendeur van de gastenkamer** (kast met de gastenkamer-room en ACCESS3).
 - **⚠️ Kleuren:** de 6 mm²-leidingen zijn restkabel van de zonnepaneleninstallatie: **zwart = + (5, 12 of 24 V)** en **groen-geel = − (min, GND)**, **niet de aarding**. Niet conform de AREI (groen-geel is enkel voor de aarding), maar de leidingen zitten vast in het gebouw. **Afspraak:** bij elke kast de zichtbare stukken vervangen door **rood (+) en zwart (−)** via een lusterklem; elk overblijvend groen-geel uiteinde krijgt een label **"DC − (min), GEEN aarding"**. **Nooit** zo'n groen-gele ader losmaken of als aarding gebruiken.
-- **Waar de kasten zitten:** de meeste room-controllers zitten in een kast zoals die van de B&B, op de muur rond de schuur, achter de beplanking. Bereikbaar door enkele planken los te schroeven en de eiken planken weg te nemen. Zolang alles stabiel werkt, is dat zelden nodig: bijna alles gebeurt via het netwerk (OTA, `/settings`, configbestand).
-- **Per kast:** eigen zekeringen per lichtkring en voor de controllers. Details en schema van de B&B-kast: [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md). Tekeningen en foto's van de verdeling volgen.
+- **Waar de kasten zitten:** de meeste room-controllers zitten in een kast zoals die van de gastenkamer, op de muur rond de schuur, achter de beplanking. Bereikbaar door enkele planken los te schroeven en de eiken planken weg te nemen. Zolang alles stabiel werkt, is dat zelden nodig: bijna alles gebeurt via het netwerk (OTA, `/settings`, configbestand).
+- **Per kast:** eigen zekeringen per lichtkring en voor de controllers. Details en schema van de gastenkamerkast: [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md). Tekeningen en foto's van de verdeling volgen.
 
 ## 6. Gemeenschappelijke software
 
@@ -191,8 +191,8 @@ Elke controller-repo heeft dezelfde indeling: `README.md` in de root, een sketch
 
 ## 8. Waar het naartoe gaat
 
-- **Photons vervangen:** elke kamer krijgt een ESP32-C6 met dezelfde ROOM-sketch (eerst de B&B).
+- **Photons vervangen:** elke kamer krijgt een ESP32-C6 met dezelfde ROOM-sketch (eerst de gastenkamer).
 - **HVAC in productie** nemen, zodat de Photon S-HVAC kan verdwijnen.
-- **ACCESS-controllers** voor de buitenverlichting (ook extra controllers bij de B&B).
+- **ACCESS-controllers** voor de buitenverlichting (ook extra controllers bij de gastenkamer).
 - **mDNS** (`<naam>.local`) op alle controllers, en een statuspagina op de RPi.
 - Uitwerking: Master-document §17 (optimalisatieplan) en de README van elke repo.

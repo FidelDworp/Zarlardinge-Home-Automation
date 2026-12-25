@@ -113,7 +113,7 @@ Volledige, eenvoudige uitleg: [`DEPLOY.md`](DEPLOY.md). Kort (sinds 7/11/2026):
 192.168.0.80  → ESP32 Room v3.2 (Eetplaats/Testroom)
 192.168.0.82–.84 → ACCESS1–3, buitenverlichting (server.js v2.13; ACCESS1 = testbord, sketch ESP32C6_ACCESS)
 192.168.0.75–.81 → Room controllers (in server.js v2.1):
-                   .75 B&B · .76 Badkamer · .77 Inkomhal · .78 Keuken
+                   .75 gastenkamer · .76 Badkamer · .77 Inkomhal · .78 Keuken
                    .79 Wasplaats · .80 Eetplaats · .81 Zitplaats
                    (vervangen stap voor stap de Photons P-*)
 ```
@@ -1160,7 +1160,7 @@ Dashboard  ◄──────────────────────
 **Lessen F4 (17/10):**
 - **Losse toestellen of één samengesteld toestel?** Elk apart toestel achter de bridge heeft een eigen naam (de nickname komt automatisch mee), maar geeft een losse tegel. Een samengesteld toestel (één accessoire met onderdelen, zoals de ESP32 zelf) geeft één tegel met in Apple de keuze "Toon als afzonderlijke tegels", maar **Apple toont geen namen voor de onderdelen**: ze heten allemaal zoals het toestel. Gekozen: samengesteld, onderdelen één keer zelf hernoemen (AP29).
 - **Apple negeert het Matter-label (FixedLabel)** voor de naam van een onderdeel (getest met v0.6). De labels blijven staan voor Google Home (F10). Een label is maximaal 16 tekens.
-- **Keuze sinds 9/12 (buitenlichten, plugin v0.9.1): aparte toestellen** wanneer de onderdelen elk een eigen naam nodig hebben. Ze krijgen meteen hun naam en per toestel "geen reactie" als hun eigen controller offline is. Een samengesteld toestel (rooms, HVAC, ECO) moet je één keer met de hand hernoemen. **B&B (v0.10, server.js v2.15):** room met `apart: true` in `ROOMS_APPLE` → thermostaat, vochtigheid, beweging (1/2), CO2 (test, luchtkwaliteitssensor) en elke lamp een apart toestel (id `room75-p0` …, naam uit `/capabilities`); lamp aan/uit = `POST /api/set/room75 {lamp, aan}`, de server tikt enkel als de stand verschilt (bewegingslamp: aan = altijd aan, uit = terug automatisch).
+- **Keuze sinds 9/12 (buitenlichten, plugin v0.9.1): aparte toestellen** wanneer de onderdelen elk een eigen naam nodig hebben. Ze krijgen meteen hun naam en per toestel "geen reactie" als hun eigen controller offline is. Een samengesteld toestel (rooms, HVAC, ECO) moet je één keer met de hand hernoemen. **Gastenkamer (v0.10, server.js v2.15):** room met `apart: true` in `ROOMS_APPLE` → thermostaat, vochtigheid, beweging (1/2), CO2 (test, luchtkwaliteitssensor) en elke lamp een apart toestel (id `room75-p0` …, naam uit `/capabilities`); lamp aan/uit = `POST /api/set/room75 {lamp, aan}`, de server tikt enkel als de stand verschilt (bewegingslamp: aan = altijd aan, uit = terug automatisch).
 - De ESP32 stuurt zelf ook geen namen voor zijn onderdelen: de namen in "Matter Home" staan in Apple, niet in de room.
 - Nieuwe tegels verschenen deze keer ook zonder herstart van de woninghub. Bij een wissel van losse tegels naar één toestel was de herstart wel nuttig.
 - `room80` staat bewust op **Weg** (thermostaat "Uit").

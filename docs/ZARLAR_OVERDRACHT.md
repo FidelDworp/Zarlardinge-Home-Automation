@@ -48,7 +48,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 1. **Vast IP → DNS = router + 8.8.8.8**, elke minuut nakijken (`WiFi.config(ip, gw, mask, gw, 8.8.8.8)` + `checkStaticDns()`; ROOM v3.13, ACCESS v0.3.6). Zonder dat faalt HTTPS naar Google (ACCESS: HTTP −1 na 12 s).
 2. **Klok zonder SNTP** (crash met HTTP op core 3.3.12, Vakantiehuizen): tijd uit de `Date`-header van `http://www.google.com/generate_204` (ACCESS v0.3.8, met zonsopgang/-ondergang voor Zarlardinge).
 3. **Zelf loggen naar Google Sheets** (zie §4): webapp-toegang **"Iedereen"**. Met "Alleen ikzelf" krijgt de controller óók 302 (aanmeldpagina) en meldt hij "OK", maar er komt geen rij. Het bewegingsvenster = het loginterval.
-4. **Apple Home: aparte toestellen met eigen naam** (plugin v0.9.1, B&B v0.10) wanneer onderdelen een naam nodig hebben: Apple toont de labels van onderdelen van een samengesteld toestel niet (Portal Plan, lessen F4). **Namen moeten uniek zijn in de hele bridge:** Matterbridge weigert stil een tweede toestel met een bestaande naam (B&B "Leeslampjes" botste met de Photon-knop "Leeslampjes", 9/12 → hernoemd naar "Mansardelampjes"). De bridge leest namen enkel bij het opstarten: na een naamwijziging Matterbridge herstarten. Ziet Apple Home een nieuw toestel niet: in de Woning-app de **voorkeurshub** even wisselen (bv. naar de Apple TV in de zitplaats) en terugzetten (HomePod "geel bolleke"); dan haalt Apple alles opnieuw op (FiDel 10/12). To-do (na GO): bridge v0.10.1 vult een dubbele naam vanzelf aan met de kamer, bv. "Leeslampjes (B&B)".
+4. **Apple Home: aparte toestellen met eigen naam** (plugin v0.9.1, gastenkamer v0.10) wanneer onderdelen een naam nodig hebben: Apple toont de labels van onderdelen van een samengesteld toestel niet (Portal Plan, lessen F4). **Namen moeten uniek zijn in de hele bridge:** Matterbridge weigert stil een tweede toestel met een bestaande naam (Gastenkamer "Leeslampjes" botste met de Photon-knop "Leeslampjes", 9/12 → hernoemd naar "Mansardelampjes"). De bridge leest namen enkel bij het opstarten: na een naamwijziging Matterbridge herstarten. Ziet Apple Home een nieuw toestel niet: in de Woning-app de **voorkeurshub** even wisselen (bv. naar de Apple TV in de zitplaats) en terugzetten (HomePod "geel bolleke"); dan haalt Apple alles opnieuw op (FiDel 10/12). To-do (na GO): bridge v0.10.1 vult een dubbele naam vanzelf aan met de kamer, bv. "Leeslampjes (B&B)".
 5. **Zwevende ingang** (sensor nog niet aangesloten) = valse beweging en lampen die blijven branden: zone zonder sensor uitschakelbaar maken met interne pull-down (ACCESS v0.3.9 "PIR: nee").
 6. **Eenheden in `/json` gelijk over alle controllers** (heap in KB, zoals ROOM); bij een nieuwe sketch nakijken.
 7. **DC-stijgleidingen: zwart = +, groen-geel = − (min), niet de aarding** (restkabel zonnepanelen, 6 mm²). Bij elke kast zichtbare stukken rood/zwart maken en groen-geel labelen "DC − (min), GEEN aarding". Verdeling en afspraak: [ARCHITECTUUR §5](ARCHITECTUUR.md#dc-verdeling-in-de-schuur-5-v-12-v-24-v).
@@ -56,7 +56,7 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 ### Documentatie voor Maarten (afspraak 19/12/2026)
 
 - **Eén document voor Maarten:** het Claude Doc [SCHuur: hoe ze slim werkt](https://claude.ai/artifact/N2LbdR1Zkx2U8VWciCiRHu) is de **originele versie**. [`UITLEG_VOOR_MAARTEN.md`](UITLEG_VOOR_MAARTEN.md) is er een markdown-kopie van.
-- **Na elke wijziging in het doc** de kopie bijwerken: het doc exporteren naar markdown, de beeldplaatshouders vervangen door echte links (schakelaartjes in `docs/fotos/`, B&B-foto's uit `ESP32C6_ROOMS/docs/fotos/`) en pushen. Nooit alleen de kopie aanpassen.
+- **Na elke wijziging in het doc** de kopie bijwerken: het doc exporteren naar markdown, de beeldplaatshouders vervangen door echte links (schakelaartjes in `docs/fotos/`, gastenkamer-foto's uit `ESP32C6_ROOMS/docs/fotos/`) en pushen. Nooit alleen de kopie aanpassen.
 - Technische documenten (voor FiDel en AI) blijven in hun eigen repo.
 
 ## 2. Het systeem in het kort
@@ -65,15 +65,15 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 
 | Controller | Adres | Repo | Versie (23/11) |
 |---|---|---|---|
-| RPi (portaal + Matter-bridge) | 192.168.0.50:3000 | deze repo, `ESP32_Zarlar/zarlar-rpi/` | server.js v2.16 (buitenlichten ACCESS1–3 en B&B in Apple Home, 9/12), matterbridge-zarlar v0.10 |
+| RPi (portaal + Matter-bridge) | 192.168.0.50:3000 | deze repo, `ESP32_Zarlar/zarlar-rpi/` | server.js v2.16 (buitenlichten ACCESS1–3 en gastenkamer in Apple Home, 9/12), matterbridge-zarlar v0.10 |
 | Dashboard (matrix 16×16, logging) | 192.168.0.60 | deze repo, `ESP32_Zarlar/ESP32_C6_Zarlar_Dashboard_Matrix/` | v6.6 (wifi-herstel) |
 | HVAC | 192.168.0.70 | `ESP32C6_HVAC` | v2.2 (wifi-herstel, versie zichtbaar, OTA-herstart) |
 | ECO-boiler | 192.168.0.71 | `ESP32C6_ECO-boiler` | v2.1 (idem) |
 | S-OUTSIDE | .72 (gereserveerd) | — | alleen een idee |
 | Smart Energy | 192.168.0.73 · `smart-energy.local` | `ESP32C6_Smart-Energy` | v1.31 (idem + AP `ENERGY-Setup`) |
-| ROOM (B&B … Zitplaats) | .75–.81 (room80 = Eetplaats) | `ESP32C6_ROOMS` | v3.6.2 |
+| ROOM (Gastenkamer … Zitplaats) | .75–.81 (room80 = Eetplaats) | `ESP32C6_ROOMS` | v3.6.2 |
 | ACCESS1/2/3 | .82/.83/.84 | `ESP32C6_ACCESS` | v0.3.2 (wifi-herstel); Photon R8-ACCESS nog actief |
-| Photon-rooms | Particle Cloud + Cloudflare Worker | `PHOTON_ROOMS` | nog in productie, behalve de B&B |
+| Photon-rooms | Particle Cloud + Cloudflare Worker | `PHOTON_ROOMS` | nog in productie, behalve de gastenkamer |
 
 **Dashboard-matrix:** rij 0 HVAC · 1 ECO · 2 S-ENERGY · 3 ACCESS (W·Z·N·O) · 4 scheiding · 5–11 rooms · 12–15 leeg.
 
@@ -98,8 +98,8 @@ Na een stroompanne start de ESP32 in ±1 s, de router pas na 1–3 min. HVAC, EC
 
 ## 4. Open punten (deze repo)
 
-- **Apple Home: elk element een apart toestel (FiDel 9/12).** Elke lamp, sensor of schakelaar van een room of systeem verschijnt als **apart toestel met eigen naam**, niet als onderdeel van één samengesteld toestel (Apple toont de namen van onderdelen niet). Gedaan: buitenlichten (bridge v0.9.1), B&B (bridge v0.10, `apart: true` in `ROOMS_APPLE`). De bridge staat in de umbrella-repo (`matterbridge-zarlar`). **Nog om te zetten:** Eetplaats (room80: `apart: true` in `ROOMS_APPLE`), HVAC en ECO-boiler (nu samengestelde toestellen). Na het omzetten de toestellen één keer opnieuw aan een kamer toewijzen in Apple Home. Elke nieuwe room of controller meteen apart.
-- **Overnamedocumentatie (17/11):** plan v0.1 in [`OVERNAME_PLAN.md`](OVERNAME_PLAN.md), wacht op de antwoorden van FiDel (§6). Eerste stap: inventaris van de technische kasten, daarna de noodkaart van de B&B-kast als proef met Maarten.
+- **Apple Home: elk element een apart toestel (FiDel 9/12).** Elke lamp, sensor of schakelaar van een room of systeem verschijnt als **apart toestel met eigen naam**, niet als onderdeel van één samengesteld toestel (Apple toont de namen van onderdelen niet). Gedaan: buitenlichten (bridge v0.9.1), gastenkamer (bridge v0.10, `apart: true` in `ROOMS_APPLE`). De bridge staat in de umbrella-repo (`matterbridge-zarlar`). **Nog om te zetten:** Eetplaats (room80: `apart: true` in `ROOMS_APPLE`), HVAC en ECO-boiler (nu samengestelde toestellen). Na het omzetten de toestellen één keer opnieuw aan een kamer toewijzen in Apple Home. Elke nieuwe room of controller meteen apart.
+- **Overnamedocumentatie (17/11):** plan v0.1 in [`OVERNAME_PLAN.md`](OVERNAME_PLAN.md), wacht op de antwoorden van FiDel (§6). Eerste stap: inventaris van de technische kasten, daarna de noodkaart van de gastenkamerkast als proef met Maarten.
 - **Logging: elke controller post zelf naar zijn Google Sheet (FiDel 4/12).** Keert de keuze van maart 2026 om (alles via het Dashboard). Waarom: het Dashboard toont dan alleen nog de matrix; het bewegingsvenster valt samen met het loginterval. **Patroon:** Vakantiehuizen en ACCESS v0.3.5+ (`gas_url` + loginterval in `/settings`, standaard 10 min). **Stand 9/12:** Vakantiehuizen en ACCESS loggen zelf; R-EETPL, S-HVAC en S-ECO nog via het Dashboard (om de 5 min); S-ENERGY: Sheets-URL in het Dashboard nakijken. **Volgorde:** ROOM → HVAC → S-ENERGY → ECO, elk in zijn eigen gesprek, telkens met heapmeting (HTTPS ±40–50 kB tijdens de post). **Dashboard:** per controller stoppen met posten zodra die zelf logt (anders dubbele rijen): Sheets-URL van die controller leegmaken in `/settings`; voor de ROOMs is er één gezamenlijke URL (`room_script_url`), dus alle ROOMs tegelijk omschakelen of het Dashboard aanpassen. Als alles zelf logt: Sheets-code uit het Dashboard (eigen versie).
 - **Dashboard v6.4:** 48 u-test (heap) en rij 3 (buitenverlichting) in de praktijk bekijken.
 - **Dashboard:** HOME/UIT-tegel via de RPi (`/home_json`, `/set_home_global`), nieuwe matrixlegende.

@@ -59,14 +59,14 @@ Alles in deze repo onder `docs/overname/`, behalve wat geheim is.
 5. **`TOEGANG.md`** — **alleen** een lijst van *welke* accounts er zijn en *waar* de gegevens liggen (wachtwoordbeheerder of verzegelde envelop). **Nooit wachtwoorden of tokens in de repo.**
 6. **`RESERVE.md`** — welke reserveonderdelen er zijn, hoeveel, en waar ze liggen: voorgeprogrammeerde ESP32's, Powerpixels, shields, voedingen, zekeringen.
 7. **`EIGEN_HARDWARE.md`** — per eigen print: doel, schema en print (PDF + ontwerpbestanden), onderdelenlijst, gekende fixes (bv. het fix-draadje naar +12V) en waar je ze laat maken.
-8. **`AFBOUW.md`** — per deel van het systeem: kan het weg, en wat komt er dan in de plaats? Bijvoorbeeld licht via gewone schakelaars, een commerciële thermostaat. Ook wat zeker moet blijven werken (verwarming, ventilatie, buitenlicht B&B).
+8. **`AFBOUW.md`** — per deel van het systeem: kan het weg, en wat komt er dan in de plaats? Bijvoorbeeld licht via gewone schakelaars, een commerciële thermostaat. Ook wat zeker moet blijven werken (verwarming, ventilatie, buitenlicht gastenkamer).
 
 ## 5. Volgorde (één stap per keer, met feedback ertussen)
 
 | Stap | Wat | Wie |
 |---|---|---|
 | 1 | Lijst van alle technische kasten en hun plaats, met foto's | FiDel levert, Claude zet om in `INVENTARIS.md` |
-| 2 | **Eerste noodkaart: de B&B-kast** (nu toch in opbouw), als proef | Claude stelt op, FiDel verbetert |
+| 2 | **Eerste noodkaart: de gastenkamerkast** (nu toch in opbouw), als proef | Claude stelt op, FiDel verbetert |
 | 3 | **Proef met Maarten:** hij voert de noodkaart uit zonder hulp. Wat onduidelijk is, passen we aan | Maarten + FiDel |
 | 4 | Noodkaarten voor de andere kasten, met dezelfde opbouw | Claude + FiDel |
 | 5 | `TOEGANG.md` en de wachtwoorden op een veilige plek | FiDel (Claude alleen de lijst) |
