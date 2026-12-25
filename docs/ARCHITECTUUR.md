@@ -92,7 +92,7 @@ Alle controllers hebben een **vast IP-adres** in het thuisnetwerk.
 
 | Connector | Waarvoor |
 |---|---|
-| RoomSense (RJ45) | Sensorbox in de kamer: DS18B20, DHT22, PIR, LDR |
+| RoomSense (RJ45) | Sensorbox in de kamer: DS18B20, DHT22, PIR, LDR. Elke zone met een controller heeft er een |
 | Option (RJ45) | Extra's: tweede PIR, thermostaatcontact, vrije pinnen |
 | T-bus | DS18B20-temperatuursensoren (één draad voor meerdere sensoren) |
 | Pixel-line | Adresseerbare leds en Powerpixels (zie hieronder) |
@@ -103,10 +103,44 @@ Alle controllers hebben een **vast IP-adres** in het thuisnetwerk.
 - **Gouden regel:** een ESP32-pin krijgt nooit meer dan **3,3 V**.
 - **Kamers:** wat er in elke room zit (en wat bewust niet), staat in de [ROOM-standaard](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/ROOM_STANDAARD.md).
 
+### 230 V in de schuur (stand 25/12/2026)
+
+Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat. Net: **3×230 V zonder nulleider**.
+
+**Hoofdkast (kelder, aan de keldertrap)**
+
+- Hoofddifferentieel: Schneider FREEDIF DIF440030, 40 A, 30 mA, type A, 4-polig. Op een net zonder nulleider werkt de testknop alleen als de juiste klemmen aangesloten zijn ([uitleg van Schneider](https://www.se.com/be/fr/faqs/FAQ000185274)).
+- Daarachter 13 automaten, onder meer:
+
+| Automaat | Voedt |
+|---|---|
+| C32, 3-polig | onderverdeelkast 1 (toilet inkom) |
+| C25, 3-polig | onderverdeelkast 2 (verdieping) |
+| C25, 3-polig | fornuis |
+| C20, 2-polig, "ZLVS" | de drie voedingen van 5, 12 en 24 V, elk op een eigen stopcontact |
+| C20, 2-polig, "HVAC" | HVAC (welke toestellen: te bevestigen) |
+
+**Onderverdeelkast 1 (toilet inkom)**
+
+- C25, 3-polig: laadpaal.
+- C20, 2-polig, telkens één kring: gastenkamer, e-bikes en poort, inkom, werkblad, wasmachine 1, wasmachine 2.
+
+**Onderverdeelkast 2 (verdieping)**
+
+- Automaat C40, 3-polig, met een eigen differentieel (40 A, 30 mA, type A).
+- C20 slaapkamer en dampkap; badkamer en pompen (waarde te bevestigen); C20 eco-boiler met kWh-teller (Eltako WSZ12D-32A).
+- **"DOUCHE":** was bedoeld voor een doorstromer die er niet komt. Deze automaat wordt weggenomen.
+
+**Eco-boiler, weerstand van 2 kW:** schakelt met zijn eigen thermostaat. De twee SSR's boven onderverdeelkast 2 zijn nooit in gebruik genomen: er is geen 230 V op aangesloten. Ze worden weggenomen. De controller S-ECO stuurt alleen de zonnepomp.
+
+**Laadpaal:** Tesla Wall Connector Gen 3. Aansluiting, instelling en vermogen staan in [Tesla/README](https://github.com/FidelDworp/ESP32C6_Smart-Energy/blob/main/Tesla/README.md#de-laadpaal).
+
+**Nog te bevestigen:** de dikte van de kabels naar beide onderverdeelkasten, naar de laadpaal en achter de C20 "ZLVS".
+
 ### DC-verdeling in de schuur (5 V, 12 V, 24 V)
 
-- **Kelder:** drie metalen voedingskastjes (5 V, 12 V, 24 V), gevoed via één 230V/16A-lijn met hoofdschakelaar in de zekeringkast aan de keldertrap. **Eerst daar afzetten** vóór je een kastje opent.
-- **Stijgleidingen:** per spanning een dubbele leiding van **6 mm²** van de kelder naar de **DC-hoofdzekeringkast in de badkamer** erboven.
+- **Kelder:** drie metalen voedingskastjes (5 V, 12 V, 24 V), gevoed via één kring van 230 V met een **automaat C20 ("ZLVS")** in de hoofdkast aan de keldertrap (geen 16 A, zoals hier vroeger stond). **Eerst daar afzetten** vóór je een kastje opent.
+- **Stijgleidingen:** per spanning een dubbele leiding van **6 mm²** (te bevestigen: het kunnen ook bundels van 2,5 mm² zijn) van de kelder naar de **DC-hoofdzekeringkast in de badkamer** erboven.
 - **Vanuit de badkamer** vertrekken de drie kabeltrossen in twee richtingen:
   1. langs de **zuidmuur naar de westmuur**, tot in de **noordwesthoek van de B&B** (ACCESS2);
   2. **onder de badkamervloer naar de oostmuur**, tot **boven de buitendeur van de B&B** (kast met de B&B-room en ACCESS3).
