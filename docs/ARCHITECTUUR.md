@@ -123,13 +123,13 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 | E6 | C20 | keuken, vaatwasser en drinkwater |
 | E7 | C20 | keuken, kookeiland |
 | E8 | C20 "ZLVS" | de drie voedingen van 5, 12 en 24 V, elk op een eigen stopcontact |
-| E9 | C20 "HVAC" | HVAC en vloerverwarming (welke toestellen: te bevestigen) |
-| E10 | C20 | kelder, stopcontacten en verlichting |
+| E9 | C20 "HVAC" | HVAC, vloerverwarming en de boiler in de kelder |
+| E10 | C20 | kelder, stopcontacten |
 | E11 | C25, 3-polig | fornuis |
 | E12 | C32, 3-polig | onderverdeelkast 1 (toilet inkom), kabel 5 × 6 mm² |
 | E13 | C25, 3-polig | onderverdeelkast 2 (verdieping), kabel 5 × 6 mm² |
 
-- **⚠️ In dezelfde kelderruimte** zitten volgens het plan ook twee kringen van de woning (B2.1 en A17.1). Die blijven onder spanning als de hoofdschakelaar van de schuur uit staat.
+- **⚠️ In dezelfde kelderruimte** zitten volgens het plan ook twee kringen van de woning (B2.1, weerstand van de boiler van de woning, en A17.1, volgens de tekening de warmtepomp). Die blijven onder spanning als de hoofdschakelaar van de schuur uit staat.
 
 **Onderverdeelkast 1 (toilet inkom)**
 
@@ -139,14 +139,14 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 **Onderverdeelkast 2 (verdieping)**
 
 - Automaat C40, 3-polig, met een eigen differentieel (40 A, 30 mA, type A).
-- C20 slaapkamer en dampkap; badkamer en pompen (waarde te bevestigen); C20 eco-boiler met kWh-teller (Eltako WSZ12D-32A).
+- C20 slaapkamer, dampkap keuken en dakraam (Fakro) boven de inkom; badkamer en pompen (waarde te bevestigen); C20 eco-boiler met kWh-teller (Eltako WSZ12D-32A).
 - **"DOUCHE":** was bedoeld voor een doorstromer die er niet komt. Deze automaat wordt weggenomen.
 
 **Eco-boiler, weerstand van 2 kW:** schakelt met zijn eigen thermostaat. De twee SSR's boven onderverdeelkast 2 zijn nooit in gebruik genomen: er is geen 230 V op aangesloten. Ze worden weggenomen. De controller S-ECO stuurt alleen de zonnepomp.
 
 **Laadpaal:** Tesla Wall Connector Gen 3. Aansluiting, instelling en vermogen staan in [Tesla/README](https://github.com/FidelDworp/ESP32C6_Smart-Energy/blob/main/Tesla/README.md#de-laadpaal).
 
-**Nog te bevestigen:** de dikte van de kabels naar de laadpaal en achter de C20 "ZLVS", en of de dampkap op E7 of op de kring van de slaapkamer zit (beide opschriften noemen ze).
+**Nog te bevestigen:** de dikte van de kabels naar de laadpaal en achter de C20 "ZLVS", en van de draad naar het dakraam. Vaste verlichting op 230 V is er niet, enkel staande lampen in slimme stopcontacten.
 
 ### DC-verdeling in de schuur (5 V, 12 V, 24 V)
 
