@@ -197,7 +197,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 
 **Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
 
-1. **Voeding in de kelder.** Drie voedingen zetten 230 V (16 A) om: 24 V (6,5 A, 150 W), 12 V (16,7 A, 200 W) en 5 V (70 A, 350 W). Elke voeding heeft haar eigen rij klemmen, met een zekering per uitgang.
+1. **Voeding in de kelder.** Drie voedingen zetten 230 V om, via een automaat van 20 A (C20): 24 V (6,5 A, 150 W), 12 V (16,7 A, 200 W) en 5 V (20 A, 100 W). Elke voeding heeft haar eigen rij klemmen, met een zekering per uitgang.
 2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de verdeelkast in de westwand van de badkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg bijna niet zakt.
 3. **Verdeelkast in de badkamer.** Daar komt elke spanning op een eigen klemmenstrook, met kleine zekeringen (0,75 mm²-draadjes) per vertrek. Alle minnen (GND) komen samen op een gemeenschappelijke strook.
 4. **Power Boxen.** Van daaruit gaat een 2G6-kabel naar een Power Box voor 24 V en een voor 12 V. Elke Power Box heeft weer 7 uitgangen met elk een zekering van 0,5 mm², voor de controllers en lampen in de buurt.
@@ -233,7 +233,7 @@ Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervan
 
 *Image: 3 voedingskasten in de SCH kelder*
 
-*De drie voedingskasten in de kelder van de SCHuur. Op de deur staat wat erin gaat en eruit komt: 230 V (16 A) in, en 5 V (70 A), 12 V (13 A) en 24 V (6,5 A) gelijkstroom uit.*
+*De drie voedingskasten in de kelder van de SCHuur. Op de deuren staat wat erin gaat en eruit komt: 230 V (16 A) in, en 5 V (70 A), 12 V (13 A) en 24 V (6,5 A) gelijkstroom uit. Die opschriften zijn ouder: de 230 V komt nu van een automaat van 20 A, en de 5V-voeding van 70 A is vervangen door een van 20 A.*
 
 *Image: Eén van de 3 voedingskasten in de SCH kelder*
 
@@ -599,7 +599,7 @@ Een boiler van 490 liter krijgt warmte van de zonnecollector op het dak en van d
 
 *Image: 40A SSR module voor ECO boiler bediening (R-INKOM)*
 
-*De 40 A SSR (halfgeleiderrelais) die de ECO-boiler schakelt. Hij hangt bij R-INKOM.*
+*De 40 A SSR (halfgeleiderrelais) die de ECO-boiler zou schakelen. Hij hangt bij R-INKOM, maar is nooit in gebruik genomen: de boiler schakelt met zijn eigen thermostaat.*
 
 *Image: Eerste ECO-boiler controller (OEG)*
 
@@ -890,7 +890,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Image: SSRs boven aan R-INKOM in meterkast*
 
-*De SSR’s (halfgeleiderrelais) bovenaan bij R-INKOM, in de meterkast.*
+*De SSR’s (halfgeleiderrelais) bovenaan bij R-INKOM, in de meterkast. Ze zijn nooit in gebruik genomen.*
 
 *Image: Bedradingsschema INKOM en OUTSIDE*
 
@@ -1229,7 +1229,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
 - [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de gastenkamer.
-- [ ] **Stroombegrenzing van de voedingen nakijken** (vooral de 5V van 70 A): blijft die onder wat de samengevoegde aders van 6 mm² aankunnen? Op de dikke kabels zit geen aparte zekering.
+- [ ] **Stroombegrenzing van de voedingen nakijken** (vooral de 5 V): blijft die onder wat de samengevoegde aders van 6 mm² aankunnen? Op de dikke kabels zit geen aparte zekering.
 
 ## Meer lezen
 
