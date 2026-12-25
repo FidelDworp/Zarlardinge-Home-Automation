@@ -53,7 +53,7 @@ Een korte cursus over de netwerken van onze drie plekken: **Zarlardinge** (thuis
 ```
 
 - **Eén netwerk** voor woning en schuur: alle toestellen zien elkaar rechtstreeks.
-- **Vaste adressen (in de controller zelf ingesteld):** .50 RPi · .60 Dashboard · .70 HVAC · .71 ECO · .72 (gereserveerd) · .73 Smart Energy · .75 B&B · .76 Badkamer · .77 Inkom · .78 Keuken · .79 Wasplaats · .80 Eetplaats · .81 Zitplaats · .82–.84 ACCESS1–3. Volledige lijst: [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md).
+- **Vaste adressen (in de controller zelf ingesteld):** .50 RPi · .60 Dashboard · .70 HVAC · .71 ECO · .72 (gereserveerd) · .73 Smart Energy · .75 Gastenkamer · .76 Badkamer · .77 Inkom · .78 Keuken · .79 Wasplaats · .80 Eetplaats · .81 Zitplaats · .82–.84 ACCESS1–3. Volledige lijst: [UITLEG_VOOR_MAARTEN.md](UITLEG_VOOR_MAARTEN.md).
 - **Niet vast (DHCP):** gsm's, laptops, tv, de Tesla-proxy (vind hem op naam: `tesla-key-esp32.local`), en je eigen toestellen.
 - **Afspraak:** gebruik **nooit** een adres tussen .50 en .84 voor iets anders. Wil je zelf een toestel met een vast adres, spreek eerst een nummer af (onder .100).
 
