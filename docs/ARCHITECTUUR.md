@@ -110,15 +110,26 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 **Hoofdkast (kelder, aan de keldertrap)**
 
 - Hoofddifferentieel: Schneider FREEDIF DIF440030, 40 A, 30 mA, type A, 4-polig. Op een net zonder nulleider werkt de testknop alleen als de juiste klemmen aangesloten zijn ([uitleg van Schneider](https://www.se.com/be/fr/faqs/FAQ000185274)).
-- Daarachter 13 automaten, onder meer:
+- Voeding: kabel van 5 × 10 mm² uit de verdeelkast van de woning, via een tussenteller.
+- Daarachter 13 automaten. De nummers komen van het eendraadschema van 2018 (kast E = hoofdkast, F = toilet inkom, G = verdieping):
 
-| Automaat | Voedt |
-|---|---|
-| C32, 3-polig | onderverdeelkast 1 (toilet inkom) |
-| C25, 3-polig | onderverdeelkast 2 (verdieping) |
-| C25, 3-polig | fornuis |
-| C20, 2-polig, "ZLVS" | de drie voedingen van 5, 12 en 24 V, elk op een eigen stopcontact |
-| C20, 2-polig, "HVAC" | HVAC (welke toestellen: te bevestigen) |
+| Kring | Automaat | Voedt |
+|---|---|---|
+| E1 | C20 | zitplaats, audio en video |
+| E2 | C20 | keuken, waterverwarmer |
+| E3 | C20 | keuken, ovens, frigo's en wifi |
+| E4 | C20 | keuken, werkblad |
+| E5 | C20 | eetplaats en zitplaats, muur |
+| E6 | C20 | keuken, vaatwasser en drinkwater |
+| E7 | C20 | keuken, kookeiland |
+| E8 | C20 "ZLVS" | de drie voedingen van 5, 12 en 24 V, elk op een eigen stopcontact |
+| E9 | C20 "HVAC" | HVAC en vloerverwarming (welke toestellen: te bevestigen) |
+| E10 | C20 | kelder, stopcontacten en verlichting |
+| E11 | C25, 3-polig | fornuis |
+| E12 | C32, 3-polig | onderverdeelkast 1 (toilet inkom), kabel 5 × 6 mm² |
+| E13 | C25, 3-polig | onderverdeelkast 2 (verdieping), kabel 5 × 6 mm² |
+
+- **⚠️ In dezelfde kelderruimte** zitten volgens het plan ook twee kringen van de woning (B2.1 en A17.1). Die blijven onder spanning als de hoofdschakelaar van de schuur uit staat.
 
 **Onderverdeelkast 1 (toilet inkom)**
 
@@ -135,7 +146,7 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 
 **Laadpaal:** Tesla Wall Connector Gen 3. Aansluiting, instelling en vermogen staan in [Tesla/README](https://github.com/FidelDworp/ESP32C6_Smart-Energy/blob/main/Tesla/README.md#de-laadpaal).
 
-**Nog te bevestigen:** de dikte van de kabels naar beide onderverdeelkasten, naar de laadpaal en achter de C20 "ZLVS".
+**Nog te bevestigen:** de dikte van de kabels naar de laadpaal en achter de C20 "ZLVS", en of de dampkap op E7 of op de kring van de slaapkamer zit (beide opschriften noemen ze).
 
 ### DC-verdeling in de schuur (5 V, 12 V, 24 V)
 
