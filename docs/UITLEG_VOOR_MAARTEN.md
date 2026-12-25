@@ -56,7 +56,7 @@ Maarten, dit is de uitleg bij de slimme installatie in jouw SCHuur: welke toeste
 
 Heb je maar vijf minuten? Dit moet je weten. De rest van het document is uitleg, voor wie meer wil weten.
 
-1. **In de B&B werken je gewone schakelaars altijd.** Ze hangen rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”). Of de andere kamers ook zulke schakelaars krijgen, beslissen we samen.
+1. **In de gastenkamer werken je gewone schakelaars altijd.** Ze hangen rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”). Of de andere kamers ook zulke schakelaars krijgen, beslissen we samen.
 2. **Overal lage spanning.** Lampen, schakelaars en controllers werken op 5, 12 of 24 V gelijkstroom. Daar krijg je geen schok van. De 230 V voor de verlichting blijft in de kelder, in drie metalen voedingskasten. Boven is er alleen 230 V aan de stopcontacten.
 3. **Eén hoofdschakelaar zet alles af.** Die zit in de zekeringkast aan de keldertrap en voedt de drie voedingskasten. Zet hem af voor je iets opendoet.
 4. **Zekeringen zoals in een auto.** Elke lichtkring heeft er een, in de DC-zekeringkast in de badkamer en in de kasten zelf. Springt er een, vervang hem door een van dezelfde waarde, nooit zwaarder. Springt hij opnieuw, laat hem dan uit.
@@ -66,15 +66,15 @@ Het systeem werkt niet zoals een gewone elektrische installatie. Elke kamer heef
 
 ## Als er iets misloopt
 
-Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn instellingen, ook na een stroompanne. Je gewone schakelaars in de B&B werken zolang er 12 V is.
+Bijna alles herstelt zichzelf na een herstart. Elke controller onthoudt zijn instellingen, ook na een stroompanne. Je gewone schakelaars in de gastenkamer werken zolang er 12 V is.
 
 | Waar | Wat je merkt | Wat je doet |
 | --- | --- | --- |
 | Kastje inkomhal (Telenet-modem) | Niets bereikbaar, geen Wi-Fi in WONing en SCHuur | Stekker van de modem 10 s uit en weer in. Wacht 5 minuten: de controllers zoeken zelf opnieuw verbinding. |
 | Kelder (voedingen 5, 12, 24 V) | Alle lampen van één spanning tegelijk uit, ook met de schakelaar | Kijk de hoofdschakelaar in de zekeringkast aan de keldertrap na. Open nooit een voedingskastje zonder die eerst af te zetten. Bel Daan. |
-| DC-zekeringkast badkamer | Een hele tak (richting B&B of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en Daan bellen. |
-| Kast boven de B&B-deur | Eén lichtkring in de B&B blijft uit | Probeer de schakelaar. Werkt die ook niet: zekering van die kring nakijken. |
-| Kast boven de B&B-deur | Lampen reageren niet meer op Apple/Google Home of op beweging, schakelaars werken wel | De B&B-controller hangt. Open `http://192.168.0.75`. Opent die niet: de 5V-zekering van de controllers 10 s eruit en terug. |
+| DC-zekeringkast badkamer | Een hele tak (richting gastenkamer of richting zuid/west) zonder licht | Kijk welke zekering gesprongen is. Vervang ze door een gelijke, niet zwaarder. Springt ze opnieuw: laten staan en Daan bellen. |
+| Kast boven de gastenkamerdeur | Eén lichtkring in de gastenkamer blijft uit | Probeer de schakelaar. Werkt die ook niet: zekering van die kring nakijken. |
+| Kast boven de gastenkamerdeur | Lampen reageren niet meer op Apple/Google Home of op beweging, schakelaars werken wel | De gastenkamer-controller hangt. Open `http://192.168.0.75`. Opent die niet: de 5V-zekering van de controllers 10 s eruit en terug. |
 | Wandkasten van de Photon-rooms | Een oude kamer reageert niet meer | Meestal ligt het internet of de Particle Cloud plat; dat herstelt zich vanzelf. Anders de voeding van die Photon 10 s onderbreken. |
 | Mijn slaapkamer (HVAC, ECO, Smart Energy) | Rode rij op het Dashboard, of een alarmmail | Stekker van dat bordje 10 s uit en terug. De echte verwarming hangt nog niet van de HVAC af. |
 | Zitplaats (Dashboard en RPi) | Geen Apple Home, geen Portal, geen logging | Stekker van de RPi of het Dashboard 10 s uit en terug. Wacht 3 minuten. De kamers en de verwarming werken intussen gewoon verder. |
@@ -134,12 +134,12 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | R5-WASPL | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | via de cloud (later 192.168.0.79) | Photon |
 | R6-EETPL | Wandkast op de westmuur | Licht en sensoren van de eetplaats | via de cloud (later 192.168.0.80) | Photon |
 | R7-ZITPL | In de tv-muur, links van de kachel | Muurspots en de RGB-strips achter de tv, met relais, en de sensoren van de zitplaats. Wordt vervangen door PowerPixels met de nieuwe controller | via de cloud (later 192.168.0.81) | Photon |
-| ROOM B&B | Kast boven de ingangsdeur van de B&B | Licht, verwarmingsvraag, ventilatie en sensoren van de B&B | 192.168.0.75 | Draait |
+| ROOM gastenkamer | Kast boven de ingangsdeur van de gastenkamer | Licht, verwarmingsvraag, ventilatie en sensoren van de gastenkamer | 192.168.0.75 | Draait |
 | ROOM Eetplaats (testbord) | Eetplaats, op de bank aan de eettafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit. De echte Eetplaats-controller is nog de Photon R6-EETPL | 192.168.0.80 | Test |
 | R8-ACCESS | In mijn slaapkamer | Buitenlicht met bewegingsmelders, muren zuid en west, ook het terraslicht. Geeft de toestand van de muren door aan het Dashboard. Wordt vervangen door ACCESS1 | via de cloud | Photon |
 | ACCESS1 | Komt in de houten wand op de westmuur, achter de zithoek van de dressing, in de plaats van R8-ACCESS | Buitenlicht met bewegingsmelders, muren zuid en west. Nu doet de Photon R8-ACCESS in de slaapkamer dat | 192.168.0.82 | Gepland |
-| ACCESS2 | Noordwesthoek van de B&B | Buitenlicht met bewegingsmelder, muur noord | 192.168.0.83 | Gepland |
-| ACCESS3 | Kast boven de ingangsdeur van de B&B | Buitenlicht met bewegingsmelders, muur oost | 192.168.0.84 | Draait |
+| ACCESS2 | Noordwesthoek van de gastenkamer | Buitenlicht met bewegingsmelder, muur noord | 192.168.0.83 | Gepland |
+| ACCESS3 | Kast boven de ingangsdeur van de gastenkamer | Buitenlicht met bewegingsmelders, muur oost | 192.168.0.84 | Draait |
 
 In het Claude Doc zijn de rijen van de oude Photons roze en die van de nieuwe ESP32-controllers groen; hier zie je het aan de kolom Stand. Per groep (systemen, kamers, buitenlicht) staat eerst de Photon en daarna de ESP32 die hem vervangt.
 
@@ -159,8 +159,8 @@ De SCHuur is geen systeem uit een doos. Ik heb het stap voor stap zelf ontworpen
 
 Ik zet ze in de volgorde die jij belangrijk vindt: eerst **veiligheid**, dan **eenvoud**, dan **wat het kost**, en als laatste **mijn eigen uitvindingen**.
 
-- **Geen 230 V aan de lampen.** De verlichting en de controllers werken op 5, 12 en 24 V gelijkstroom, uit drie voedingen in de kelder. Dat is veilig om aan te raken, ook voor gasten in de B&B.
-- **Faalveilige schakelaars.** Jouw gewone schakelaars in de B&B hangen parallel over de lampuitgang. Werkt de controller of de Wi-Fi niet, dan doet de schakelaar het nog altijd. Elke lamp op een PowerPixel kan zo overbrugd worden (zie verder).
+- **Geen 230 V aan de lampen.** De verlichting en de controllers werken op 5, 12 en 24 V gelijkstroom, uit drie voedingen in de kelder. Dat is veilig om aan te raken, ook voor onze gasten.
+- **Faalveilige schakelaars.** Jouw gewone schakelaars in de gastenkamer hangen parallel over de lampuitgang. Werkt de controller of de Wi-Fi niet, dan doet de schakelaar het nog altijd. Elke lamp op een PowerPixel kan zo overbrugd worden (zie verder).
 - **Brandveilig gemonteerd.** De elektronica zit op Trespa, de stroomverdeling op aluminium, met een zekering per lichtkring (zie het volgende hoofdstuk).
 - **Elke controller werkt ook alleen.** Valt het netwerk, de RPi of het Dashboard uit, dan blijft elke kamer gewoon regelen.
 - **Lokaal, zonder cloud.** Alles draait in huis: de controllers, het Dashboard en de Raspberry Pi. Geen fabrikant kan zijn dienst stopzetten en zo je licht of verwarming uitschakelen. Dat heb ik geleerd van de Aqara-hub en de Particle Cloud.
@@ -181,7 +181,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 
 **Waarom ik het zo deed**
 
-- **Veel veiliger voor gasten en kinderen.** Aan een lamp, een schakelaar of een draad in de B&B staat nergens 230 V.
+- **Veel veiliger voor gasten en kinderen.** Aan een lamp, een schakelaar of een draad in de gastenkamer staat nergens 230 V.
 - **Ledlampen werken van nature op gelijkstroom.** Een 230V-ledlamp heeft een ingebouwde voeding. Daarin gaat energie verloren als warmte, en meestal maakt ze de lamp ook moeilijk of niet dimbaar. Hier zit die voeding centraal in de kelder in plaats van in elke lamp. Zo zijn alle leds makkelijk en zuinig te dimmen.
 - **Dimmen en schakelen is eenvoudig, en veel goedkoper** met een PowerPixel. Er komt geen duur gekeurd 230V-relais of -dimmer per lamp aan te pas.
 - **Licht, ook bij een stroompanne.** Ledlampen op laagspanning verbruiken weinig. Komt er ooit een periode met blackouts, dan kunnen we de verlichting eenvoudig en lang uit een thuisbatterij voeden, zonder omvormer naar 230 V. Dat kan omdat de 230V-kring voor de ZLVS een aparte kring is, die alleen de drie voedingen in de kelder voedt: de batterij komt dan gewoon in de plaats van die voedingen.
@@ -221,15 +221,15 @@ Ik weet dat je bang bent voor brand. Dat neem ik ernstig. Ik heb 36 jaar bij Hon
 
 Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervangen. Springt er een, vervang ze dan door een van **dezelfde waarde**, nooit zwaarder. Springt ze opnieuw, laat ze dan uit en zoek de oorzaak.
 
-**Zo ziet dat eruit in de praktijk.** Hieronder de montageplaat van de B&B-kast, voor ze in haar aluminium kast ging. Meer foto’s van de kasten, open en op hun plaats, staan bij elk systeem verderop: de B&B-kast op tafel met haar geplooide aluminium plaat (bij de B&B), en de kast van de Wasplaats en ACCESS in de houten wand.
+**Zo ziet dat eruit in de praktijk.** Hieronder de montageplaat van de gastenkamerkast, voor ze in haar aluminium kast ging. Meer foto’s van de kasten, open en op hun plaats, staan bij elk systeem verderop: de gastenkamerkast op tafel met haar geplooide aluminium plaat (bij de gastenkamer), en de kast van de Wasplaats en ACCESS in de houten wand.
 
-*Image: Trespa-montageplaat van de B&B-kast*
+*Image: Trespa-montageplaat van de gastenkamer-kast*
 
-*De witte Trespa-plaat van de B&B-kast, nog op tafel. Links de klemmen met zekeringen voor 5, 12 en 24 V, daarna de controllers van ACCESS3 en de B&B (onder de blauwe kapjes) en de PowerPixels. Daarboven de bedradingstekening. Niets zit op hout: alles op Trespa, en die plaat gaat in een aluminium kast.*
+*De witte Trespa-plaat van de gastenkamerkast, nog op tafel. Links de klemmen met zekeringen voor 5, 12 en 24 V, daarna de controllers van ACCESS3 en de gastenkamer (onder de blauwe kapjes) en de PowerPixels. Daarboven de bedradingstekening. Niets zit op hout: alles op Trespa, en die plaat gaat in een aluminium kast.*
 
-*Image: De open aluminium kast van de B&B met de Trespa-plaat*
+*Image: De open aluminium kast van de gastenkamer met de Trespa-plaat*
 
-*Dezelfde plaat, nu in haar aluminium kast, die open op tafel ligt. Achteraan zie je het geplooide aluminium, onderaan de witte Trespa-plaat waar alles op vastzit. Op het aluminium zitten de autozekeringen in hun houders (geel en rood) en de verdeelstrips voor GND en +V. Elke draad heeft een label. Dicht hangt de kast boven de ingangsdeur van de B&B.*
+*Dezelfde plaat, nu in haar aluminium kast, die open op tafel ligt. Achteraan zie je het geplooide aluminium, onderaan de witte Trespa-plaat waar alles op vastzit. Op het aluminium zitten de autozekeringen in hun houders (geel en rood) en de verdeelstrips voor GND en +V. Elke draad heeft een label. Dicht hangt de kast boven de ingangsdeur van de gastenkamer.*
 
 *Image: 3 voedingskasten in de SCH kelder*
 
@@ -257,7 +257,7 @@ Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervan
 
 ## Licht zonder domotica: de PowerPixel overbruggen
 
-Dit is het belangrijkste hoofdstuk voor wie de domotica niet vertrouwt: **elke lamp die via een PowerPixel brandt, kun je ook zonder controller, zonder Wi-Fi en zonder software aanzetten.** Je verbindt gewoon twee klemmen met elkaar. Zo werken jouw schakelaars in de B&B nu al.
+Dit is het belangrijkste hoofdstuk voor wie de domotica niet vertrouwt: **elke lamp die via een PowerPixel brandt, kun je ook zonder controller, zonder Wi-Fi en zonder software aanzetten.** Je verbindt gewoon twee klemmen met elkaar. Zo werken jouw schakelaars in de gastenkamer nu al.
 
 ### Hoe een PowerPixel werkt
 
@@ -276,11 +276,11 @@ Op een PowerPixel zit hetzelfde chipje, maar elke uitgang stuurt een eigen MOSFE
 
 *De print van de PowerPiXel-TRIO v4.0 (EasyEDA). Bovenaan de datadraad (PiXel-line) met het chipje (IC) en de drie optocouplers (OC-R, OC-G, OC-B). Onderaan de drie MOSFET’s (QR, QG, QB), elk met een brede koperbaan naar zijn OUT- en GND-klem. Rood is koper aan de bovenkant, blauw aan de onderkant.*
 
-**Meer stroom: kanalen parallel met brugjes.** Heeft een lamp meer stroom nodig, dan soldeer ik **brugjes** tussen de OUT-punten van de kanalen. Dan verdeelt de stroom zich over twee of drie MOSFET’s en koperbanen: met twee kanalen ongeveer **8 A**, met alle drie ongeveer **12 A**. Het brugje, de draad naar de lamp en de GND-draad moeten dan wel de hele stroom aankunnen, en de zekering past zich daaraan aan. In de B&B blijft alles ruim binnen de grens: de badkamer trekt 4 A, verdeeld over drie kanalen, dus ongeveer 1,3 A per kanaal.
+**Meer stroom: kanalen parallel met brugjes.** Heeft een lamp meer stroom nodig, dan soldeer ik **brugjes** tussen de OUT-punten van de kanalen. Dan verdeelt de stroom zich over twee of drie MOSFET’s en koperbanen: met twee kanalen ongeveer **8 A**, met alle drie ongeveer **12 A**. Het brugje, de draad naar de lamp en de GND-draad moeten dan wel de hele stroom aankunnen, en de zekering past zich daaraan aan. In de gastenkamer blijft alles ruim binnen de grens: de badkamer trekt 4 A, verdeeld over drie kanalen, dus ongeveer 1,3 A per kanaal.
 
-*Image: De brugjes op de PowerPixels van de B&B*
+*Image: De brugjes op de PowerPixels van de gastenkamer*
 
-*De PowerPixels van de B&B van dichtbij. De witte draadjes zijn de brugjes: ze verbinden de OUT-punten van de drie kanalen, zodat de drie MOSFET’s (de zwarte blokjes met een metalen lip) samen één lamp schakelen. De kleinere zwarte chipjes eronder zijn de optocouplers.*
+*De PowerPixels van de gastenkamer van dichtbij. De witte draadjes zijn de brugjes: ze verbinden de OUT-punten van de drie kanalen, zodat de drie MOSFET’s (de zwarte blokjes met een metalen lip) samen één lamp schakelen. De kleinere zwarte chipjes eronder zijn de optocouplers.*
 
 **Waarom ik er fier op ben.** Toen ik de PowerPixel bedacht, had niemand zoiets gemaakt. Adresseerbare ledstrips bestonden al, maar niemand gebruikte dat slimme dataprotocol om zware lampen te schakelen en te dimmen. Ik wel.
 
@@ -295,7 +295,7 @@ De voordelen:
 
 - **Één datadraad** stuurt een hele reeks lichtkringen. Er loopt geen aparte stuurdraad per lamp van de controller naar de kast.
 - **Elke lamp apart** aan, uit en dimbaar, met één pin van de controller.
-- **Gewone ledjes en PowerPixels door elkaar** op dezelfde ketting. In de B&B hangt na de vijf PowerPixels nog een strook van 11 gewone ledjes rond het podium.
+- **Gewone ledjes en PowerPixels door elkaar** op dezelfde ketting. In de gastenkamer hangt na de vijf PowerPixels nog een strook van 11 gewone ledjes rond het podium.
 - **Uitbreiden is eenvoudig:** een lichtkring erbij is een PowerPixel achteraan de ketting erbij, en een regel in `/settings`.
 - **Bekende software:** voor de controller is het een gewone ledstrip, dus de gekende bibliotheken voor ledstrips werken meteen.
 - **Veilig gescheiden:** dankzij de optocouplers komt de stroom van de lampen nooit op de datadraad of bij de controller.
@@ -392,19 +392,19 @@ Wat de PowerPixel doet, kan elk contact doen: **verbind OUT met GND, en de lamp 
 Zo kun je:
 
 - **een lamp testen:** een draadje tussen OUT en GND. Brandt de lamp, dan zijn lamp, kabel en zekering goed en ligt het probleem bij de PowerPixel of de controller.
-- **een gewone schakelaar plaatsen:** parallel over OUT en GND. Dat is wat er in de B&B gebeurt met jouw schakelaars S1, S2 en S3.
+- **een gewone schakelaar plaatsen:** parallel over OUT en GND. Dat is wat er in de gastenkamer gebeurt met jouw schakelaars S1, S2 en S3.
 - **een ander toestel laten schakelen:** elk toestel met een droog contact (een relais) mag erover, bv. een tijdschakelaar of een slimme relaismodule die rechtstreeks in Google Home zit.
 
 Goed om te weten:
 
 - Het is altijd **of-of**: de lamp brandt als de controller óf de schakelaar aan staat. Staat de schakelaar aan, dan kan de controller de lamp niet uitzetten of dimmen.
 - De controller **ziet niet** dat een lamp via de schakelaar brandt. Het ledje op de PowerPixel brandt wel.
-- Het contact moet de stroom van de kring aankunnen: tot 5 A voor de badkamer van de B&B. Een gewone lichtschakelaar kan dat ruim.
+- Het contact moet de stroom van de kring aankunnen: tot 5 A voor de badkamer van de gastenkamer. Een gewone lichtschakelaar kan dat ruim.
 - Het blijft 12 V: geen gevaar voor een schok. Verbind wel nooit OUT met **+12 V**: dat is een kortsluiting en de zekering springt.
 
 ### Voorstel: noodschakelaartjes op elke kast
 
-Nu hebben alleen de drie B&B-lampen met een schakelaar zo’n uitweg. **Dat wil ik met jou bespreken:** zetten we nu systematisch bij elke kast een **rij schakelaartjes**, één over OUT en GND van elke PowerPixel, met een label per lichtkring? Daar zouden we een printje met de nodige gaten voor kunnen laten maken. De PowerPixel heeft al een aansluiting voor zo’n schakelaar. Dan kan iedereen in geval van nood elke lamp aanzetten, ook als er in die kamer geen muurschakelaar is en de gsm niets doet. Of doen we dat (nog) niet?
+Nu hebben alleen de drie lampen van de gastenkamer met een schakelaar zo’n uitweg. **Dat wil ik met jou bespreken:** zetten we nu systematisch bij elke kast een **rij schakelaartjes**, één over OUT en GND van elke PowerPixel, met een label per lichtkring? Daar zouden we een printje met de nodige gaten voor kunnen laten maken. De PowerPixel heeft al een aansluiting voor zo’n schakelaar. Dan kan iedereen in geval van nood elke lamp aanzetten, ook als er in die kamer geen muurschakelaar is en de gsm niets doet. Of doen we dat (nog) niet?
 
 **Welk schakelaartje:** een **miniatuur-tuimelschakelaar** (toggle), zoals hieronder. Die kan ongeveer 5 A bij 28 V gelijkstroom aan, ruim genoeg voor een lichtkring. Elk schakelaartje komt in een gat van ongeveer 6 mm, en ik zet er 8 naast elkaar in een aluminium strip, met een label per lichtkring. Ik heb er een reeks van in voorraad.
 
@@ -424,9 +424,9 @@ Je bedient de SCHuur op vier manieren. Je gewone schakelaars blijven daarnaast a
 
 | Manier | Waar | Wat je ermee doet | Stand |
 | --- | --- | --- | --- |
-| De pagina van een controller | `http://192.168.0.75` (B&B), `.70` (HVAC), enz. | Alles zien en instellen voor die ene kamer of installatie. Instellingen via `/settings` | Werkt |
+| De pagina van een controller | `http://192.168.0.75` (gastenkamer), `.70` (HVAC), enz. | Alles zien en instellen voor die ene kamer of installatie. Instellingen via `/settings` | Werkt |
 | De Portal op de RPi | `http://192.168.0.50:3000` | Alle controllers samen op mooie pagina’s, met grafieken van energie en stroomprijzen | Werkt |
-| Apple Home | De Woning-app op mijn iPhone | Lampen, thermostaat, vocht, beweging en CO2 van de B&B, plus de buitenlichten | Werkt, B&B sinds 9/12 |
+| Apple Home | De Woning-app op mijn iPhone | Lampen, thermostaat, vocht, beweging en CO2 van de gastenkamer, plus de buitenlichten | Werkt, gastenkamer sinds 9/12 |
 | Google Home | De Google Home-app op jouw Android | Hetzelfde als Apple Home, via dezelfde bridge | Nog te koppelen en te testen |
 
 ### Google Home, eerlijk uitgelegd
@@ -506,13 +506,13 @@ Werkt de Portal niet, dan open je de controller zelf. Elke controller heeft deze
 | HVAC | <http://192.168.0.70> | [/settings](http://192.168.0.70/settings) |
 | ECO-boiler | <http://192.168.0.71> | [/charts](http://192.168.0.71/charts): grafieken van het laatste uur |
 | Smart Energy | <http://192.168.0.73> | [/tesla](http://192.168.0.73/tesla): de Tesla laden of stoppen |
-| ROOM B&B | <http://192.168.0.75> | [/advanced](http://192.168.0.75/advanced): alle lampen, verwarming en ventilatie in detail |
+| ROOM gastenkamer | <http://192.168.0.75> | [/advanced](http://192.168.0.75/advanced): alle lampen, verwarming en ventilatie in detail |
 | ROOM Eetplaats (testbord) | <http://192.168.0.80> of [eetplaats.local](http://eetplaats.local) | [/advanced](http://192.168.0.80/advanced) |
 | ACCESS3 (buitenlicht oost) | <http://192.168.0.84> |  |
 
 De andere kamers (.76 tot .79 en .81) en ACCESS1 en 2 krijgen hun pagina zodra ze op een ESP32-C6 draaien. Tot dan zie je ze alleen op de Portal.
 
-**Tip:** zet de Portal en de pagina van de B&B als bladwijzer op je gsm, of als icoon op je startscherm.
+**Tip:** zet de Portal en de pagina van de gastenkamer als bladwijzer op je gsm, of als icoon op je startscherm.
 
 ## De systemen, één per één
 
@@ -643,15 +643,15 @@ Het buitenlicht is in zones verdeeld, telkens een paar lampen met een eigen bewe
 | W3 + W4 | Veldzijde | ACCESS | in gebruik |
 | S1 + S2 | Tuinzijde (terras) | ACCESS | in gebruik |
 | N1 + N2 | Straatzijde | ACCESS | bedraad, nog niet in de sketch |
-| E1 + E2 | Binnenplaats | wordt de B&B-controller | gaat over naar de B&B |
+| E1 + E2 | Binnenplaats | wordt de gastenkamer-controller | gaat over naar de gastenkamer |
 
 Op de ESP32 kan elke zone dimmen, met de Photon kon dat alleen aan of uit. De drivers van de lampen verwachten een stuursignaal van 5 V, dus daar zit een klein chipje tussen dat 3,3 V omzet naar 5 V. Een bewegingsmelder doet het licht van zijn zone 30 seconden aan.
 
 | Controller | Muren | Lichten | Stand |
 | --- | --- | --- | --- |
 | ACCESS1 | West en zuid | Voordeur, veldkant, terras | Nog te plaatsen, in de houten wand op de westmuur achter de zithoek van de dressing. Nu doet de oude Photon R8-ACCESS in mijn slaapkamer dat |
-| ACCESS2 | Noord | Buitenlicht noord van de B&B | Nog te bouwen |
-| ACCESS3 | Oost | N2, E1, E2 boven en naast de B&B-deur | Werkt, in de B&B-kast |
+| ACCESS2 | Noord | Buitenlicht noord van de gastenkamer | Nog te bouwen |
+| ACCESS3 | Oost | N2, E1, E2 boven en naast de gastenkamerdeur | Werkt, in de gastenkamerkast |
 
 De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de controller kan dimmen. Bij ACCESS3 werkte op 18/11 alleen E2 goed: N2 gaf geen licht en E1 hapert. Dat moeten we samen herstellen, met een ladder.
 
@@ -668,9 +668,9 @@ Dat geldt voor alle drie de deuren.
 
 Het zijn **winkelsloten**. Verzet je het palletje in het slot (de **winkelstand**), dan gaat de deur niet op slot. Staat het palletje in de andere stand, dan blijft de grendel dicht.
 
-*Image: SCHuur toegangscontrole module aan de achterdeur. 2e relais is nu Bovendeur (B&B)*
+*Image: SCHuur toegangscontrole module aan de achterdeur. 2e relais is nu Bovendeur (gastenkamer)*
 
-*De module voor de toegang aan de achterdeur. Het tweede relais stuurt nu de bovendeur van de B&B.*
+*De module voor de toegang aan de achterdeur. Het tweede relais stuurt nu de bovendeur van de gastenkamer.*
 
 *Image: 300 mA stroommodule voor 24 LEDs in serie*
 
@@ -757,9 +757,9 @@ Na jaren kwamen de nadelen boven:
 
 De ESP32-C6 is goedkoper, heeft meer geheugen, werkt helemaal lokaal, en draait één sketch voor alle kamers. Daarom vervang ik de Photons één voor één. Tot dan haalt het Dashboard de gegevens van de Photons op via een tussenstation (een Cloudflare Worker), zodat ze toch mee gelogd worden.
 
-#### B&B (192.168.0.75): de eerste nieuwe kamer
+#### Gastenkamer (192.168.0.75): de eerste nieuwe kamer
 
-De B&B is de eerste kamer die van de Photon naar de ESP32-C6 overging. De controller zit in de **kast boven de ingangsdeur**, onder het dak, op dezelfde plaat als ACCESS3. Hij draait sinds half december.
+De gastenkamer is de eerste kamer die van de Photon naar de ESP32-C6 overging. De controller zit in de **kast boven de ingangsdeur**, onder het dak, op dezelfde plaat als ACCESS3. Hij draait sinds half december.
 
 | Nr | Lichtkring (12 V) | Jouw schakelaar | Modus | Zekering |
 | --- | --- | --- | --- | --- |
@@ -772,22 +772,22 @@ De B&B is de eerste kamer die van de Photon naar de ESP32-C6 overging. De contro
 
 - Elke lichtkring hangt aan een eigen **PowerPixel** en een eigen zekering.
 - **Jouw drie schakelaars blijven werken**, ook zonder controller. Eén nadeel: de controller ziet niet dat een lamp via de schakelaar aan staat.
-- In de B&B meten een bewegingsmelder in de kamer, een tweede aan de trap, een CO2-sensor en een gewone thermostaat mee.
+- In de gastenkamer meten een bewegingsmelder in de kamer, een tweede aan de trap, een CO2-sensor en een gewone thermostaat mee.
 - **Nog open:** de ledstrip onder de vloermat is te fel en krijgt een weerstand; de 5 V zakte op 9/12 even weg bij het schakelen (te meten); en we moeten nog beslissen wat er met de lijnen voor de douche en het leeslampje in de mansarde gebeurt.
 
-*Image: De B&B-kast op haar plaats boven de ingangsdeur*
+*Image: De gastenkamer-kast op haar plaats boven de ingangsdeur*
 
-*De kast boven de ingangsdeur van de B&B, onder het dak. Rechtsboven komen 5, 12 en 24 V binnen uit de kelder; links vertrekken de kabels naar de lichtkringen en het buitenlicht.*
+*De kast boven de ingangsdeur van de gastenkamer, onder het dak. Rechtsboven komen 5, 12 en 24 V binnen uit de kelder; links vertrekken de kabels naar de lichtkringen en het buitenlicht.*
 
-*Image: De bedradingskast van de B&B en ACCESS3 op tafel, met de tekening ervoor*
+*Image: De bedradingskast van de gastenkamer en ACCESS3 op tafel, met de tekening ervoor*
 
-*Dezelfde kast op tafel, voor de montage. Bovenaan op het aluminium: de zekeringen, één per lichtkring, allemaal gelabeld. Onderaan op de Trespa-plaat, van links naar rechts: de drivers van het buitenlicht, ACCESS3 (blauw), de vijf PowerPixels en de B&B-controller. Ervoor ligt het schema.*
+*Dezelfde kast op tafel, voor de montage. Bovenaan op het aluminium: de zekeringen, één per lichtkring, allemaal gelabeld. Onderaan op de Trespa-plaat, van links naar rechts: de drivers van het buitenlicht, ACCESS3 (blauw), de vijf PowerPixels en de gastenkamer-controller. Ervoor ligt het schema.*
 
-*Image: Bedradingsschema B&B en ACCESS3*
+*Image: Bedradingsschema gastenkamer en ACCESS3*
 
-*Het bedradingsschema van deze kast (december 2026). Bovenaan staan de stappen om veilig te monteren en op te starten, en de pinnen van de RoomSense- en Option-stekker van ACCESS3. Rechtsboven: waar de buitenlichten en bewegingsmelders rond het huis hangen. Onderaan de kast zelf: links de drivers van het buitenlicht en ACCESS3, rechts de vijf PowerPixels (0 tot 4) met de schakelaars erover, en de B&B-controller. In het midden de zekeringen voor 5, 12 en 24 V.*
+*Het bedradingsschema van deze kast (december 2026). Bovenaan staan de stappen om veilig te monteren en op te starten, en de pinnen van de RoomSense- en Option-stekker van ACCESS3. Rechtsboven: waar de buitenlichten en bewegingsmelders rond het huis hangen. Onderaan de kast zelf: links de drivers van het buitenlicht en ACCESS3, rechts de vijf PowerPixels (0 tot 4) met de schakelaars erover, en de gastenkamer-controller. In het midden de zekeringen voor 5, 12 en 24 V.*
 
-*Image: De vijf PowerPixels van de B&B*
+*Image: De vijf PowerPixels van de gastenkamer*
 
 *De vijf PowerPixels, elk voor één lichtkring. Aan de witte klemmetjes hangen jouw drie schakelaars.*
 
@@ -804,7 +804,7 @@ Alles in detail, met het schema en de foto’s: [BANDB](https://github.com/Fidel
 | Zitplaats | 192.168.0.81 | In de tv-muur, links van de kachel. Stuurt de muurspots en de RGB-strips achter de tv nog met relais; dat worden PowerPixels met de nieuwe controller |
 | Eetplaats (testbord) | 192.168.0.80 | Op de bank aan de eettafel; al op ESP32-C6, met alle sensoren om nieuwe versies te testen. De echte Eetplaats-controller is nog een Photon, in een wandkast op de westmuur |
 
-Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de B&B. Welke lampen en sensoren er per kamer aan hangen, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md).
+Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de gastenkamer. Welke lampen en sensoren er per kamer aan hangen, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md).
 
 #### Wat er per kamer aangesloten wordt
 
@@ -812,7 +812,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 | Kamer | Temperatuur en vocht | Beweging | Licht | CO2 | Thermostaat | Lampen |
 | --- | --- | --- | --- | --- | --- | --- |
-| B&B | ✅ | 2: in de kamer en bovenaan de trap | ✅ | ✅ | eigen contact | 5 PowerPixels + 12 ledjes rond het podium |
+| Gastenkamer | ✅ | 2: in de kamer en bovenaan de trap | ✅ | ✅ | eigen contact | 5 PowerPixels + 12 ledjes rond het podium |
 | Badkamer | ✅ | 1 | ✅ | ✅ | eigen contact | PowerPixels |
 | Inkom | ✅ | 3: in de inkom, het toilet en de vestiaire | ✅ | — | eigen contact | PowerPixels |
 | Keuken | ✅ | 1 | ✅ | — | via HVAC | PowerPixels |
@@ -936,7 +936,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 ### Hoe de gegevens stromen
 
-1. **Een controller meet en regelt zelf.** De B&B leest zijn sensoren en beslist of hij warmte vraagt. Daar is geen netwerk voor nodig.
+1. **Een controller meet en regelt zelf.** De gastenkamer-controller leest zijn sensoren en beslist of hij warmte vraagt. Daar is geen netwerk voor nodig.
 2. **Hij zet zijn toestand klaar op `/json`**, een webadres met al zijn meetwaarden in een kort tekstformaat. Probeer maar eens `http://192.168.0.71/json`.
 3. **Het Dashboard haalt alle `/json` op**, kleurt zijn lampjes en schrijft elke 5 minuten een rij in Google Sheets.
 4. **De RPi haalt dezelfde `/json` op** voor de Portal en voor Apple Home. Een knop in Apple Home wordt een opdracht van de RPi aan de controller.
@@ -1211,7 +1211,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 
 - [ ] **Noodschakelaartjes plaatsen** op elke kast, één per PowerPixel, met een label per lichtkring.
 - [ ] **Google Home koppelen** aan de Matter-bridge en samen testen wat goed werkt (een Google-hub op ons netwerk nodig).
-- [ ] **B&B afwerken:** weerstand voor de ledstrip onder de mat, de 5 V nameten onder last, beslissen over de douche en het leeslampje in de mansarde.
+- [ ] **Gastenkamer afwerken:** weerstand voor de ledstrip onder de mat, de 5 V nameten onder last, beslissen over de douche en het leeslampje in de mansarde.
 - [ ] **Buitenlicht ACCESS3 herstellen** (N2 en E1), samen, met de ladder.
 - [ ] **ACCESS1 plaatsen** en de Photon R8-ACCESS uitzetten; **ACCESS2 bouwen**.
 - [ ] **De andere kamers ombouwen** van Photon naar ESP32-C6: Badkamer, Inkom, Keuken, Wasplaats, Zitplaats en Eetplaats.
@@ -1228,7 +1228,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %).
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
-- [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de B&B.
+- [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de gastenkamer.
 - [ ] **Stroombegrenzing van de voedingen nakijken** (vooral de 5V van 70 A): blijft die onder wat de samengevoegde aders van 6 mm² aankunnen? Op de dikke kabels zit geen aparte zekering.
 
 ## Meer lezen
@@ -1243,7 +1243,7 @@ Alles staat openbaar op [github.com/FidelDworp](https://github.com/FidelDworp). 
 | Nieuwe software op een controller of de RPi zetten | [DEPLOY](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/DEPLOY.md) |
 | Alle technische details | [Master-document](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/Zarlar_Master_Overnamedocument.md) |
 | Plan voor de overname | [OVERNAME\_PLAN](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md) |
-| De B&B in detail, met schema en foto’s | [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md) |
+| De gastenkamer in detail, met schema en foto’s | [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md) |
 | Wat er in elke kamer zit | [ROOM\_STANDAARD](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/ROOM_STANDAARD.md) |
 | Een kapotte controller vervangen | [CONTROLLER\_VERVANGEN](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/CONTROLLER_VERVANGEN.md) |
 | Verwarming en ventilatie | [ESP32C6\_HVAC](https://github.com/FidelDworp/ESP32C6_HVAC) |
