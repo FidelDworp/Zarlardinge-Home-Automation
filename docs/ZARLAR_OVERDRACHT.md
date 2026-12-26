@@ -24,6 +24,14 @@ Dit document start een **nieuw gesprek met Claude** over het Zarlar-systeem als 
 - **Indeling van elke repo:** `README.md` in de root; **alle andere documenten in `docs/`**; sketchmap `<SketchNaam>/` (ino + `.h` + `partitions.csv`); `GoogleScript/`; `bin/` (laatste gecompileerde `.bin`); `old/`.
 - **Overdracht per repo:** `docs/<NAAM>_OVERDRACHT.md`, bijgewerkt door Claude.
 - **Na GO:** sketch in de repo → in de sessie compileren (§5) → `.bin` in `bin/` (vorige versie weg) → FiDel uploadt via `http://<ip>/update`.
+- **Flashen: standaard twee Terminal-commando's (FiDel 26/12).** Bij elke nieuwe versie geeft Claude ze ingevuld en klaar om te plakken: (1) de `.bin` van GitHub downloaden, met `ls -l` en de exacte bestandsgrootte die eruit moet komen; (2) flashen met het IP van die controller. Daarna de teststappen.
+  ```
+  curl -L -o ~/Downloads/<naam>.bin https://raw.githubusercontent.com/FidelDworp/<REPO>/main/bin/<bestand>.ino.bin
+  ls -l ~/Downloads/<naam>.bin
+  ```
+  ```
+  curl -H "Expect:" --max-time 300 -F "update=@$HOME/Downloads/<naam>.bin" http://<ip>/update
+  ```
 - **Niet mogelijk voor Claude:** repo-beschrijving ("About") en andere instellingen, GitHub-releases, nieuwe repo's aanmaken. Dat doet FiDel.
 
 ### Lessen ESP32-C6 (11/11, uit ROOM v3.4.x — gelden voor alle sketches)
