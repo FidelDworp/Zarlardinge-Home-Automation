@@ -865,6 +865,18 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 ##### Badkamer en slaapkamer (R2-BADK)
 
+![De gesloten SparkBoX van de badkamer](fotos/album/badkamer_sparkbox_gesloten.jpg)
+
+*De SparkBoX van de badkamer, dicht (27 december 2026). Door het deksel zie je links de controller en rechts de PowerPixel.*
+
+![Het deksel van de SparkBoX met de twee schroefjes](fotos/album/badkamer_sparkbox_deksel.jpg)
+
+*Openen: het plexiglas deksel zit met twee kleine schroefjes vast, aan de bovenkant. Draai ze los met de hand en neem het deksel weg.*
+
+![De open SparkBoX van de badkamer](fotos/album/badkamer_sparkbox_open.jpg)
+
+*De SparkBoX open. Links de Photon op zijn shield, met de netwerkkabels RS (RoomSense, blauw) en OP (Option, wit). De derde aansluiting, I²C, is vrij. Rechtsboven de PowerPixel, met het zwarte stekkertje van de R-, G- en B-draad naar de lampen. In het midden de antenne. Op het gele kaartje staat welke draad van de plafondsensoren waar hoort.*
+
 *Image: SparkBoX met R-BADK photon controller*
 
 *De SparkBoX met de Photon van R-BADK.*
@@ -1347,7 +1359,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **De 12V-voeding nakijken:** 13 A (sticker op de kast) of 16,7 A / 200 W (ZLVS-tekening)?
 - [ ] **Doorsnede van de dikke kabels nakijken:** 5G6 of 12G2,5, en hoeveel aders samen (6 of ongeveer 30 mm²)?
 - [ ] **Zekeringen in ampère:** op de tekening staan draaddiktes (0,5 en 0,75 mm²). Per zekering de waarde in A opzoeken en in het doc zetten.
-- [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %). Gemeten in de keuken op 27 december 2026: lampen uit 4,63 V en 11,36 V, alle keukenlampen aan 4,34 V en 10,63 V. De 5 V is er dus te laag voor een ESP32.
+- [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %). Gemeten in de keuken op 27 december 2026: lampen uit 4,63 V en 11,36 V, alle keukenlampen aan 4,34 V en 10,63 V. De 5 V is er dus te laag voor een ESP32. Eetplaats 4,57 V en badkamer 4,64 V (Photon, die kan daartegen). Het verlies zit dus waarschijnlijk al vóór de kasten: nog te meten in de kelder en in de verdeelkast.
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
 - [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de gastenkamer.
