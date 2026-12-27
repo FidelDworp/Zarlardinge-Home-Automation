@@ -1024,11 +1024,36 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 ![Kast van de wasplaats en ACCESS, met de vier schroeven genummerd](fotos/album/kast_waspl_access_schroeven.jpg)
 
-*Openen met een torx-schroevendraaier: eerst schroef 1, 2 en 3 (onderste korte plank), dan 4 (de plank erboven). Op de foto steken ze al een stukje uit. Links, waar de planken weg zijn, zie je de kast van de keuken.*
+*Openen met een torx-schroevendraaier: eerst schroef 1, 2 en 3 (onderste korte plank), dan 4 (de plank erboven). Schuif die bovenste plank naar links uit. Op de foto steken ze al een stukje uit. Links, waar de planken weg zijn, zie je de kast van de keuken.*
+
+![De open kast van de wasplaats en ACCESS](fotos/album/kast_waspl_access_open.jpg)
+
+*De open kast (27 december 2026), de meest ingewikkelde van het huis. Links de zekeringen. Op het bruine bord rechts daarvan ACCESS, met de drivers van het buitenlicht. Op de witte plank vooraan de wasplaats. Rechts komen de kabels van buiten, de wasplaats, de wc en de keuken toe.*
+
+![De zekeringen van de wasplaats en ACCESS](fotos/album/kast_waspl_access_zekeringen.jpg)
+
+*De zekeringen, van boven naar beneden: 24 V plus, 24 V min, 5 V plus, 5 V min. De 24 V dient voor de lampen van de wasplaats, de vestiaire en wc en het buitenlicht, de 5 V voor de twee controllers.*
+
+![De controller van de wasplaats](fotos/album/kast_waspl_controller.jpg)
+
+*De controller van de wasplaats, met twee ControlPiXels: 0 voor de wasplaats, 1 voor de vestiaire en de wc. R is de kabel van de sensoren, O die van de opties. Op het gele briefje staat dat de thermostaat een extra weerstand van 10 kΩ nodig heeft.*
+
+![De controller van ACCESS](fotos/album/kast_access_controller.jpg)
+
+*De controller van ACCESS (R8). Bovenaan het klemmenbordje RS KEUK: daar passeert de kabel van de sensoren van de keuken. Rechts de twee drivers van 300 mA voor het buitenlicht: DN + W2 en DS + W3.*
 
 *Image: Bedradingsschema WASPL en ACCESS*
 
 *Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee ControlPiXels (wasplaats en WC-vestiaire; zonder MOSFET’s, ze sturen met PWM de 300 mA-modules van de 24 V-lampen), de zekeringen en de klemmen naar de keuken.*
+
+**Verschillen tussen de tekening en de kast** (27 december 2026):
+
+- De zekeringen zitten omgekeerd: in de kast staat 24 V bovenaan en 5 V onderaan.
+- De drivers voor N1 en W1 staan op de tekening, maar zijn in de kast niet te zien.
+- Van de bewegingsmelders zit W3 aangesloten. De stekker van W1 heeft een los uiteinde en de plaats van DN is leeg.
+- De dikke ACCESS-kabel (deuren en poort) en de gekleurde lintkabel zijn niet met elkaar verbonden. De blote uiteinden moeten nog geïsoleerd worden.
+- De kabel “16-TOUCH TRAP” staat niet op de tekening.
+- Op het plannetje van het huis staat 350 mA bij het buitenlicht. De drivers zijn 300 mA.
 
 *Image: Verlichtingsplan van de wasplaats*
 
@@ -1393,6 +1418,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De zitplaats heeft nu een eigen zekeringblokje (5 V en 12 V, elk 10 A). Nog te doen: de drie dunne rode draden (5, 12 en 24 V) en hun min vervangen door dikkere, enkel van de strip tot aan het zekeringblokje rechts. De 12 V eerst. Daarna de zekering van zolder, bed en audio nakijken: de ledstrip op de zolders (3 m) trekt op vol vermogen 3,4 A, en er zit 3 A in.
 - [ ] **5 V splitsen in de verdeelkast badkamer:** de controllers en kleine strips krijgen een eigen omvormer van 24 V naar 5 V (5 A). De 5 V uit de kelder dient dan enkel nog voor de grote pixelstrips in de slaapkamer en op het plafond van de eetplaats (16 latten van 29 pixels). Zo zakken de controllers niet mee als de strips branden.
 - [ ] **Kast beneden in de living:** nakijken welke zekeringen er zitten, hoe dik de draden zijn en hoeveel volt er op de controller staat.
+- [ ] **Kast wasplaats en ACCESS:** de blote uiteinden van de ACCESS-kabel, de lintkabel en de stekker W1 isoleren, en de waarde van de paarse 5V-zekeringen aflezen.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
