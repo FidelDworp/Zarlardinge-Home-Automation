@@ -816,7 +816,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 | Badkamer | ✅ | 1 | ✅ | ✅ | eigen contact | PowerPixels |
 | Inkom | ✅ | 3: in de inkom, het toilet en de vestiaire | ✅ | — | eigen contact | PowerPixels |
 | Keuken | ✅ | 1 | ✅ | — | via HVAC | PowerPixels |
-| Wasplaats | ✅ | 3: in de wasplaats en 2 in het plafond | ✅ | — | eigen contact | PowerPixels |
+| Wasplaats | ✅ | 3: in de wasplaats en 2 in het plafond | ✅ | — | eigen contact | 2 ControlPiXels + 24 V-modules |
 | Eetplaats | ✅ | 1 | ✅ | — | via HVAC | PowerPixels |
 | Zitplaats | ✅ | 1 | ✅ | ✅ (tv-wand) | via HVAC | 2 PowerPixels (muurspots, tv) + 12 klokpixels |
 
@@ -890,7 +890,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Image: Bedradingsschema WASPL en ACCESS*
 
-*Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee PowerPixels (wasplaats en WC-vestiaire), de zekeringen en de klemmen naar de keuken.*
+*Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee ControlPiXels (wasplaats en WC-vestiaire; zonder MOSFET’s, ze sturen met PWM de 300 mA-modules van de 24 V-lampen), de zekeringen en de klemmen naar de keuken.*
 
 *Image: Verlichtingsplan van de wasplaats*
 
