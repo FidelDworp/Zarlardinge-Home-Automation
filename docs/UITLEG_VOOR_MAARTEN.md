@@ -274,7 +274,7 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 *De verdeelkast open (27 december 2026). Links komen 5, 12 en 24 V uit de kelder toe, met meerdere aders samen. In het midden de zekeringen, met label: 5 V (15 A), een lege plaats, 12 V (20 A) en 24 V (10 A). Rechts, na de zekeringen, vertrekken de kabels en de rode draden naar de kamers. Onderaan de twee strips van de min.*
 
-*Vooraan links het zekeringblokje van de zitplaats (ZITPL, de kast beneden in de living): 5 V en 12 V, elk 10 A. De vijfaderige kabel naar beneden is 2,5 mm². Bruin is de plus van 5 V, **blauw de plus van 12 V**, en de twee zwarte draden zijn de min, doorverbonden met een klemmetje. De groen-gele draad is niet gebruikt.*
+*Vooraan links het zekeringblokje van de zitplaats (ZITPL, de kast beneden in de living): 5 V en 12 V, elk 10 A. De vijfaderige kabel naar beneden is 2,5 mm². Bruin is de plus van 5 V, **blauw de plus van 12 V**, en de twee zwarte draden zijn de min, doorverbonden met een klemmetje. De groen-gele draad was niet gebruikt en is afgeknipt.*
 
 ![Het tweede zekeringblokje, rechts van de verdeelkast](fotos/album/verdeelkast_badkamer_blokje_rechts.jpg)
 
