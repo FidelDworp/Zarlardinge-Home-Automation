@@ -59,7 +59,7 @@ Heb je maar vijf minuten? Dit moet je weten. De rest van het document is uitleg,
 1. **In de gastenkamer werken je gewone schakelaars altijd.** Ze hangen rechtstreeks over de lamp, zonder controller of Wi-Fi. Elke lamp op een PowerPixel kan op die manier aan (zie “Licht zonder domotica”). Of de andere kamers ook zulke schakelaars krijgen, beslissen we samen.
 2. **Overal lage spanning.** Lampen, schakelaars en controllers werken op 5, 12 of 24 V gelijkstroom. Daar krijg je geen schok van. De 230 V voor de verlichting blijft in de kelder, in drie metalen voedingskasten. Boven is er alleen 230 V aan de stopcontacten.
 3. **Eén hoofdschakelaar zet alles af.** Die zit in de zekeringkast aan de keldertrap en voedt de drie voedingskasten. Zet hem af voor je iets opendoet.
-4. **Zekeringen zoals in een auto.** Elke lichtkring heeft er een, in de DC-zekeringkast in de badkamer en in de kasten zelf. Springt er een, vervang hem door een van dezelfde waarde, nooit zwaarder. Springt hij opnieuw, laat hem dan uit.
+4. **Zekeringen zoals in een auto.** Ze zitten in de verdeelkast in de badkamer en in de kasten zelf. In de gastenkamer heeft elke lichtkring er een, in de oudere kasten zitten meerdere lampen samen achter één zekering. Springt er een, vervang hem door een van dezelfde waarde, nooit zwaarder. Springt hij opnieuw, laat hem dan uit.
 5. **Bijna alles herstelt zich na een herstart.** Stekker 10 seconden uit en weer in. Wat je per kast doet, staat in de tabel hieronder.
 
 Het systeem werkt niet zoals een gewone elektrische installatie. Elke kamer heeft een eigen klein computertje, een **controller**. Wie daar niets van kent, vindt de moeilijke woorden in de **Woordenlijst** achteraan.
@@ -161,7 +161,7 @@ Ik zet ze in de volgorde die jij belangrijk vindt: eerst **veiligheid**, dan **e
 
 - **Geen 230 V aan de lampen.** De verlichting en de controllers werken op 5, 12 en 24 V gelijkstroom, uit drie voedingen in de kelder. Dat is veilig om aan te raken, ook voor onze gasten.
 - **Faalveilige schakelaars.** Jouw gewone schakelaars in de gastenkamer hangen parallel over de lampuitgang. Werkt de controller of de Wi-Fi niet, dan doet de schakelaar het nog altijd. Elke lamp op een PowerPixel kan zo overbrugd worden (zie verder).
-- **Brandveilig gemonteerd.** De elektronica zit op Trespa, de stroomverdeling op aluminium, met een zekering per lichtkring (zie het volgende hoofdstuk).
+- **Brandveilig gemonteerd.** De elektronica zit op Trespa, de stroomverdeling op aluminium, met autozekeringen (zie het volgende hoofdstuk).
 - **Elke controller werkt ook alleen.** Valt het netwerk, de RPi of het Dashboard uit, dan blijft elke kamer gewoon regelen.
 - **Lokaal, zonder cloud.** Alles draait in huis: de controllers, het Dashboard en de Raspberry Pi. Geen fabrikant kan zijn dienst stopzetten en zo je licht of verwarming uitschakelen. Dat heb ik geleerd van de Aqara-hub en de Particle Cloud.
 - **Eén ROOM-sketch voor alle kamers.** Wat per kamer verschilt (naam, lampen, sensoren), stel je in op de pagina `/settings`. Zo moet er maar één programma onderhouden worden, in plaats van een variant per kamer zoals in de Photon-tijd.
@@ -189,7 +189,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 
 **Waar je op moet letten**
 
-- **Lage spanning betekent hoge stroom.** Daarom lopen er dikke leidingen (kabels met meerdere aders samen, ongeveer 30 mm²) van de kelder naar de DC-zekeringkast in de badkamer, en zit er op elke lichtkring een zekering. Een kortsluiting op 12 V geeft geen schok, maar kan wel een draad heet maken. De zekeringen en de brandveilige montage (Trespa en aluminium) zijn er precies daarvoor.
+- **Lage spanning betekent hoge stroom.** Daarom lopen er dikke leidingen (kabels met meerdere aders samen, ongeveer 30 mm²) van de kelder naar de DC-zekeringkast in de badkamer, en zitten er zekeringen in de verdeelkast en in de kasten. Een kortsluiting op 12 V geeft geen schok, maar kan wel een draad heet maken. De zekeringen en de brandveilige montage (Trespa en aluminium) zijn er precies daarvoor.
 - **Spanningsval:** op een lange kabel zakt 12 V merkbaar. Dat meet ik nog na, met alle lampen aan.
 - **Eén plaats voor alle voeding.** Valt de 12V-voeding in de kelder uit, dan valt alle verlichting op 12 V uit, ook via de gewone schakelaars. Een reservevoeding is dus belangrijk.
 - **⚠️ Groen-geel is hier de min, niet de aarding.** De dikke leidingen zijn restkabel van de zonnepanelen: **zwart = plus**, **groen-geel = min**. Dat is niet volgens het AREI, maar ze zitten vast in het gebouw. Aan elke kast worden ze vervangen door rood en zwart, en krijgt elk groen-geel uiteinde een label “DC − (min), GEEN aarding”. Maak zo’n draad nooit los en gebruik hem nooit als aarding.
@@ -198,11 +198,11 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 **Van de kelder tot aan de lamp.** Zo loopt de laagspanning (ZLVS) door het huis:
 
 1. **Voeding in de kelder.** Drie voedingen zetten 230 V om, via een automaat van 20 A (C20): 24 V (6,5 A, 150 W), 12 V (16,7 A, 200 W) en 5 V (20 A, 100 W). Elke voeding heeft haar eigen rij klemmen, met een zekering per uitgang.
-2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de verdeelkast in de westwand van de badkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg bijna niet zakt.
-3. **Verdeelkast in de badkamer.** Daar komt elke spanning op een eigen klemmenstrook, met kleine zekeringen (0,75 mm²-draadjes) per vertrek. Alle minnen (GND) komen samen op een gemeenschappelijke strook.
+2. **Dikke kabels naar boven.** Drie kabels van ongeveer 19 m lopen naar de verdeelkast in de westwand van de badkamer: een 12G2,5 voor de 24 V en twee keer 5G6 voor de 12 V en de 5 V. Er zijn telkens meerdere aders samen gebruikt (ongeveer 30 mm²), zodat de draden niet warm worden en de spanning onderweg weinig zakt. Op 5 V gaat er toch een paar tienden volt verloren.
+3. **Verdeelkast in de badkamer.** Daar komt elke spanning op een eigen klemmenstrook, met één autozekering per spanning: 15 A voor 5 V, 20 A voor 12 V en 10 A voor 24 V (nagekeken op 27 december 2026; op de oude tekening staan nog draadjes van 0,75 mm²). Alle minnen (GND) komen samen op een gemeenschappelijke strook.
 4. **Power Boxen.** Van daaruit gaat een 2G6-kabel naar een Power Box voor 24 V en een voor 12 V. Elke Power Box heeft weer 7 uitgangen met elk een zekering van 0,5 mm², voor de controllers en lampen in de buurt.
 
-Zo heeft elke draad, van de kelder tot aan de lamp, zijn eigen zekering die past bij zijn dikte. De tekening van dit alles staat hieronder, bij de foto van de verdeelkast in “Brandveiligheid”. Daarna volgen de details: de PowerPixels, de bediening, de systemen en de elektronica.
+Het doel is dat elke draad, van de kelder tot aan de lamp, een zekering heeft die past bij zijn dikte. Dat is nog niet overal zo: de rode draden in de verdeelkast vertrekken vóór de zekeringen. De leiding naar de living pak ik als eerste aan. De tekening van dit alles staat hieronder, bij de foto van de verdeelkast in “Brandveiligheid”. Daarna volgen de details: de PowerPixels, de bediening, de systemen en de elektronica.
 
 **Alle verlichting in de SCHuur werkt op zeer lage veiligheidsspanning (ZLVS).** Boven is er geen 230 V, behalve de leidingen naar de stopcontacten. De enige lampen op 230 V zijn de staande lampen in de slimme Eve-stopcontacten. Lichtkringen terug naar 230 V brengen is dus niet de bedoeling. Wil je later een kamer vereenvoudigen, dan doe je dat op dezelfde laagspanning: gewone schakelaars over OUT en GND van de PowerPixels (zie “Licht zonder domotica”). De controller blijft dan alleen meten en de verwarming vragen.
 
@@ -214,7 +214,7 @@ Ik weet dat je bang bent voor brand. Dat neem ik ernstig. Ik heb 36 jaar bij Hon
 | --- | --- |
 | **Aluminium kast rond elke installatie**, geplooid uit één plaat | Metaal brandt niet. Gaat er binnenin toch iets mis, dan blijft het in de kast en raakt het het hout van de wand niet. |
 | **Alles gemonteerd op een Trespa-plaat** | Een harde, brandvertragende plaat in plaats van hout of karton. De printjes, drivers en klemmen zitten erop vast. |
-| **Een zekering per lichtkring, en voor de controllers** | Autozekeringen, zoals in elke wagen, berekend op 1,25 à 1,5 keer de stroom van die kring (minstens 2 A). Bij een kortsluiting of een te zware lamp springt de zekering lang voor een draad warm kan worden. |
+| **Een zekering per lichtkring, en voor de controllers** | Autozekeringen, zoals in elke wagen, berekend op 1,25 à 1,5 keer de stroom van die kring (minstens 2 A). Bij een kortsluiting of een te zware lamp springt de zekering lang voor een draad warm kan worden. Zo is het in de gastenkamer. In de oudere kasten zitten meerdere lampen samen achter één zekering. |
 | **Lage spanning, beperkte stroom per kring** | Elke lichtkring trekt maar enkele ampère. Er is geen enkele plaats waar alle stroom samen door één dun draadje loopt. |
 | **Geen 230 V aan de verlichting** | Boven is er alleen 230 V aan de stopcontacten. De 230 V voor de verlichting blijft in de kelder, in drie metalen voedingskastjes, achter één hoofdschakelaar in de zekeringkast aan de keldertrap. |
 | **Elke draad gelabeld en nagemeten** | Voor het opstarten meet ik elke kring op kortsluiting, ook tegen de aluminium plaat. Na een uur branden voel ik of er iets warm wordt en trek ik de klemmen na. |
@@ -268,7 +268,7 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 *Image: Verdeelkast met fuses in de badkamer W wand*
 
-*De verdeelkast in de westwand van de badkamer. Hier komen de dikke leidingen uit de kelder toe, en krijgt elke kring zijn eigen zekering.*
+*De verdeelkast in de westwand van de badkamer. Hier komen de dikke leidingen uit de kelder toe, en zitten de zekeringen voor 5, 12 en 24 V.*
 
 ![De open verdeelkast in de badkamer, 27 december 2026](fotos/album/verdeelkast_badkamer_open.jpg)
 
@@ -276,7 +276,7 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 ![Klemmen van de leiding naar de living](fotos/album/verdeelkast_badkamer_klemmen_living.jpg)
 
-*De leiding naar de kast beneden in de living (“boven haard”). Op 5 V is bruin de plus en zwart de min. Op 12 V is **blauw de plus** en zwart de min. De groen-gele draad gaat niet verder.*
+*De leiding naar de kast beneden in de living (“boven haard”). Op 5 V is bruin de plus en zwart de min. Op 12 V is **blauw de plus** en zwart de min. De groen-gele draad gaat niet verder. De kabel is 2,5 mm² (nagemeten). Deze witte klemmen maken plaats voor een zekeringblokje.*
 
 *Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
@@ -1356,7 +1356,8 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Keuken, oude eiken klokkast (oostmuur):** de ruimte van de slinger verlichten, en een strip bovenop de kast.
 - [ ] **Keuken, kookeiland:** de strip onder de zitplaatsen aansluiten in de kast, in de plaats van de losse strip met eigen controller en voeding (misschien).
 - [ ] **Keuken, losse klem “12V 4A”:** hier staat altijd spanning op (11,7 V gemeten), ook zonder de zekeringen van de keuken. Waarschijnlijk hangt ze achter het aluminium aan de 6 mm²-kabel. Afdekken, en een zekering voorzien vlak bij die aftakking vóór ze gebruikt wordt.
-- [ ] **Verdeelkast badkamer:** elke rode draad op de rechterstrips een eigen zekering geven, volgens de dunste draad erachter. Eerst de 5 V en 12 V naar de living.
+- [ ] **Verdeelkast badkamer:** elke rode draad op de rechterstrips een eigen zekering geven, volgens de dunste draad erachter. De 5 V en 12 V naar de living zijn in de maak (zekeringblokje, hoogstens 10 A). Daarna de drie andere rode draden (5, 12 en 24 V), die rechts de kast uit gaan: eerst zoeken waar ze heen gaan.
+- [ ] **Kast beneden in de living:** nakijken welke zekeringen er zitten, hoe dik de draden zijn en hoeveel volt er op de controller staat.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
@@ -1367,7 +1368,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **De schuifjes met reserveonderdelen** in de werkplaats samen overlopen.
 - [ ] **De 12V-voeding nakijken:** 13 A (sticker op de kast) of 16,7 A / 200 W (ZLVS-tekening)?
 - [ ] **Doorsnede van de dikke kabels nakijken:** 5G6 of 12G2,5, en hoeveel aders samen (6 of ongeveer 30 mm²)?
-- [ ] **Zekeringen in ampère:** op de tekening staan draaddiktes (0,5 en 0,75 mm²). Per zekering de waarde in A opzoeken en in het doc zetten.
+- [ ] **Zekeringen in ampère:** op de tekening staan draaddiktes (0,5 en 0,75 mm²). Per zekering de waarde in A opzoeken en in het doc zetten. Al nagekeken: verdeelkast badkamer (15, 20 en 10 A) en keuken (2 A en 5 A).
 - [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %). Gemeten in de keuken op 27 december 2026: lampen uit 4,63 V en 11,36 V, alle keukenlampen aan 4,34 V en 10,63 V. De 5 V is er dus te laag voor een ESP32. Eetplaats 4,57 V en badkamer 4,64 V (Photon, die kan daartegen). Het verlies zit dus waarschijnlijk al vóór de kasten: in de verdeelkast van de badkamer staat 4,79 V, 11,71 V en 23,7 V. Nog te meten in de kelder.
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
