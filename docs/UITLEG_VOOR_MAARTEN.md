@@ -221,6 +221,33 @@ Ik weet dat je bang bent voor brand. Dat neem ik ernstig. Ik heb 36 jaar bij Hon
 
 Zekeringen uit de autotechniek zijn goedkoop, betrouwbaar en makkelijk te vervangen. Springt er een, vervang ze dan door een van **dezelfde waarde**, nooit zwaarder. Springt ze opnieuw, laat ze dan uit en zoek de oorzaak.
 
+### Hoe elke kast in elkaar zit
+
+Ik heb alle details zo secuur mogelijk gedaan, met één bedoeling: dat het zo veilig is, en voor mijn erfgenamen zo gemakkelijk mogelijk. Dit kun je in de kasten van de keuken en de eetplaats zelf nakijken (foto’s van 27 december 2026):
+
+- **Je vindt de juiste kast.** De naam staat op het aluminium en in potlood op de plank. In dit document staan bij die twee kasten ook de schroeven aangeduid.
+- **Alles heeft een naam.** Op het metaal en de plaat staat wat elke klem, zekering en kabel is, en bij elke PowerPixel welke lamp eraan hangt.
+- **Vaste indeling.** Elektronica op een Trespa-plaat, aluminium erachter en eronder. De voedingen, de zekeringen, de min en de +12 V hebben elk hun eigen plaats.
+- **Zekeringen achter een deksel**, apart voor 5 V en 12 V, met gewone autozekeringen die je overal koopt.
+- **Alleen lage spanning.** In deze kasten zit 5, 12 en 24 V, geen 230 V.
+- **Vervangen zonder solderen.** De controller zit in een voet, de sensoren zitten met een netwerkstekker (RJ45) vast, de PowerPixels klikken in elkaar.
+- **Voorbereid op later.** Er liggen reservekabels klaar, met hun naam erop.
+- **Een tekening en foto’s per controller**, verderop in dit document.
+
+**Wat nog beter moet**, eerlijk is eerlijk: groen-geel is als min gebruikt en moet een label krijgen, in de keuken en de eetplaats zitten alle 12V-lampen samen achter één zekering, en enkele losse uiteinden moeten nog vast of afgedekt worden.
+
+### Waarom er ook zekeringen in de min zitten
+
+In vijf kasten, ook die van de keuken, zit een zekering in de **plus én in de min**. Dat is niet fout: elke draad is dan beveiligd, en bij een voeding die nergens aan de aarde ligt wordt het vaker zo gedaan. Er is wel een nadeel. Springt alleen de zekering in de **min**, dan gaan de lampen uit maar staat er nog altijd spanning op. Omdat de minnen van 5 V en 12 V in de kast samenkomen, kan de stroom dan ook een andere weg terug zoeken, langs de controller.
+
+Onthoud daarom:
+
+1. Iets defect? Kijk altijd **beide** zekeringen na, plus en min.
+2. Zekeringen uithalen: **eerst de plus**, dan de min. Terugsteken: eerst de min, dan de plus.
+3. Ga er nooit van uit dat een kast spanningsloos is omdat de lampen uit zijn. Zet de automaat “ZLVS” aan de keldertrap af, of meet het.
+
+Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de plus te beveiligen. Dat leggen we eerst voor aan de keurder.
+
 **Zo ziet dat eruit in de praktijk.** Hieronder de montageplaat van de gastenkamerkast, voor ze in haar aluminium kast ging. Meer foto’s van de kasten, open en op hun plaats, staan bij elk systeem verderop: de gastenkamerkast op tafel met haar geplooide aluminium plaat (bij de gastenkamer), en de kast van de Wasplaats en ACCESS in de houten wand.
 
 *Image: Trespa-montageplaat van de gastenkamer-kast*
@@ -906,6 +933,13 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
 
+**Gepland in de keuken** (staat nog niet op de tekening):
+
+- **Oude eiken kast met de penduleklok (oostmuur):** licht in de ruimte van de slinger en een strip bovenop de kast. Dit hangt aan “klok”, kanaal R van PowerPixel 0.
+- **Kookeiland:** een strip onder de zitplaatsen met de twee krukken. De kabel ligt er, maar is in de kast nog niet aangesloten. Het middelste kanaal (G) van PowerPixel 0 is ervoor vrij. Nu hangt er voorlopig een strip met een eigen controller en voeding.
+- **Apart bedienen:** de drie kanalen van één PowerPixel gaan samen aan. Wil je klok, eiland en raam elk apart, dan krijgt elke lamp best haar eigen PowerPixel.
+- **Wachtkabel:** de grijze kabel “TRANSFER 4A” onder de vensterbank ligt klaar tussen de linkse en de rechtse kast. Aan beide kanten is er niets op aangesloten.
+
 ![Kast R-KEUKEN, met de vier schroeven genummerd in rode cirkels en de inhoud](fotos/album/kast_rechts_raam_keuken.jpg)
 
 *De kast van R-KEUKEN, in de bureau/dressing rechts van het westraam, achter de twee onderste lange planken. Openen doe je met een torx-schroevendraaier: eerst schroef 1, 2 en 3 (onderste plank), dan 4 (de plank erboven). De nummers staan ook met potlood op de planken. De schroeven in het raampaneel links mogen blijven zitten.*
@@ -1297,6 +1331,10 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Buitenlicht ACCESS3 herstellen** (N2 en E1), samen, met de ladder.
 - [ ] **ACCESS1 plaatsen** en de Photon R8-ACCESS uitzetten; **ACCESS2 bouwen**.
 - [ ] **De andere kamers ombouwen** van Photon naar ESP32-C6: Badkamer, Inkom, Keuken, Wasplaats, Zitplaats en Eetplaats.
+- [ ] **Keuken, oude eiken klokkast (oostmuur):** de ruimte van de slinger verlichten, en een strip bovenop de kast.
+- [ ] **Keuken, kookeiland:** de strip onder de zitplaatsen aansluiten in de kast, in de plaats van de losse strip met eigen controller en voeding (misschien).
+- [ ] **Keuken, losse klem “12V 4A”:** uitmeten waar ze vandaan komt, vastzetten en een zekering voorzien vóór ze gebruikt wordt.
+- [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
 - [ ] **Noodkaarten per kast**, reserveonderdelen en een lijst van de accounts (zonder wachtwoorden), zoals in het [overnameplan](https://github.com/FidelDworp/Zarlardinge-Home-Automation/blob/main/docs/OVERNAME_PLAN.md).
