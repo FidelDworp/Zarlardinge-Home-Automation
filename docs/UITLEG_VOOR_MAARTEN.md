@@ -716,6 +716,11 @@ De lichten zijn ledjes op 24 V, elk paar met een eigen driver van 300 mA die de 
 
 De drie deuren met een elektrisch slot hangen **niet** aan ACCESS. Ze hebben hun eigen kant-en-klare module van **Athom**, een Chinees merk: een bordje met **twee relais en een ingebouwde ESP32**. Zo’n module zie je op de foto’s hieronder.
 
+| Module | Relais 1 | Relais 2 |
+| --- | --- | --- |
+| Aan de voordeur | voordeur | niet gebruikt |
+| Aan de achterdeur | achterdeur | bovendeur (gastenkamer) |
+
 Werkt zo’n module niet, of is de stroom weg, dan sta je nooit opgesloten:
 
 - **Naar buiten gaan kan altijd.**
@@ -1042,6 +1047,30 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *De controller van ACCESS (R8). Bovenaan het klemmenbordje RS KEUK: daar passeert de kabel van de sensoren van de keuken. Rechts de twee drivers van 300 mA voor het buitenlicht: DN + W2 en DS + W3.*
 
+![De ACCESS-controller van dichtbij](fotos/album/kast_access_shield.jpg)
+
+*ACCESS van dichtbij. RS (sensoren) en OP (opties) gaan elk met een korte kabel naar hun klemmenbordje. Op het kaartje staat wat elke klem is: MOV is een bewegingsmelder, PWM het dimsignaal van een lamp.*
+
+![Klemmenbordje OP ACCESS](fotos/album/kast_access_op_terras.jpg)
+
+*Het klemmenbordje OP ACCESS. De gele kabel komt van het terras, via het raam.*
+
+![Klemmenbordjes RS KEUK en MOV W1](fotos/album/kast_access_rs_keuken_melders.jpg)
+
+*Boven: RS KEUK, met de kabel van de sensoren van de keuken en de kleur van elke draad. Onder: de PIReX, die de bewegingsmelders aan de westkant samenvoegt tot één signaal.*
+
+![De drivers en klemmen van het buitenlicht](fotos/album/kast_access_drivers.jpg)
+
+*De twee drivers van 300 mA en de klemmen van het buitenlicht: W2, DN, DS en W3. Onderaan de klem van de camera (12 V). Op de kastjes staat nog “AC 100-240V”, maar ze werken op 24 V gelijkstroom.*
+
+![De lintkabel voor deuren en poort](fotos/album/kast_access_lintkabel_deuren.jpg)
+
+*De lintkabel van de vroegere bediening van deuren en poort, met de betekenis van elke draad: Sense is een deurcontact, Lock een slot, Gate de poort. Hij is niet verbonden: de sloten hangen nu aan de modules van Athom.*
+
+![De klemmenbordjes van de wasplaats](fotos/album/kast_waspl_klemmen.jpg)
+
+*De klemmenbordjes van de wasplaats: R voor de sensoren, O voor de opties. De losse draden erboven horen bij de ACCESS-kabel.*
+
 *Image: Bedradingsschema WASPL en ACCESS*
 
 *Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee ControlPiXels (wasplaats en WC-vestiaire; zonder MOSFET’s, ze sturen met PWM de 300 mA-modules van de 24 V-lampen), de zekeringen en de klemmen naar de keuken.*
@@ -1051,7 +1080,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 - De zekeringen zitten omgekeerd: in de kast staat 24 V bovenaan en 5 V onderaan.
 - De drivers voor N1 en W1 staan op de tekening, maar zijn in de kast niet te zien.
 - Van de bewegingsmelders zit W3 aangesloten. De stekker van W1 heeft een los uiteinde en de plaats van DN is leeg.
-- De dikke ACCESS-kabel (deuren en poort) en de gekleurde lintkabel zijn niet met elkaar verbonden. De blote uiteinden moeten nog geïsoleerd worden.
+- De dikke ACCESS-kabel (deuren en poort) en de gekleurde lintkabel zijn niet meer verbonden, want de sloten hangen nu aan de Athom-modules. De blote uiteinden moeten nog geïsoleerd worden.
 - De kabel “16-TOUCH TRAP” staat niet op de tekening.
 - Op het plannetje van het huis staat 350 mA bij het buitenlicht. De drivers zijn 300 mA.
 
