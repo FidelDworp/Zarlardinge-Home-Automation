@@ -1022,6 +1022,10 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *De plaats van de kasten rechts van het westraam, achter de zithoek. Achter de lange planken naast het raam zit de keuken, achter de korte planken aan de kant van de trap zitten R-WASPLAATS en ACCESS.*
 
+![Kast van de wasplaats en ACCESS, met de vier schroeven genummerd](fotos/album/kast_waspl_access_schroeven.jpg)
+
+*Openen met een torx-schroevendraaier: eerst schroef 1, 2 en 3 (onderste korte plank), dan 4 (de plank erboven). Op de foto steken ze al een stukje uit. Links, waar de planken weg zijn, zie je de kast van de keuken.*
+
 *Image: Bedradingsschema WASPL en ACCESS*
 
 *Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee ControlPiXels (wasplaats en WC-vestiaire; zonder MOSFET’s, ze sturen met PWM de 300 mA-modules van de 24 V-lampen), de zekeringen en de klemmen naar de keuken.*
