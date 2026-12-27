@@ -1220,7 +1220,7 @@ De laatste versie is **v2.0 van maart 2026**, nog getekend in Eagle (de versie v
 - de ESP32-C6-devkit in het midden;
 - de RJ45-bussen RoomSense en Optional rechts;
 - de aansluitingen voor de pixel-line, de T-BUS (DS18B20), I2C, de seriële poort (UART) en een strook met extra pinnen (SPI) links;
-- onderaan de voeding: een omvormer van 6–23 V naar 5 V, beveiligd met een zelfherstellende zekering (PTC) van 500 mA.
+- onderaan de voeding: 5 V op de schroefklem, beveiligd met een zelfherstellende zekering (PTC) van 500 mA. Ernaast is plaats voorzien voor een kleine omvormer van 6–23 V naar 5 V. Zonder die omvormer mag er enkel 5 V op de klem. Met omvormer moet eerst het baantje “CUT if regulator” doorgesneden worden, anders komt de volle spanning op de ESP32.
 
 *Image: Het schema van het ESP32-C6 Zarlar shield v2.0*
 
