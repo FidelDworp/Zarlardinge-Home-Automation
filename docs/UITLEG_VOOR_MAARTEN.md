@@ -946,6 +946,32 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Rechts in de kast: het klemmenblok voor +12 V, en de ConnectiX met de kabel van het terras (via badkamer en slaapkamer), die langs het raam verder loopt naar ACCESS.*
 
+##### Buro en dressing: de radio
+
+In de planken voor de kast van de eetplaats zit een gewone autoradio op 12 V (type M-11: FM, mp3, USB en AUX), met twee luidsprekers tegen het gebint. De radio boven ons bad is identiek, dus deze uitleg geldt voor allebei. De 12 V voor deze radio komt uit de kast van de eetplaats.
+
+| Draad van de radio | Waarvoor |
+| --- | --- |
+| Zwart (in de witte klem) | Min (GND) |
+| Rood en geel, samen in de witte klem | +12 V. Geel houdt het geheugen (zenders, klok) vast, rood zet de radio aan |
+| Wit en wit/zwart | Linkse luidspreker, + en − |
+| Grijs en grijs/zwart | Rechtse luidspreker, + en − |
+| Groen, paars en blauw | Niet gebruikt, afgeknipt |
+
+De zekering van de radio is het blauwe steekzekeringetje naast de zwarte stekker. Leg de min van een luidspreker nooit aan GND: dat kan de versterker in de radio stukmaken.
+
+![Voorkant van de autoradio M-11](fotos/album/radio_voorkant.jpg)
+
+*De radio, uit de planken gehaald.*
+
+![Achterkant van de radio met de aansluitingen](fotos/album/radio_aansluiting.jpg)
+
+*De aansluiting achteraan: 12 V via de witte klem, en de twee luidsprekerkabels rechts daarvan.*
+
+![De twee luidsprekers op het gebint](fotos/album/radio_luidsprekers.jpg)
+
+*De twee luidsprekers, links en rechts op het gebint.*
+
 ##### Zitplaats (R7-ZITPL)
 
 *Image: SparkBoX ingebouwd voor de R-ZITPLAATS*
