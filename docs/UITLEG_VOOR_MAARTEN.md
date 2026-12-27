@@ -832,6 +832,12 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het eerste ontwerp van de SparkBoX-150W (2016): het shield waar de Photon van een kamer op zit.*
 
+*Image: Addresseerbare strips voor op muur voorbereid*
+
+*Adresseerbare strips, klaar om op de muur te hangen.*
+
+##### Badkamer en slaapkamer (R2-BADK)
+
 *Image: SparkBoX met R-BADK photon controller*
 
 *De SparkBoX met de Photon van R-BADK.*
@@ -847,74 +853,6 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 *Image: Uitleg badkamerverlichting, blad 3*
 
 *Mijn uitleg van de badkamerverlichting. Drie groepen van 6 leds in het plafond, elk in serie, met een stroommodule van 700 mA die ook dimt op het PWM-signaal van de PowerPixel. De modules krijgen 24 V uit de kast boven het bad (zekering 3 A). Belangrijk voor als de controller het niet doet: trek het stekkertje met de R-, G- en B-draad uit de PowerPixel in het houten kastje naast het bed, en alle drie de groepen gaan aan. Leg je die drie draden samen op GND (de min), met een schakelaar of een relais, dan gaan ze uit. Boven het badkamerraam kan een plank los (8 Torx 10-schroeven) om bij de kabels te komen.*
-
-*Image: SparkBoX ingebouwd voor de R-ZITPLAATS*
-
-*De SparkBoX, ingebouwd voor R-ZITPLAATS.*
-
-*Image: Voorbereiding in R-Zitpl kast*
-
-*De kast van R-ZITPLAATS in voorbereiding.*
-
-*Image: Huidige R-Zitplaats controller*
-
-*De controller van R-ZITPLAATS zoals hij nu is, in de tv-muur.*
-
-*Image: Bedradingsschema R7-ZITPL*
-
-*Het schema van de controller van de zitplaats. De Photon op zijn PhotoniX shield stuurt drie dingen: de muurklok met 12 Neopixel-ledjes (rood voor de seconden, blauw voor de minuten, wit voor de uren; dat programma maakte ik in 2019 met en voor Leon), en via een relaismodule met optocouplers de twee muurspots en de ledstrip achter de tv. Ik nam een module met optocouplers omdat de Photon maar 3,3 V geeft en gewone relaismodules 5 V verwachten. De kabels voor een RoomSense-box in het plafond liggen al klaar.*
-
-*Image: PowerPixels voor R-KEUKEN*
-
-*De PowerPixels voor R-KEUKEN.*
-
-*Image: Bedradingsschema KEUK*
-
-*Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
-
-*Image: Bedradingsschema EETPL en buro*
-
-*Het bedradingsschema van de eetplaats en het buro, links van het raam. Een ConnectiX in de kast naast het bureau verdeelt de UTP-kabels: naar de RoomSense-box van de eetplaats, naar de pixels in het plafond van de living, en via de kasten rond het bed naar de badkamer en het terras.*
-
-![Kast R-EETPLAATS, met de vijf schroeven in rode cirkels en de inhoud](fotos/album/kast_links_raam_eetplaats.jpg)
-
-*De kast van R-EETPLAATS, in de bureau/dressing links van het westraam. Openen doe je met een torx-schroevendraaier (schroeven in de rode cirkels). Maak eerst de onderste plank los, trek ze rechts naar je toe en schuif ze dan naar rechts uit. De radio ligt er los op: leg ze zolang veilig op het printertafeltje.*
-
-![Kast van de eetplaats zonder de onderste plank](fotos/album/kast_eetplaats_open.jpg)
-
-*Dezelfde kast zonder de onderste plank. Op het aluminium staat EETPL.*
-
-![Controller van de eetplaats](fotos/album/kast_eetplaats_controller.jpg)
-
-*Links in de kast: de Photon van de eetplaats met zijn antenne, de PowerPixels en het groene klemmenblok voor de min (GND).*
-
-![ConnectiX met de kabel van het terras](fotos/album/kast_eetplaats_connectix_terras.jpg)
-
-*Rechts in de kast: het klemmenblok voor +12 V, en de ConnectiX met de kabel van het terras (via badkamer en slaapkamer), die langs het raam verder loopt naar ACCESS.*
-
-*Image: R-WASPLAATS & S-ACCESS kast*
-
-*De kast van R-WASPLAATS en S-ACCESS.*
-
-![Kast van R-WASPLAATS en ACCESS, met de planken ervoor](fotos/album/kast_rechts_raam_waspl_access.jpg)
-
-*Dezelfde kast van R-WASPLAATS en ACCESS met de planken ervoor, in de bureau/dressing rechts van het westraam, achter de zithoek.*
-
-*Image: Bedradingsschema WASPL en ACCESS*
-
-*Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee ControlPiXels (wasplaats en WC-vestiaire; zonder MOSFET’s, ze sturen met PWM de 300 mA-modules van de 24 V-lampen), de zekeringen en de klemmen naar de keuken.*
-
-*Image: Verlichtingsplan van de wasplaats*
-
-*Het verlichtingsplan van de wasplaats (2020): waar elke ledspot zit, welke PWM-module (driver) hem stuurt, de ledstrip onder het werkblad, de thermostaat en de bewegingsmelder. Samen 53 W, ongeveer 2,2 A op 24 V.*
-
-*Image: SSRs boven aan R-INKOM in meterkast*
-
-*De SSR’s (halfgeleiderrelais) bovenaan bij R-INKOM, in de meterkast. Ze zijn nooit in gebruik genomen.*
-
-*Image: Bedradingsschema INKOM en OUTSIDE*
-
-*Het bedradingsschema van de inkom, boven op het palier aan de trap. Links de Photon S-OUTSIDE met de lichtsensor onder het dakraam, rechts de controller van de inkom met zijn RoomSense-box, de thermostaat, de zekeringen (1, 5 en 10 A) en de SSR’s.*
 
 *Image: Verlichtingsdetail in slaapkamer (R-BADK)*
 
@@ -936,13 +874,19 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *…en langs achteren.*
 
+##### Inkom, dressing en trap (R3-INKOM)
+
+*Image: SSRs boven aan R-INKOM in meterkast*
+
+*De SSR’s (halfgeleiderrelais) bovenaan bij R-INKOM, in de meterkast. Ze zijn nooit in gebruik genomen.*
+
+*Image: Bedradingsschema INKOM en OUTSIDE*
+
+*Het bedradingsschema van de inkom, boven op het palier aan de trap. Links de Photon S-OUTSIDE met de lichtsensor onder het dakraam, rechts de controller van de inkom met zijn RoomSense-box, de thermostaat, de zekeringen (1, 5 en 10 A) en de SSR’s.*
+
 *Image: Dressing verlichting op verdieping*
 
 *De verlichting van de dressing op de verdieping.*
-
-*Image: Addresseerbare strips voor op muur voorbereid*
-
-*Adresseerbare strips, klaar om op de muur te hangen.*
 
 *Image: RGB strips voor traptreden*
 
@@ -951,6 +895,74 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 *Image: RGB strips voor traptreden voorbereid met edge connectors*
 
 *De strips voor de traptreden, met stekkers op de rand van de print (edge connectors).*
+
+##### Keuken (R4-KEUK)
+
+*Image: PowerPixels voor R-KEUKEN*
+
+*De PowerPixels voor R-KEUKEN.*
+
+*Image: Bedradingsschema KEUK*
+
+*Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
+
+##### Wasplaats (R5-WASPL) en ACCESS
+
+*Image: R-WASPLAATS & S-ACCESS kast*
+
+*De kast van R-WASPLAATS en S-ACCESS.*
+
+![Kast van R-WASPLAATS en ACCESS, met de planken ervoor](fotos/album/kast_rechts_raam_waspl_access.jpg)
+
+*Dezelfde kast van R-WASPLAATS en ACCESS met de planken ervoor, in de bureau/dressing rechts van het westraam, achter de zithoek.*
+
+*Image: Bedradingsschema WASPL en ACCESS*
+
+*Het bedradingsschema van die kast, rechts van het raam tegen de trapleuning. Bovenaan op multiplex: de ACCESS-controller met de drivers en bewegingsmelders van het buitenlicht (waar ACCESS1 komt). Onderaan op Trespa: de Photon WASPL met twee ControlPiXels (wasplaats en WC-vestiaire; zonder MOSFET’s, ze sturen met PWM de 300 mA-modules van de 24 V-lampen), de zekeringen en de klemmen naar de keuken.*
+
+*Image: Verlichtingsplan van de wasplaats*
+
+*Het verlichtingsplan van de wasplaats (2020): waar elke ledspot zit, welke PWM-module (driver) hem stuurt, de ledstrip onder het werkblad, de thermostaat en de bewegingsmelder. Samen 53 W, ongeveer 2,2 A op 24 V.*
+
+##### Eetplaats en buro (R6-EETPL)
+
+*Image: Bedradingsschema EETPL en buro*
+
+*Het bedradingsschema van de eetplaats en het buro, links van het raam. Een ConnectiX in de kast naast het bureau verdeelt de UTP-kabels: naar de RoomSense-box van de eetplaats, naar de pixels in het plafond van de living, en via de kasten rond het bed naar de badkamer en het terras.*
+
+![Kast R-EETPLAATS, met de vijf schroeven in rode cirkels en de inhoud](fotos/album/kast_links_raam_eetplaats.jpg)
+
+*De kast van R-EETPLAATS, in de bureau/dressing links van het westraam. Openen doe je met een torx-schroevendraaier (schroeven in de rode cirkels). Maak eerst de onderste plank los, trek ze rechts naar je toe en schuif ze dan naar rechts uit. De radio ligt er los op: leg ze zolang veilig op het printertafeltje.*
+
+![Kast van de eetplaats zonder de onderste plank](fotos/album/kast_eetplaats_open.jpg)
+
+*Dezelfde kast zonder de onderste plank. Op het aluminium staat EETPL.*
+
+![Controller van de eetplaats](fotos/album/kast_eetplaats_controller.jpg)
+
+*Links in de kast: de Photon van de eetplaats met zijn antenne, de PowerPixels en het groene klemmenblok voor de min (GND).*
+
+![ConnectiX met de kabel van het terras](fotos/album/kast_eetplaats_connectix_terras.jpg)
+
+*Rechts in de kast: het klemmenblok voor +12 V, en de ConnectiX met de kabel van het terras (via badkamer en slaapkamer), die langs het raam verder loopt naar ACCESS.*
+
+##### Zitplaats (R7-ZITPL)
+
+*Image: SparkBoX ingebouwd voor de R-ZITPLAATS*
+
+*De SparkBoX, ingebouwd voor R-ZITPLAATS.*
+
+*Image: Voorbereiding in R-Zitpl kast*
+
+*De kast van R-ZITPLAATS in voorbereiding.*
+
+*Image: Huidige R-Zitplaats controller*
+
+*De controller van R-ZITPLAATS zoals hij nu is, in de tv-muur.*
+
+*Image: Bedradingsschema R7-ZITPL*
+
+*Het schema van de controller van de zitplaats. De Photon op zijn PhotoniX shield stuurt drie dingen: de muurklok met 12 Neopixel-ledjes (rood voor de seconden, blauw voor de minuten, wit voor de uren; dat programma maakte ik in 2019 met en voor Leon), en via een relaismodule met optocouplers de twee muurspots en de ledstrip achter de tv. Ik nam een module met optocouplers omdat de Photon maar 3,3 V geeft en gewone relaismodules 5 V verwachten. De kabels voor een RoomSense-box in het plafond liggen al klaar.*
 
 ## Onder de motorkap
 
