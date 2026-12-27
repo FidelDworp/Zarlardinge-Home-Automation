@@ -276,6 +276,10 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 *Vooraan links het zekeringblokje van de zitplaats (ZITPL, de kast beneden in de living): 5 V en 12 V, elk 10 A. De vijfaderige kabel naar beneden is 2,5 mm². Bruin is de plus van 5 V, **blauw de plus van 12 V**, en de twee zwarte draden zijn de min, doorverbonden met een klemmetje. De groen-gele draad is niet gebruikt.*
 
+![Het tweede zekeringblokje, rechts van de verdeelkast](fotos/album/verdeelkast_badkamer_blokje_rechts.jpg)
+
+*Het tweede zekeringblokje, rechts van de verdeelkast. Van links naar rechts: de spots van de badkamer (24 V, 2 A), het terras (24 V, 2 A), zolder, bed en audio samen (12 V, 3 A) en de controller van de badkamer, BADK (5 V, 3 A). Zo staat het op het hout geschreven. Elke kring heeft hier haar eigen zekering.*
+
 *Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
 *De laagspanning van de SCHuur in één tekening. Links de drie voedingen in de kelder (24, 12 en 5 V), in het midden de verdeelkast hierboven (in de westwand van de badkamer, aan de kant van de slaapkamer), rechts twee Power Boxen. Bij de dikke kabels zijn telkens meerdere aders samen op één klem gezet, zoals je op de foto ziet. Rood is plus, zwart is min (GND). De stippellijntjes zijn de zekeringen.*
