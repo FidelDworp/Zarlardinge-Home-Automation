@@ -1358,7 +1358,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Keuken, oude eiken klokkast (oostmuur):** de ruimte van de slinger verlichten, en een strip bovenop de kast.
 - [ ] **Keuken, kookeiland:** de strip onder de zitplaatsen aansluiten in de kast, in de plaats van de losse strip met eigen controller en voeding (misschien).
 - [ ] **Keuken, losse klem “12V 4A”:** hier staat altijd spanning op (11,7 V gemeten), ook zonder de zekeringen van de keuken. Waarschijnlijk hangt ze achter het aluminium aan de 6 mm²-kabel. Afdekken, en een zekering voorzien vlak bij die aftakking vóór ze gebruikt wordt.
-- [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De zitplaats heeft nu een eigen zekeringblokje (5 V en 12 V, elk 10 A). Nog te doen: de drie dunne rode draden (5, 12 en 24 V) en hun min vervangen door dikkere, enkel van de strip tot aan het zekeringblokje rechts. De 12 V eerst.
+- [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De zitplaats heeft nu een eigen zekeringblokje (5 V en 12 V, elk 10 A). Nog te doen: de drie dunne rode draden (5, 12 en 24 V) en hun min vervangen door dikkere, enkel van de strip tot aan het zekeringblokje rechts. De 12 V eerst. Daarna de zekering van zolder, bed en audio nakijken: de ledstrip op de zolders (3 m) trekt op vol vermogen 3,4 A, en er zit 3 A in.
 - [ ] **Kast beneden in de living:** nakijken welke zekeringen er zitten, hoe dik de draden zijn en hoeveel volt er op de controller staat.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
