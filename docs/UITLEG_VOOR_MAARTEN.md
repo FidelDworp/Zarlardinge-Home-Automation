@@ -1037,7 +1037,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 ![De zekeringen van de wasplaats en ACCESS](fotos/album/kast_waspl_access_zekeringen.jpg)
 
-*De zekeringen, van boven naar beneden: 24 V plus, 24 V min, 5 V plus, 5 V min. De 24 V dient voor de lampen van de wasplaats, de vestiaire en wc en het buitenlicht, de 5 V voor de twee controllers.*
+*De zekeringen, van boven naar beneden: 24 V plus, 24 V min, 5 V plus, 5 V min. De 24 V dient voor de lampen van de wasplaats, de vestiaire en wc en het buitenlicht, de 5 V voor de twee controllers. Nagekeken op 27 december 2026: 2 × 10 A voor 24 V (te vervangen door 2 × 3 A) en 2 × 3 A voor 5 V.*
 
 ![De controller van de wasplaats](fotos/album/kast_waspl_controller.jpg)
 
@@ -1447,7 +1447,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De zitplaats heeft nu een eigen zekeringblokje (5 V en 12 V, elk 10 A). Nog te doen: de drie dunne rode draden (5, 12 en 24 V) en hun min vervangen door dikkere, enkel van de strip tot aan het zekeringblokje rechts. De 12 V eerst. Daarna de zekering van zolder, bed en audio nakijken: de ledstrip op de zolders (3 m) trekt op vol vermogen 3,4 A, en er zit 3 A in.
 - [ ] **5 V splitsen in de verdeelkast badkamer:** de controllers en kleine strips krijgen een eigen omvormer van 24 V naar 5 V (5 A). De 5 V uit de kelder dient dan enkel nog voor de grote pixelstrips in de slaapkamer en op het plafond van de eetplaats (16 latten van 29 pixels). Zo zakken de controllers niet mee als de strips branden.
 - [ ] **Kast beneden in de living:** nakijken welke zekeringen er zitten, hoe dik de draden zijn en hoeveel volt er op de controller staat.
-- [ ] **Kast wasplaats en ACCESS:** de blote uiteinden van de ACCESS-kabel, de lintkabel en de stekker W1 isoleren, en de waarde van de paarse 5V-zekeringen aflezen.
+- [ ] **Kast wasplaats en ACCESS:** de blote uiteinden van de ACCESS-kabel, de lintkabel en de stekker W1 isoleren, en de twee 24V-zekeringen van 10 A vervangen door 3 A.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
@@ -1458,7 +1458,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **De schuifjes met reserveonderdelen** in de werkplaats samen overlopen.
 - [ ] **De 12V-voeding nakijken:** 13 A (sticker op de kast) of 16,7 A / 200 W (ZLVS-tekening)?
 - [ ] **Doorsnede van de dikke kabels nakijken:** 5G6 of 12G2,5, en hoeveel aders samen (6 of ongeveer 30 mm²)?
-- [ ] **Zekeringen in ampère:** op de tekening staan draaddiktes (0,5 en 0,75 mm²). Per zekering de waarde in A opzoeken en in het doc zetten. Al nagekeken: verdeelkast badkamer (15, 20 en 10 A) en keuken (2 A en 5 A).
+- [ ] **Zekeringen in ampère:** op de tekening staan draaddiktes (0,5 en 0,75 mm²). Per zekering de waarde in A opzoeken en in het doc zetten. Al nagekeken: verdeelkast badkamer (15, 20 en 10 A), keuken (2 A en 5 A) en wasplaats/ACCESS (3 A voor 5 V, 10 A voor 24 V, wordt 3 A).
 - [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %). Gemeten in de keuken op 27 december 2026: lampen uit 4,63 V en 11,36 V, alle keukenlampen aan 4,34 V en 10,63 V. De 5 V is er dus te laag voor een ESP32. Eetplaats 4,57 V en badkamer 4,64 V (Photon, die kan daartegen). Het verlies zit dus waarschijnlijk al vóór de kasten: in de verdeelkast van de badkamer staat 4,79 V, 11,71 V en 23,7 V. Nog te meten in de kelder.
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
