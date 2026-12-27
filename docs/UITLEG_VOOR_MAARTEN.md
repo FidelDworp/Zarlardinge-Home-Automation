@@ -272,7 +272,7 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 ![De open verdeelkast in de badkamer, 27 december 2026](fotos/album/verdeelkast_badkamer_open.jpg)
 
-*De verdeelkast open (27 december 2026). Rechts komen 5, 12 en 24 V uit de kelder toe. In het midden de zekeringen: 5 V bovenaan (twee plaatsen naast elkaar, er is er één uitgetrokken), dan 12 V (20 A) en 24 V (10 A). Links vertrekken de zwarte draden naar de kamers, na de zekering. Onderaan de twee strips van de min. Let op: de rode draden vertrekken rechts, dus vóór de zekeringen. Zij hebben hier geen zekering.*
+*De verdeelkast open (27 december 2026). Rechts komen 5, 12 en 24 V uit de kelder toe. In het midden de zekeringen: 5 V bovenaan (op de foto nog paars, 35 A; diezelfde dag vervangen door één blauwe van 15 A, de tweede plaats blijft leeg), dan 12 V (20 A) en 24 V (10 A). Links vertrekken de zwarte draden naar de kamers, na de zekering. Onderaan de twee strips van de min. Let op: de rode draden vertrekken rechts, dus vóór de zekeringen. Zij hebben hier geen zekering.*
 
 ![Klemmen van de leiding naar de living](fotos/album/verdeelkast_badkamer_klemmen_living.jpg)
 
