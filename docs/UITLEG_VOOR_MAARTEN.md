@@ -130,8 +130,8 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | Tesla-bridge | Wasplaats, naast de lader | Praat via Bluetooth met de Tesla, op bevel van Smart Energy | wisselt; vind hem als tesla-key-esp32.local | Draait |
 | R2-BADK | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer | Licht en sensoren van de badkamer. Bedient ook de leeslampjes boven ons bed, de pixelstrips rond de slaapkamer, de strips onder het bed en de PixelMatrixes in de westplint | via de cloud (later 192.168.0.76) | Photon |
 | R3-INKOM | Wandkast op de oostmuur, bovenaan de trap bij de dressing | Licht en sensoren van de inkom: de spanlampen van de inkom, de RGB-strips onder de traptreden, de spanlampen van de dressing, de infrarood-lichtsluis die de kleerkasten beveiligt, en de elektrische weerstand van de ECO-boiler (nog niet geactiveerd) | via de cloud (later 192.168.0.77) | Photon |
-| R4-KEUK | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de keuken | via de cloud (later 192.168.0.78) | Photon |
-| R5-WASPL | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | via de cloud (later 192.168.0.79) | Photon |
+| R4-KEUK | Wandkast in de bureau/dressing, rechts van het westraam, achter de lange planken | Licht en sensoren van de keuken | via de cloud (later 192.168.0.78) | Photon |
+| R5-WASPL | Wandkast in de bureau/dressing, rechts van het westraam, achter de korte planken (kant van de trap) | Licht en sensoren van de wasplaats | via de cloud (later 192.168.0.79) | Photon |
 | R6-EETPL | Wandkast in de bureau/dressing, links van het westraam | Licht en sensoren van de eetplaats | via de cloud (later 192.168.0.80) | Photon |
 | R7-ZITPL | In de tv-muur, links van de kachel | Muurspots en de RGB-strips achter de tv, met relais, en de sensoren van de zitplaats. Wordt vervangen door PowerPixels met de nieuwe controller | via de cloud (later 192.168.0.81) | Photon |
 | ROOM gastenkamer | Kast boven de ingangsdeur van de gastenkamer | Licht, verwarmingsvraag, ventilatie en sensoren van de gastenkamer | 192.168.0.75 | Draait |
@@ -799,8 +799,8 @@ Alles in detail, met het schema en de foto’s: [BANDB](https://github.com/Fidel
 | --- | --- | --- |
 | Badkamer | 192.168.0.76 | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer |
 | Inkom | 192.168.0.77 | Wandkast op de oostmuur, bovenaan de trap bij de dressing |
-| Keuken | 192.168.0.78 | Wandkast in de bureau/dressing, westmuur |
-| Wasplaats | 192.168.0.79 | Wandkast in de bureau/dressing, rechts van het westraam |
+| Keuken | 192.168.0.78 | Wandkast in de bureau/dressing, rechts van het westraam, achter de lange planken |
+| Wasplaats | 192.168.0.79 | Wandkast in de bureau/dressing, rechts van het westraam, achter de korte planken (kant van de trap) |
 | Zitplaats | 192.168.0.81 | In de tv-muur, links van de kachel. Stuurt de muurspots en de RGB-strips achter de tv nog met relais; dat worden PowerPixels met de nieuwe controller |
 | Eetplaats (testbord) | 192.168.0.80 | Op de bank aan de eettafel; al op ESP32-C6, met alle sensoren om nieuwe versies te testen. De echte Eetplaats-controller is nog een Photon, in de wandkast in de bureau/dressing, links van het westraam |
 
@@ -906,6 +906,14 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
 
+![Kast R-KEUKEN, met de vier schroeven genummerd in rode cirkels en de inhoud](fotos/album/kast_rechts_raam_keuken.jpg)
+
+*De kast van R-KEUKEN, in de bureau/dressing rechts van het westraam, achter de twee onderste lange planken. Openen doe je met een torx-schroevendraaier: eerst schroef 1, 2 en 3 (onderste plank), dan 4 (de plank erboven). De nummers staan ook met potlood op de planken. De schroeven in het raampaneel links mogen blijven zitten.*
+
+![Plank met KEUK in potlood](fotos/album/plank_keuken.jpg)
+
+*Op de plank staat in potlood bij welke controller ze hoort: KEUK.*
+
 ##### Wasplaats (R5-WASPL) en ACCESS
 
 *Image: R-WASPLAATS & S-ACCESS kast*
@@ -914,7 +922,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 ![Kast van R-WASPLAATS en ACCESS, met de planken ervoor](fotos/album/kast_rechts_raam_waspl_access.jpg)
 
-*Dezelfde kast van R-WASPLAATS en ACCESS met de planken ervoor, in de bureau/dressing rechts van het westraam, achter de zithoek.*
+*De plaats van de kasten rechts van het westraam, achter de zithoek. Achter de lange planken naast het raam zit de keuken, achter de korte planken aan de kant van de trap zitten R-WASPLAATS en ACCESS.*
 
 *Image: Bedradingsschema WASPL en ACCESS*
 
@@ -937,6 +945,10 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 ![Kast van de eetplaats zonder de onderste plank](fotos/album/kast_eetplaats_open.jpg)
 
 *Dezelfde kast zonder de onderste plank. Op het aluminium staat EETPL.*
+
+![Plank met EETPL in potlood](fotos/album/plank_eetplaats.jpg)
+
+*Ook op de plank van deze kast staat het in potlood: EETPL.*
 
 ![Controller van de eetplaats](fotos/album/kast_eetplaats_controller.jpg)
 
