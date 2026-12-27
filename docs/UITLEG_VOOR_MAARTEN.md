@@ -914,6 +914,18 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Op de plank staat in potlood bij welke controller ze hoort: KEUK.*
 
+![De open kast van de keuken](fotos/album/kast_keuken_open.jpg)
+
+*De open kast van de keuken (27 december 2026). Links de controller, rechts de zekeringen en de klemmen waar 5, 12 en 24 V binnenkomen. Op het aluminium staat overal wat het is.*
+
+![Controller en PowerPixels van de keuken](fotos/album/kast_keuken_controller.jpg)
+
+*Links in de kast: het printje van de kabel van het terras, de Photon op zijn PhotoniX shield (R = RoomSense, O = Option), en de twee PowerPixels. Nummer 0 stuurt de klok en het raam, het middelste kanaal is vrij. Nummer 1 stuurt de spots en de raamstrip. Het groene klemmenblok is de min (GND), niet de aarding.*
+
+![Zekeringen en klemmen van de keuken](fotos/album/kast_keuken_zekeringen.jpg)
+
+*Rechts in de kast: het zekeringblok met 5 V en 12 V, de klemmen met de voedingen, en het blauwe blok voor +12 V met de klemmen naar de lampen en de camera. De groen-gele draden zijn hier de min, niet de aarding.*
+
 ##### Wasplaats (R5-WASPL) en ACCESS
 
 *Image: R-WASPLAATS & S-ACCESS kast*
