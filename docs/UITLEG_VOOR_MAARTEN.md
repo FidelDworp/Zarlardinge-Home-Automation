@@ -132,7 +132,7 @@ Elke kamer en elke installatie heeft een eigen klein computertje, een **controll
 | R3-INKOM | Wandkast op de oostmuur, bovenaan de trap bij de dressing | Licht en sensoren van de inkom: de spanlampen van de inkom, de RGB-strips onder de traptreden, de spanlampen van de dressing, de infrarood-lichtsluis die de kleerkasten beveiligt, en de elektrische weerstand van de ECO-boiler (nog niet geactiveerd) | via de cloud (later 192.168.0.77) | Photon |
 | R4-KEUK | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de keuken | via de cloud (later 192.168.0.78) | Photon |
 | R5-WASPL | Wandkast in de bureau/dressing, westmuur (naast de slaapkamer) | Licht en sensoren van de wasplaats | via de cloud (later 192.168.0.79) | Photon |
-| R6-EETPL | Wandkast op de westmuur | Licht en sensoren van de eetplaats | via de cloud (later 192.168.0.80) | Photon |
+| R6-EETPL | Wandkast in de bureau/dressing, links van het westraam | Licht en sensoren van de eetplaats | via de cloud (later 192.168.0.80) | Photon |
 | R7-ZITPL | In de tv-muur, links van de kachel | Muurspots en de RGB-strips achter de tv, met relais, en de sensoren van de zitplaats. Wordt vervangen door PowerPixels met de nieuwe controller | via de cloud (later 192.168.0.81) | Photon |
 | ROOM gastenkamer | Kast boven de ingangsdeur van de gastenkamer | Licht, verwarmingsvraag, ventilatie en sensoren van de gastenkamer | 192.168.0.75 | Draait |
 | ROOM Eetplaats (testbord) | Eetplaats, op de bank aan de eettafel | Testbord met alle sensoren; hier probeer ik nieuwe versies eerst uit. De echte Eetplaats-controller is nog de Photon R6-EETPL | 192.168.0.80 | Test |
@@ -800,9 +800,9 @@ Alles in detail, met het schema en de foto’s: [BANDB](https://github.com/Fidel
 | Badkamer | 192.168.0.76 | iTroniX SparkBoX in de wandkast op de westmuur van de slaapkamer, naast de deur van de badkamer |
 | Inkom | 192.168.0.77 | Wandkast op de oostmuur, bovenaan de trap bij de dressing |
 | Keuken | 192.168.0.78 | Wandkast in de bureau/dressing, westmuur |
-| Wasplaats | 192.168.0.79 | Wandkast in de bureau/dressing, rechts van het westraam (die van de keuken zit links) |
+| Wasplaats | 192.168.0.79 | Wandkast in de bureau/dressing, rechts van het westraam |
 | Zitplaats | 192.168.0.81 | In de tv-muur, links van de kachel. Stuurt de muurspots en de RGB-strips achter de tv nog met relais; dat worden PowerPixels met de nieuwe controller |
-| Eetplaats (testbord) | 192.168.0.80 | Op de bank aan de eettafel; al op ESP32-C6, met alle sensoren om nieuwe versies te testen. De echte Eetplaats-controller is nog een Photon, in een wandkast op de westmuur |
+| Eetplaats (testbord) | 192.168.0.80 | Op de bank aan de eettafel; al op ESP32-C6, met alle sensoren om nieuwe versies te testen. De echte Eetplaats-controller is nog een Photon, in de wandkast in de bureau/dressing, links van het westraam |
 
 Ze krijgen een voor een de nieuwe controller, met dezelfde sketch als de gastenkamer. Welke lampen en sensoren er per kamer aan hangen, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md).
 
@@ -872,13 +872,25 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
 
-![Kast van R-KEUKEN, met de vijf schroeven in rode cirkels](fotos/album/kast_links_raam_keuken_schroeven.jpg)
-
-*De kast van R-KEUKEN, in de bureau/dressing links van het westraam. De controller zit achter de planken met de radio. Om erbij te kunnen, maak je de onderste twee planken los: twee schroeven vooraan (1 en 2) en drie opzij, aan de kant van het raam (3, 4 en 5).*
-
 *Image: Bedradingsschema EETPL en buro*
 
 *Het bedradingsschema van de eetplaats en het buro, links van het raam. Een ConnectiX in de kast naast het bureau verdeelt de UTP-kabels: naar de RoomSense-box van de eetplaats, naar de pixels in het plafond van de living, en via de kasten rond het bed naar de badkamer en het terras.*
+
+![Kast R-EETPLAATS, met de vijf schroeven in rode cirkels en de inhoud](fotos/album/kast_links_raam_eetplaats.jpg)
+
+*De kast van R-EETPLAATS, in de bureau/dressing links van het westraam. Openen doe je met een torx-schroevendraaier (schroeven in de rode cirkels). Maak eerst de onderste plank los, trek ze rechts naar je toe en schuif ze dan naar rechts uit. De radio ligt er los op: leg ze zolang veilig op het printertafeltje.*
+
+![Kast van de eetplaats zonder de onderste plank](fotos/album/kast_eetplaats_open.jpg)
+
+*Dezelfde kast zonder de onderste plank. Op het aluminium staat EETPL.*
+
+![Controller van de eetplaats](fotos/album/kast_eetplaats_controller.jpg)
+
+*Links in de kast: de Photon van de eetplaats met zijn antenne, de PowerPixels en het groene klemmenblok voor de min (GND).*
+
+![ConnectiX met de kabel van het terras](fotos/album/kast_eetplaats_connectix_terras.jpg)
+
+*Rechts in de kast: het klemmenblok voor +12 V, en de ConnectiX met de kabel van het terras (via badkamer en slaapkamer), die langs het raam verder loopt naar ACCESS.*
 
 *Image: R-WASPLAATS & S-ACCESS kast*
 
