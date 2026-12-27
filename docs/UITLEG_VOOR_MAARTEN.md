@@ -929,7 +929,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Image: Uitleg badkamerverlichting, blad 3*
 
-*Mijn uitleg van de badkamerverlichting. Drie groepen van 6 leds in het plafond, elk in serie, met een stroommodule van 700 mA die ook dimt op het PWM-signaal van de PowerPixel. De modules krijgen 24 V uit de kast boven het bad (zekering 3 A). Belangrijk voor als de controller het niet doet: trek het stekkertje met de R-, G- en B-draad uit de PowerPixel in het houten kastje naast het bed, en alle drie de groepen gaan aan. Leg je die drie draden samen op GND (de min), met een schakelaar of een relais, dan gaan ze uit. Boven het badkamerraam kan een plank los (8 Torx 10-schroeven) om bij de kabels te komen.*
+*Mijn uitleg van de badkamerverlichting. Drie groepen van 6 leds in het plafond, elk in serie, met een stroommodule van 700 mA die ook dimt op het PWM-signaal van de PowerPixel. De modules krijgen 24 V uit de kast boven het bad (zekering 3 A). Belangrijk voor als de controller het niet doet: trek het stekkertje met de R-, G- en B-draad uit de PowerPixel in het houten kastje naast het bed, en alle drie de groepen gaan aan. Leg je die drie draden samen op GND (de min), met een schakelaar of een relais, dan gaan ze uit. Boven het badkamerraam kan een plank los (8 Torx 10-schroeven) om bij de kabels te komen. De badkamerspots werken op 700 mA, de buitenspots op 300 mA: verwissel de drivers nooit. Er liggen reservedrivers van 700 mA klaar. Op hun kastje staat nog “AC 100-240V”, maar ze werken op 24 V gelijkstroom: sluit ze nooit aan op 230 V.*
 
 *Image: Verlichtingsdetail in slaapkamer (R-BADK)*
 
