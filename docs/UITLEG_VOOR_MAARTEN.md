@@ -202,7 +202,7 @@ Ik weet dat je de gelijkstroom (5, 12 en 24 V) niet vertrouwt. Dat begrijp ik, e
 3. **Verdeelkast in de badkamer.** Daar komt elke spanning op een eigen klemmenstrook, met één autozekering per spanning: 15 A voor 5 V, 20 A voor 12 V en 10 A voor 24 V (nagekeken op 27 december 2026; op de oude tekening staan nog draadjes van 0,75 mm²). Alle minnen (GND) komen samen op een gemeenschappelijke strook.
 4. **Power Boxen.** Van daaruit gaat een 2G6-kabel naar een Power Box voor 24 V en een voor 12 V. Elke Power Box heeft weer 7 uitgangen met elk een zekering van 0,5 mm², voor de controllers en lampen in de buurt.
 
-Het doel is dat elke draad, van de kelder tot aan de lamp, een zekering heeft die past bij zijn dikte. Dat is nog niet overal zo: in de verdeelkast zit er één zekering per spanning, voor alle kamers samen. De leiding naar de living krijgt nu als eerste haar eigen zekeringen. De tekening van dit alles staat hieronder, bij de foto van de verdeelkast in “Brandveiligheid”. Daarna volgen de details: de PowerPixels, de bediening, de systemen en de elektronica.
+Het doel is dat elke draad, van de kelder tot aan de lamp, een zekering heeft die past bij zijn dikte. Dat is nog niet overal zo: in de verdeelkast zit er één zekering per spanning, voor alle kamers samen. De leiding naar de zitplaats (living) heeft sinds 27 december 2026 als eerste haar eigen zekeringen. De tekening van dit alles staat hieronder, bij de foto van de verdeelkast in “Brandveiligheid”. Daarna volgen de details: de PowerPixels, de bediening, de systemen en de elektronica.
 
 **Alle verlichting in de SCHuur werkt op zeer lage veiligheidsspanning (ZLVS).** Boven is er geen 230 V, behalve de leidingen naar de stopcontacten. De enige lampen op 230 V zijn de staande lampen in de slimme Eve-stopcontacten. Lichtkringen terug naar 230 V brengen is dus niet de bedoeling. Wil je later een kamer vereenvoudigen, dan doe je dat op dezelfde laagspanning: gewone schakelaars over OUT en GND van de PowerPixels (zie “Licht zonder domotica”). De controller blijft dan alleen meten en de verwarming vragen.
 
@@ -272,11 +272,9 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 ![De open verdeelkast in de badkamer, 27 december 2026](fotos/album/verdeelkast_badkamer_open.jpg)
 
-*De verdeelkast open (27 december 2026). Links komen 5, 12 en 24 V uit de kelder toe, met meerdere aders samen. In het midden de zekeringen: 5 V bovenaan (op de foto nog paars, 35 A; diezelfde dag vervangen door één blauwe van 15 A, de tweede plaats blijft leeg), dan 12 V (20 A) en 24 V (10 A). Rechts, na de zekeringen, vertrekken de kabels en de rode draden naar de kamers. Onderaan de twee strips van de min.*
+*De verdeelkast open (27 december 2026). Links komen 5, 12 en 24 V uit de kelder toe, met meerdere aders samen. In het midden de zekeringen, met label: 5 V (15 A), een lege plaats, 12 V (20 A) en 24 V (10 A). Rechts, na de zekeringen, vertrekken de kabels en de rode draden naar de kamers. Onderaan de twee strips van de min.*
 
-![Klemmen van de leiding naar de living](fotos/album/verdeelkast_badkamer_klemmen_living.jpg)
-
-*De leiding naar de kast beneden in de living (“boven haard”). Op 5 V is bruin de plus en zwart de min. Op 12 V is **blauw de plus** en zwart de min. De groen-gele draad gaat niet verder. De kabel is 2,5 mm² (nagemeten). Deze witte klemmen maken plaats voor een zekeringblokje.*
+*Vooraan links het zekeringblokje van de zitplaats (ZITPL, de kast beneden in de living): 5 V en 12 V, elk 10 A. De vijfaderige kabel naar beneden is 2,5 mm². Bruin is de plus van 5 V, **blauw de plus van 12 V**, en de twee zwarte draden zijn de min, doorverbonden met een klemmetje. De groen-gele draad is niet gebruikt.*
 
 *Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
@@ -1356,7 +1354,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Keuken, oude eiken klokkast (oostmuur):** de ruimte van de slinger verlichten, en een strip bovenop de kast.
 - [ ] **Keuken, kookeiland:** de strip onder de zitplaatsen aansluiten in de kast, in de plaats van de losse strip met eigen controller en voeding (misschien).
 - [ ] **Keuken, losse klem “12V 4A”:** hier staat altijd spanning op (11,7 V gemeten), ook zonder de zekeringen van de keuken. Waarschijnlijk hangt ze achter het aluminium aan de 6 mm²-kabel. Afdekken, en een zekering voorzien vlak bij die aftakking vóór ze gebruikt wordt.
-- [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De dunne draden vervangen door dikkere, tot aan het nieuwe zekeringblokje. De 5 V en 12 V naar de living krijgen daar hoogstens 10 A.
+- [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De zitplaats heeft nu een eigen zekeringblokje (5 V en 12 V, elk 10 A). Nog te doen: de dunne rode draden vervangen door dikkere, tot aan hun zekeringblokje rechts.
 - [ ] **Kast beneden in de living:** nakijken welke zekeringen er zitten, hoe dik de draden zijn en hoeveel volt er op de controller staat.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
