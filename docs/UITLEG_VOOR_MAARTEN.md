@@ -933,6 +933,8 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 *Het bedradingsschema van de keuken: de controller met zijn PowerPixels en zekeringen op Trespa, de voedingen van 5, 12 en 24 V, en de UTP-kabel die via het raam naar het terras gaat (bewegingsmelders en lampen aan de zuid- en westkant).*
 
+**Zekeringen, afgelezen op 27 december 2026:** 2 × 2 A voor 5 V en 2 × 5 A voor 12 V, telkens één in de plus en één in de min. Op de tekening staat voor 12 V nog 10 A: 5 A is juist.
+
 **Gepland in de keuken** (staat nog niet op de tekening):
 
 - **Oude eiken kast met de penduleklok (oostmuur):** licht in de ruimte van de slinger en een strip bovenop de kast. Dit hangt aan “klok”, kanaal R van PowerPixel 0.
@@ -1333,7 +1335,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **De andere kamers ombouwen** van Photon naar ESP32-C6: Badkamer, Inkom, Keuken, Wasplaats, Zitplaats en Eetplaats.
 - [ ] **Keuken, oude eiken klokkast (oostmuur):** de ruimte van de slinger verlichten, en een strip bovenop de kast.
 - [ ] **Keuken, kookeiland:** de strip onder de zitplaatsen aansluiten in de kast, in de plaats van de losse strip met eigen controller en voeding (misschien).
-- [ ] **Keuken, losse klem “12V 4A”:** uitmeten waar ze vandaan komt, vastzetten en een zekering voorzien vóór ze gebruikt wordt.
+- [ ] **Keuken, losse klem “12V 4A”:** hier staat altijd spanning op (11,7 V gemeten), ook zonder de zekeringen van de keuken. Waarschijnlijk hangt ze achter het aluminium aan de 6 mm²-kabel. Afdekken, en een zekering voorzien vlak bij die aftakking vóór ze gebruikt wordt.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
