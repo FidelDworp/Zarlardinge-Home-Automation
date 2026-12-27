@@ -270,6 +270,14 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 *De verdeelkast in de westwand van de badkamer. Hier komen de dikke leidingen uit de kelder toe, en krijgt elke kring zijn eigen zekering.*
 
+![De open verdeelkast in de badkamer, 27 december 2026](fotos/album/verdeelkast_badkamer_open.jpg)
+
+*De verdeelkast open (27 december 2026). Rechts komen 5, 12 en 24 V uit de kelder toe. In het midden de zekeringen: 5 V bovenaan (twee plaatsen naast elkaar, er is er één uitgetrokken), dan 12 V (20 A) en 24 V (10 A). Links vertrekken de zwarte draden naar de kamers, na de zekering. Onderaan de twee strips van de min. Let op: de rode draden vertrekken rechts, dus vóór de zekeringen. Zij hebben hier geen zekering.*
+
+![Klemmen van de leiding naar de living](fotos/album/verdeelkast_badkamer_klemmen_living.jpg)
+
+*De leiding naar de kast beneden in de living (“boven haard”). Op 5 V is bruin de plus en zwart de min. Op 12 V is **blauw de plus** en zwart de min. De groen-gele draad gaat niet verder.*
+
 *Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
 *De laagspanning van de SCHuur in één tekening. Links de drie voedingen in de kelder (24, 12 en 5 V), in het midden de verdeelkast hierboven (in de westwand van de badkamer, aan de kant van de slaapkamer), rechts twee Power Boxen. Bij de dikke kabels zijn telkens meerdere aders samen op één klem gezet, zoals je op de foto ziet. Rood is plus, zwart is min (GND). De stippellijntjes zijn de zekeringen.*
@@ -1348,6 +1356,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Keuken, oude eiken klokkast (oostmuur):** de ruimte van de slinger verlichten, en een strip bovenop de kast.
 - [ ] **Keuken, kookeiland:** de strip onder de zitplaatsen aansluiten in de kast, in de plaats van de losse strip met eigen controller en voeding (misschien).
 - [ ] **Keuken, losse klem “12V 4A”:** hier staat altijd spanning op (11,7 V gemeten), ook zonder de zekeringen van de keuken. Waarschijnlijk hangt ze achter het aluminium aan de 6 mm²-kabel. Afdekken, en een zekering voorzien vlak bij die aftakking vóór ze gebruikt wordt.
+- [ ] **Verdeelkast badkamer:** elke rode draad op de rechterstrips een eigen zekering geven, volgens de dunste draad erachter. Eerst de 5 V en 12 V naar de living.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
@@ -1359,7 +1368,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **De 12V-voeding nakijken:** 13 A (sticker op de kast) of 16,7 A / 200 W (ZLVS-tekening)?
 - [ ] **Doorsnede van de dikke kabels nakijken:** 5G6 of 12G2,5, en hoeveel aders samen (6 of ongeveer 30 mm²)?
 - [ ] **Zekeringen in ampère:** op de tekening staan draaddiktes (0,5 en 0,75 mm²). Per zekering de waarde in A opzoeken en in het doc zetten.
-- [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %). Gemeten in de keuken op 27 december 2026: lampen uit 4,63 V en 11,36 V, alle keukenlampen aan 4,34 V en 10,63 V. De 5 V is er dus te laag voor een ESP32. Eetplaats 4,57 V en badkamer 4,64 V (Photon, die kan daartegen). Het verlies zit dus waarschijnlijk al vóór de kasten: nog te meten in de kelder en in de verdeelkast.
+- [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %). Gemeten in de keuken op 27 december 2026: lampen uit 4,63 V en 11,36 V, alle keukenlampen aan 4,34 V en 10,63 V. De 5 V is er dus te laag voor een ESP32. Eetplaats 4,57 V en badkamer 4,64 V (Photon, die kan daartegen). Het verlies zit dus waarschijnlijk al vóór de kasten: in de verdeelkast van de badkamer staat 4,79 V, 11,71 V en 23,7 V. Nog te meten in de kelder.
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
 - [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de gastenkamer.
