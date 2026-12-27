@@ -22,7 +22,7 @@ Dit document legt uit hoe het geheel in elkaar zit: welke toestellen er zijn, ho
 | **Gespreid:** elke kamer of installatie regelt zichzelf | Valt één controller, het netwerk of de RPi uit, dan blijven de andere werken |
 | **Faalveilig:** gewone schakelaars blijven werken zonder domotica (bv. die van Maarten in de gastenkamer, parallel over de Powerpixel) | Licht werkt ook als een controller of de wifi uitvalt |
 | **Bediening via Apple Home en Google Home** (Matter-bridge op de RPi), geen eigen app | Vertrouwde apps voor iedereen in huis; niets eigens te onderhouden op de telefoon |
-| **Brandveilige montage:** elektronica op Trespa, stroomverdeling op aluminium, een zekering per kring | Onbrandbare of brandvertragende dragers, beperkte stroom per kring |
+| **Brandveilige montage:** elektronica op Trespa, stroomverdeling op aluminium, zekeringen per kast (in de gastenkamer één per kring) | Onbrandbare of brandvertragende dragers, beperkte stroom per kring |
 | **Alles gedocumenteerd in de repo's** (README, standaarden, overdracht per repo) | Iemand anders, of een AI, kan verder zonder dat alles in één hoofd zit. Zie ook het [plan voor de overnamedocumentatie](OVERNAME_PLAN.md) |
 
 ## 2. De drie lagen
@@ -152,12 +152,15 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 
 - **Kelder:** drie metalen voedingskastjes (5 V, 12 V, 24 V), gevoed via één kring van 230 V met een **automaat C20 ("ZLVS")** in de hoofdkast aan de keldertrap (geen 16 A, zoals hier vroeger stond). **Eerst daar afzetten** vóór je een kastje opent.
 - **Stijgleidingen:** per spanning een dubbele leiding van **6 mm²** (te bevestigen: het kunnen ook bundels van 2,5 mm² zijn) van de kelder naar de **DC-hoofdzekeringkast in de badkamer** erboven.
+- **Verdeelkast badkamer (nagekeken 27/12/2026):** links komen 5, 12 en 24 V uit de kelder toe, in het midden de zekeringen (**15 A** op 5 V, **20 A** op 12 V, **10 A** op 24 V), rechts vertrekken de leidingen naar de kamers. Ernaast twee zekeringblokjes: **zitplaats** (5 V en 12 V, elk 10 A) en **badkamer** (spots 24 V 2 A, terras 24 V 2 A, zolder + bed + audio 12 V 3 A, controller BADK 5 V 3 A).
+- **Gemeten 27/12/2026:** verdeelkast 4,79 / 11,71 / 23,7 V; controllers badkamer 4,64 V, eetplaats 4,57 V, keuken 4,63 V (lampen uit) en 4,34 V (lampen aan).
+- **Beslist 27/12/2026, nog uit te voeren: 5 V splitsen.** De rechterstrip van 5 V (alle controllers en kleine strips) komt op een **omvormer 24→5 V, 5 A, afgeregeld op 5,2 V**, in de verdeelkast. De 5 V uit de kelder dient dan enkel voor de grote pixelstrips (slaapkamer, plafond eetplaats). De twee mogen nooit samen op één strip. Zo blijft er geen 230 V boven en zakken de controllers niet mee met de strips.
 - **Vanuit de badkamer** vertrekken de drie kabeltrossen in twee richtingen:
   1. langs de **zuidmuur naar de westmuur**, tot in de **noordwesthoek van de gastenkamer** (ACCESS2);
   2. **onder de badkamervloer naar de oostmuur**, tot **boven de buitendeur van de gastenkamer** (kast met de gastenkamer-room en ACCESS3).
 - **⚠️ Kleuren:** de 6 mm²-leidingen zijn restkabel van de zonnepaneleninstallatie: **zwart = + (5, 12 of 24 V)** en **groen-geel = − (min, GND)**, **niet de aarding**. Niet conform de AREI (groen-geel is enkel voor de aarding), maar de leidingen zitten vast in het gebouw. **Afspraak:** bij elke kast de zichtbare stukken vervangen door **rood (+) en zwart (−)** via een lusterklem; elk overblijvend groen-geel uiteinde krijgt een label **"DC − (min), GEEN aarding"**. **Nooit** zo'n groen-gele ader losmaken of als aarding gebruiken.
 - **Waar de kasten zitten:** de meeste room-controllers zitten in een kast zoals die van de gastenkamer, op de muur rond de schuur, achter de beplanking. Bereikbaar door enkele planken los te schroeven en de eiken planken weg te nemen. Zolang alles stabiel werkt, is dat zelden nodig: bijna alles gebeurt via het netwerk (OTA, `/settings`, configbestand).
-- **Per kast:** eigen zekeringen per lichtkring en voor de controllers. Details en schema van de gastenkamerkast: [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md). Tekeningen en foto's van de verdeling volgen.
+- **Per kast:** eigen zekeringen. In de gastenkamer één per lichtkring; in de keuken 2 × 2 A (5 V) en 2 × 5 A (12 V), telkens in plus en min. Details en schema van de gastenkamerkast: [BANDB](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/BANDB.md). Tekeningen en foto's van de verdeling volgen.
 
 ## 6. Gemeenschappelijke software
 

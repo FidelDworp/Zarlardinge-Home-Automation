@@ -280,6 +280,26 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 *Het tweede zekeringblokje, rechts van de verdeelkast. Van links naar rechts: de spots van de badkamer (24 V, 2 A), het terras (24 V, 2 A), zolder, bed en audio samen (12 V, 3 A) en de controller van de badkamer, BADK (5 V, 3 A). Het staat op het deksel en op het hout. Elke kring heeft hier haar eigen zekering. Op de draden zelf hangt tape met de naam: “24V SPOTS”, “BADK AUDIO 12V” en “ZOLDERS, 3 m ledstrip, 12 V, 3,4 A max”.*
 
+### Wat ik leerde bij het openen van de kasten
+
+Op 27 december 2026 heb ik vijf plaatsen geopend en gemeten. Dit zijn de lessen:
+
+1. **Meet altijd twee keer:** met alle lampen uit en met alle lampen aan. In de keuken zakte de 5 V van 4,63 naar 4,34 V. Voor een ESP32 moet er minstens 4,7 V staan.
+2. **Lampen uit is niet hetzelfde als geen spanning.** In de keuken blijft een klem van 12 V onder spanning, ook zonder de zekeringen van die kast.
+3. **De dunste draad na de zekering bepaalt de zekering**, niet de lamp. Is de draad te dun, neem dan een kleinere zekering of een dikkere draad.
+4. **Lees het getal op de zekering zelf**, niet enkel de kleur of het label.
+5. **Zet op elk deksel** waar de kring naartoe gaat, de spanning en de ampère. Zet ook “LEEG” bij een lege plaats.
+6. **Plus en min moeten even dik zijn.** Er loopt dezelfde stroom door.
+
+| Soepele draad, blank koper | Doorsnede | Zekering, hoogstens |
+| --- | --- | --- |
+| ongeveer 1,1 mm | 0,75 mm² | 5 A |
+| ongeveer 1,3 mm | 1 mm² | 7,5 A |
+| ongeveer 1,6 mm | 1,5 mm² | 10 A |
+| ongeveer 2,1 mm | 2,5 mm² | 15 A |
+
+**Een draad op een zekeringblok zetten:** automaat “ZLVS” af, 7 mm strippen, een blauwe vrouwelijke vlakstekker krimpen met de krimptang, er stevig aan trekken, een hoesje erover. Eerst de spanning meten, dan pas de zekering insteken. In een schroefklem komt een adereindhuls. Aftakklemmen die door de mantel snijden, zijn enkel goed voor één klein lampje.
+
 *Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
 *De laagspanning van de SCHuur in één tekening. Links de drie voedingen in de kelder (24, 12 en 5 V), in het midden de verdeelkast hierboven (in de westwand van de badkamer, aan de kant van de slaapkamer), rechts twee Power Boxen. Bij de dikke kabels zijn telkens meerdere aders samen op één klem gezet, zoals je op de foto ziet. Rood is plus, zwart is min (GND). De stippellijntjes zijn de zekeringen.*
@@ -872,6 +892,14 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 *Image: Addresseerbare strips voor op muur voorbereid*
 
 *Adresseerbare strips, klaar om op de muur te hangen.*
+
+![Een lat met adresseerbare leds, van dichtbij](fotos/album/pixelstrip_lat_detail.jpg)
+
+*Eén van de 16 latten, met elk 29 leds die apart van kleur kunnen veranderen. Elke led geeft het signaal door aan de volgende, dus de richting telt: de rode pijl op het deksel wijst van ingang naar uitgang. Aan de ingang is geel de data, aan de uitgang wit. Rood is +5 V, zwart is de min.*
+
+![Een lat op haar plaats, boven de bruine betonplank](fotos/album/pixelstrip_lat_boven_betonplex.jpg)
+
+*Hier komen ze, op de muur bij de bruine betonplank, in de slaapkamer en de eetplaats. Samen trekken ze op vol wit 28 A, te veel voor de voeding. Daarom begrenst de controller hen op 6 A per kamer, komt hun 5 V rechtstreeks uit de kelder, en sluit ik die om de twee latten opnieuw aan op rood en zwart.*
 
 ##### Badkamer en slaapkamer (R2-BADK)
 
