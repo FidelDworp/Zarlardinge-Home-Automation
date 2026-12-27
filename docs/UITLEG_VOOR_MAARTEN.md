@@ -248,6 +248,26 @@ Onthoud daarom:
 
 Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de plus te beveiligen. Dat leggen we eerst voor aan de keurder.
 
+### Wat ik leerde bij het openen van de kasten
+
+Op 27 december 2026 heb ik vier kasten geopend en gemeten. Dit zijn de lessen:
+
+1. **Meet altijd twee keer:** met alle lampen uit en met alle lampen aan. In de keuken zakte de 5 V van 4,63 naar 4,34 V. Voor een ESP32 moet er minstens 4,7 V staan.
+2. **Lampen uit is niet hetzelfde als geen spanning.** In de keuken blijft een klem van 12 V onder spanning, ook zonder de zekeringen van die kast.
+3. **De dunste draad na de zekering bepaalt de zekering**, niet de lamp. Is de draad te dun, neem dan een kleinere zekering of een dikkere draad.
+4. **Lees het getal op de zekering zelf**, niet enkel de kleur of het label.
+5. **Zet op elk deksel** waar de kring naartoe gaat, de spanning en de ampère. Zet ook “LEEG” bij een lege plaats.
+6. **Plus en min moeten even dik zijn.** Er loopt dezelfde stroom door.
+
+| Soepele draad, blank koper | Doorsnede | Zekering, hoogstens |
+| --- | --- | --- |
+| ongeveer 1,1 mm | 0,75 mm² | 5 A |
+| ongeveer 1,3 mm | 1 mm² | 7,5 A |
+| ongeveer 1,6 mm | 1,5 mm² | 10 A |
+| ongeveer 2,1 mm | 2,5 mm² | 15 A |
+
+**Een draad op een zekeringblok zetten:** automaat “ZLVS” af, 7 mm strippen, een blauwe vrouwelijke vlakstekker krimpen met de krimptang, er stevig aan trekken, een hoesje erover. Eerst de spanning meten, dan pas de zekering insteken. In een schroefklem komt een adereindhuls. Aftakklemmen die door de mantel snijden, zijn enkel goed voor één klein lampje.
+
 **Zo ziet dat eruit in de praktijk.** Hieronder de montageplaat van de gastenkamerkast, voor ze in haar aluminium kast ging. Meer foto’s van de kasten, open en op hun plaats, staan bij elk systeem verderop: de gastenkamerkast op tafel met haar geplooide aluminium plaat (bij de gastenkamer), en de kast van de Wasplaats en ACCESS in de houten wand.
 
 *Image: Trespa-montageplaat van de gastenkamer-kast*
@@ -279,26 +299,6 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 ![Het tweede zekeringblokje, rechts van de verdeelkast](fotos/album/verdeelkast_badkamer_blokje_rechts.jpg)
 
 *Het tweede zekeringblokje, rechts van de verdeelkast. Van links naar rechts: de spots van de badkamer (24 V, 2 A), het terras (24 V, 2 A), zolder, bed en audio samen (12 V, 3 A) en de controller van de badkamer, BADK (5 V, 3 A). Het staat op het deksel en op het hout. Elke kring heeft hier haar eigen zekering. Op de draden zelf hangt tape met de naam: “24V SPOTS”, “BADK AUDIO 12V” en “ZOLDERS, 3 m ledstrip, 12 V, 3,4 A max”.*
-
-### Wat ik leerde bij het openen van de kasten
-
-Op 27 december 2026 heb ik vijf plaatsen geopend en gemeten. Dit zijn de lessen:
-
-1. **Meet altijd twee keer:** met alle lampen uit en met alle lampen aan. In de keuken zakte de 5 V van 4,63 naar 4,34 V. Voor een ESP32 moet er minstens 4,7 V staan.
-2. **Lampen uit is niet hetzelfde als geen spanning.** In de keuken blijft een klem van 12 V onder spanning, ook zonder de zekeringen van die kast.
-3. **De dunste draad na de zekering bepaalt de zekering**, niet de lamp. Is de draad te dun, neem dan een kleinere zekering of een dikkere draad.
-4. **Lees het getal op de zekering zelf**, niet enkel de kleur of het label.
-5. **Zet op elk deksel** waar de kring naartoe gaat, de spanning en de ampère. Zet ook “LEEG” bij een lege plaats.
-6. **Plus en min moeten even dik zijn.** Er loopt dezelfde stroom door.
-
-| Soepele draad, blank koper | Doorsnede | Zekering, hoogstens |
-| --- | --- | --- |
-| ongeveer 1,1 mm | 0,75 mm² | 5 A |
-| ongeveer 1,3 mm | 1 mm² | 7,5 A |
-| ongeveer 1,6 mm | 1,5 mm² | 10 A |
-| ongeveer 2,1 mm | 2,5 mm² | 15 A |
-
-**Een draad op een zekeringblok zetten:** automaat “ZLVS” af, 7 mm strippen, een blauwe vrouwelijke vlakstekker krimpen met de krimptang, er stevig aan trekken, een hoesje erover. Eerst de spanning meten, dan pas de zekering insteken. In een schroefklem komt een adereindhuls. Aftakklemmen die door de mantel snijden, zijn enkel goed voor één klein lampje.
 
 *Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
