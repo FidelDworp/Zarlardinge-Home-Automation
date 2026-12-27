@@ -278,7 +278,7 @@ Mogelijk is het beter om in de min een vaste verbinding te zetten en enkel de pl
 
 ![Het tweede zekeringblokje, rechts van de verdeelkast](fotos/album/verdeelkast_badkamer_blokje_rechts.jpg)
 
-*Het tweede zekeringblokje, rechts van de verdeelkast. Van links naar rechts: de spots van de badkamer (24 V, 2 A), het terras (24 V, 2 A), zolder, bed en audio samen (12 V, 3 A) en de controller van de badkamer, BADK (5 V, 3 A). Het staat op het deksel en op het hout. Elke kring heeft hier haar eigen zekering.*
+*Het tweede zekeringblokje, rechts van de verdeelkast. Van links naar rechts: de spots van de badkamer (24 V, 2 A), het terras (24 V, 2 A), zolder, bed en audio samen (12 V, 3 A) en de controller van de badkamer, BADK (5 V, 3 A). Het staat op het deksel en op het hout. Elke kring heeft hier haar eigen zekering. Op de draden zelf hangt tape met de naam: “24V SPOTS”, “BADK AUDIO 12V” en “ZOLDERS, 3 m ledstrip, 12 V, 3,4 A max”.*
 
 *Image: Voeding en verdeling van de laagspanning (ZLVS)*
 
