@@ -1,7 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Zarlar Dashboard Server v2.16 — Raspberry Pi
+// Zarlar Dashboard Server v2.17 — Raspberry Pi
 // Node.js + Express — draait op poort 3000
 //
+// v2.17 (28 dec 2026): THERMOSTAATBERICHTEN voor de Photon S-HVAC (FiDel 28/12). Kamers op ESP32 hebben geen
+//   Particle-verbinding meer; de RPi leest elke minuut hun /json en stuurt dezelfde events als de oude Photon:
+//   "Status-HEAT:<Photon-naam>" met "(No )Tstat heat demand" (/json b) en "(No )Tout heat demand (Humidity)"
+//   (kamer kouder dan dauwpunt + 2 °C, zoals de Photon). Per kamer aan/uit op /hvac.html, bewaard in tstat-brug.json; standaard enkel R1-BandB aan.
+//   GET /api/tstat-brug · POST /api/tstat-brug/:photon {aan: true|false}. Weg zodra de ESP32-HVAC overneemt.
 // v2.16 (16 dec 2026): ACCESS ≥ v0.3.10: {auto:1} → /set_zone?auto=1 (v=0 zet de controller niet meer
 //   op AUTO maar houdt de zone uit tot de override-tijd; FiDel 16/12, keuze b).
 // v2.15 (9 dec 2026): B&B (room75) in Apple Home met APARTE toestellen (plugin matterbridge-zarlar ≥ v0.10)
@@ -583,6 +588,111 @@ app.post('/api/photon/:knop', async (req, res) => {
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// THERMOSTAATBERICHTEN (v2.17)  →  GET /api/tstat-brug, POST /api/tstat-brug/:photon
+// ESP32-kamer (/json) → hier → Particle Cloud → Photon S-HVAC (eventDecoder)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const BRUG_FILE    = path.join(__dirname, 'tstat-brug.json');   // { "R1-BandB": true, ... }
+const BRUG_KAMERS  = [                                          // photon = exacte naam in de S-HVAC-sketch
+  { photon: 'R1-BandB', naam: 'Gastenkamer', room: 'room75', standaard: true },
+  { photon: 'R2-BADK',  naam: 'Badkamer',    room: 'room76', standaard: false },
+  { photon: 'R3-INKOM', naam: 'Inkom',       room: 'room77', standaard: false },
+  { photon: 'R5-WASPL', naam: 'Wasplaats',   room: 'room79', standaard: false },
+];
+const BRUG_INTERVAL_MS = 60 * 1000;       // Photon: 63 s
+const BRUG_STIL_MS     = 5 * 60 * 1000;   // zo lang geen antwoord van de kamer → "geen vraag" sturen
+const brugStand = {};                     // per photon: { gezien, tekst, tekst2, ts, fout }
+let   brugBezig = false;
+
+function brugAan(k) {
+  const v = (readJSON(BRUG_FILE) || {})[k.photon];
+  return typeof v === 'boolean' ? v : k.standaard;
+}
+
+// Condensgevaar zoals de Photon: kamertemperatuur < dauwpunt + 2 °C (uit pas boven + 2,5 °C, tegen pendelen)
+function brugCondens(j, was) {
+  const t = [j.f, j.e, j.al || null].find(x => typeof x === 'number');
+  if (t === undefined || typeof j.i !== 'number' || !(j.h > 0)) return false;   // geen temperatuur of vocht
+  return t < j.i + (was ? 2.5 : 2.0);
+}
+
+async function brugStuur(k, vraag, condens) {
+  const token = (readJSON(PARTICLE_FILE) || {}).token;
+  if (!token) throw new Error('Particle-token ontbreekt (particle.json)');
+  const teksten = [
+    vraag   ? 'Tstat heat demand'           : 'No Tstat heat demand',
+    condens ? 'Tout heat demand (Humidity)' : 'No Tout heat demand (Humidity)',
+  ];
+  for (const data of teksten) {
+    const r = await fetch('https://api.particle.io/v1/devices/events', {
+      method:  'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body:    new URLSearchParams({ name: 'Status-HEAT:' + k.photon, data, private: 'true', ttl: '60' }).toString(),
+      timeout: 8000,
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.ok === false) throw new Error('Particle: ' + (d.error_description || d.error || `HTTP ${r.status}`));
+  }
+  const st = brugStand[k.photon];
+  if (st.tekst !== teksten[0] || st.tekst2 !== teksten[1])
+    console.log(`[TSTAT] ${k.photon}: ${teksten[0]} · ${teksten[1]}`);
+  st.tekst = teksten[0]; st.tekst2 = teksten[1]; st.ts = Date.now();
+}
+
+async function brugKamer(k) {
+  const st = brugStand[k.photon] = brugStand[k.photon] || { gezien: Date.now() };
+  let j = null, fout = null;
+  try {
+    j = await (await fetch(CONTROLLERS[k.room] + '/json', { timeout: 4000 })).json();
+    if (![0, 1].includes(j.b)) throw new Error('geen verwarmingsvraag in /json');
+    st.gezien = Date.now();
+  } catch(e) { j = null; fout = 'Kamer antwoordt niet: ' + e.message; }
+  if (!brugAan(k)) return;                // intussen uitgezet
+  try {
+    if (j) { st.condens = brugCondens(j, st.condens); await brugStuur(k, j.b === 1, st.condens); }
+    else if (Date.now() - st.gezien >= BRUG_STIL_MS) await brugStuur(k, false, false);
+  } catch(e) { fout = e.message; }
+  if (fout && fout !== st.fout) console.log(`[TSTAT] ${k.photon}: ${fout}`);
+  st.fout = fout;
+}
+
+async function brugRonde() {
+  if (brugBezig) return;
+  brugBezig = true;
+  try { for (const k of BRUG_KAMERS) if (brugAan(k)) await brugKamer(k); }
+  catch(e) { console.log('[TSTAT] fout: ' + e.message); }
+  finally { brugBezig = false; }
+}
+setInterval(brugRonde, BRUG_INTERVAL_MS);
+setTimeout(brugRonde, 5000);
+
+function brugToestand(k) {
+  const st = brugStand[k.photon] || {};
+  return { photon: k.photon, naam: k.naam, room: k.room, aan: brugAan(k),
+           tekst: st.tekst || null, tekst2: st.tekst2 || null, ts: st.ts || null, fout: st.fout || null };
+}
+
+app.get('/api/tstat-brug', (req, res) => res.json(BRUG_KAMERS.map(brugToestand)));
+
+app.post('/api/tstat-brug/:photon', async (req, res) => {
+  const k = BRUG_KAMERS.find(x => x.photon === req.params.photon);
+  if (!k) return res.status(404).json({ error: 'Onbekende kamer', beschikbaar: BRUG_KAMERS.map(x => x.photon) });
+  if (typeof req.body.aan !== 'boolean') return res.status(400).json({ error: 'aan: true of false verplicht' });
+  const was = brugAan(k);
+  try { writeJSON(BRUG_FILE, { ...(readJSON(BRUG_FILE) || {}), [k.photon]: req.body.aan }); }
+  catch(e) { return res.status(500).json({ error: 'Bewaren mislukt', detail: e.message }); }
+  console.log(`[TSTAT] ${k.photon} ${req.body.aan ? 'AAN' : 'UIT'}`);
+  const st = brugStand[k.photon] = brugStand[k.photon] || { gezien: Date.now() };
+  if (req.body.aan) {
+    if (!was) st.gezien = Date.now();
+    await brugKamer(k);
+  } else if (was) {                       // S-HVAC onthoudt het laatste bericht: kring niet aan laten staan
+    try { await brugStuur(k, false, false); st.fout = null; } catch(e) { st.fout = e.message; }
+  }
+  res.json(brugToestand(k));
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // MATRIX DATA  →  /api/matrix
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -1103,7 +1213,7 @@ app.get('/api/controllers', (req, res) => {
 
 const PORT = 3000;
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`✓ Zarlar Portal v2.9 draait op http://192.168.0.50:${PORT}`);
+  console.log(`✓ Zarlar Portal v2.17 draait op http://192.168.0.50:${PORT}`);
   console.log(`  Knoppen:     ${KNOPPEN.length} op ${Object.keys(PHOTON_STUUR).length} Photons — token ${fs.existsSync(PARTICLE_FILE) ? 'aanwezig' : 'ONTBREEKT (particle.json)'}`);
   console.log(`  Controllers: ${Object.keys(CONTROLLERS).filter(k=>k!=='room1').join(', ')}`);
   console.log(`  Settings:    ${SETTINGS_FILE}`);

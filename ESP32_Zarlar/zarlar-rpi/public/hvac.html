@@ -124,6 +124,22 @@ html,body { background:var(--bg); color:var(--text); font-family:var(--font); -w
 .laag-bar-wrap { width:50px; height:4px; background:var(--dim); border-radius:2px; overflow:hidden; }
 .laag-bar-fill { height:100%; border-radius:2px; transition:width .5s; }
 
+/* THERMOSTAATBERICHTEN (v2.17) */
+.brug-card { background:var(--card); border:1px solid var(--bdr); border-radius:14px; overflow:hidden; margin-top:14px; }
+.brug-uitleg { padding:10px 14px; font-size:12px; line-height:1.45; color:var(--muted); border-bottom:1px solid var(--bdr); }
+.brug-row { display:flex; align-items:center; gap:12px; padding:11px 14px; border-bottom:1px solid var(--bdr); }
+.brug-row:last-child { border-bottom:none; }
+.brug-info { flex:1; min-width:0; }
+.brug-naam { font-size:14px; font-weight:500; }
+.brug-tekst { font-size:12px; color:var(--muted); font-family:var(--mono); margin-top:3px; overflow-wrap:anywhere; }
+.brug-fout { font-size:12px; color:var(--red); margin-top:3px; overflow-wrap:anywhere; }
+.brug-sw { flex-shrink:0; width:50px; height:30px; border-radius:15px; border:1px solid var(--bdr); background:var(--dim);
+  position:relative; cursor:pointer; transition:background .2s; }
+.brug-sw::after { content:''; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:left .2s; }
+.brug-sw[aria-checked="true"] { background:var(--green); }
+.brug-sw[aria-checked="true"]::after { left:23px; }
+.brug-sw:disabled { opacity:.5; }
+
 /* PORTAL SECTIE */
 .portal-section {
   background:var(--card);
@@ -250,6 +266,13 @@ html,body { background:var(--bg); color:var(--text); font-family:var(--font); -w
   </div>
 
   <div class="refresh" id="refresh-txt">Vernieuwen elke 5s</div>
+
+  <!-- THERMOSTAATBERICHTEN (server.js v2.17) -->
+  <div class="brug-card">
+    <div class="circuits-header">Thermostaatberichten naar S-HVAC (Photon)</div>
+    <div class="brug-uitleg">Voor kamers die al op ESP32 draaien: de Raspberry Pi stuurt elke minuut hun warmtevraag naar S-HVAC. Zet een kamer pas aan als haar Photon weg is.</div>
+    <div id="brug-body"></div>
+  </div>
 
   <!-- PORTAL SECTIE -->
   <div class="portal-section">
@@ -469,6 +492,62 @@ async function pollData() {
     txt.textContent = 'offline';
   }
 }
+
+// ─── THERMOSTAATBERICHTEN (server.js v2.17) ─────────────────────────────────
+const brugBody = document.getElementById('brug-body');
+let brugWacht = false;
+
+function brugToon(lijst) {
+  brugBody.textContent = '';
+  lijst.forEach(k => {
+    const row = document.createElement('div'); row.className = 'brug-row';
+    const info = document.createElement('div'); info.className = 'brug-info';
+    const regel = (cls, tekst) => { const d = document.createElement('div'); d.className = cls; d.textContent = tekst; info.appendChild(d); };
+    regel('brug-naam', `${k.naam} (${k.photon})`);
+    if (k.ts) {
+      const tijd = new Date(k.ts).toLocaleTimeString('nl-BE', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+      regel('brug-tekst', `${tijd} · ${k.tekst}`);
+      if (k.tekst2 && !k.tekst2.startsWith('No ')) regel('brug-tekst', k.tekst2);
+    } else regel('brug-tekst', k.aan ? 'nog niets verstuurd' : 'uit');
+    if (k.aan && k.fout) regel('brug-fout', k.fout);
+    const sw = document.createElement('button');
+    sw.className = 'brug-sw'; sw.type = 'button';
+    sw.setAttribute('role', 'switch');
+    sw.setAttribute('aria-checked', k.aan ? 'true' : 'false');
+    sw.setAttribute('aria-label', `Berichten voor ${k.naam}`);
+    sw.disabled = brugWacht;
+    sw.onclick = () => brugZet(k);
+    row.append(info, sw); brugBody.appendChild(row);
+  });
+}
+
+async function brugLaad() {
+  if (brugWacht) return;
+  try {
+    const r = await fetch('/api/tstat-brug', { cache:'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const lijst = await r.json();
+    if (!brugWacht) brugToon(lijst);
+  } catch(e) { brugBody.textContent = ''; const d = document.createElement('div'); d.className = 'brug-uitleg'; d.textContent = 'Niet beschikbaar (server.js v2.17 nodig)'; brugBody.appendChild(d); }
+}
+
+async function brugZet(k) {
+  const vraag = k.aan
+    ? `${k.naam} uitzetten? S-HVAC krijgt nog één keer "geen vraag" en daarna niets meer.`
+    : `${k.naam} aanzetten? Is de Photon ${k.photon} weg?`;
+  if (!confirm(vraag)) return;
+  brugWacht = true;
+  brugBody.querySelectorAll('.brug-sw').forEach(b => b.disabled = true);
+  try {
+    const r = await fetch('/api/tstat-brug/' + encodeURIComponent(k.photon), {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ aan: !k.aan }) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+  } catch(e) { alert('Niet gelukt: ' + e.message); }
+  brugWacht = false;
+  brugLaad();
+}
+brugLaad();
+setInterval(brugLaad, 5000);
 
 // ─── INIT ────────────────────────────────────────────────────────────────────
 pollData();

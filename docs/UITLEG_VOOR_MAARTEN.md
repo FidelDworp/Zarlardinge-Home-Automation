@@ -886,7 +886,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 - **Temperatuur en vocht:** een DS18B20 en een DHT22 in de RoomSenseboX.
 - **CO2:** de nieuwe SCD41 op de I2C-bus. Hij komt in drie kamers.
-- **Thermostaat “via HVAC”:** in de keuken, de eetplaats en de zitplaats is de thermostaat rechtstreeks met de HVAC bedraad. In de andere kamers leest de controller het contact en stuurt hij een bericht naar de HVAC.
+- **Thermostaat “via HVAC”:** in de keuken, de eetplaats en de zitplaats is de thermostaat rechtstreeks met de HVAC bedraad. In de andere kamers leest de controller het contact en stuurt hij een bericht naar de HVAC. Draait zo’n kamer al op ESP32, dan stuurt de Raspberry Pi dat bericht. Aan- en uitzetten doe je per kamer op de HVAC-pagina van de portal.
 
 **Wat verandert bij de overstap.** Een ESP32-pin mag nooit meer dan 3,3 V zien (een Photon verdroeg 5 V). Daarom vervang ik de oude bewegingsmelders in de kamers door een AM312, die op 3,3 V werkt. De oude CO2-meter (via PWM), de stofsensor en de alarm-LDR in de kast verdwijnen. De volledige tabel, pin per pin, staat in [aansluitingen](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/aansluitingen.md) en in de Excel [Zarlar\_Photon\_inventaris\_v3](https://github.com/FidelDworp/ESP32C6_ROOMS/blob/main/docs/Zarlar_Photon_inventaris_v3.xlsx).
 
