@@ -142,7 +142,7 @@ Op deze print zie je nog meer. De grote blauwe vlakte is een **massavlak**: kope
 
 **Gelijk op beide:** de pinnen van de ESP32 (dus dezelfde sketch), RoomSense 8 op 3,3 V, de pull-ups van 4,7 kΩ op T-Bus en I2C, twee zelfherstellende zekeringen van 500 mA (één in de 5 V, één in de 3,3 V naar de stekkers) en de lege plaats voor een omvormer met het baantje "CUT if regulator".
 
-**TVS-diode (P6KE6.8CA):** op beide versies in de twee **rechtse** gaatjes van de lege omvormerplaats, GND (boven) en 5V (onder). Dat is vóór de zelfherstellende zekering. Niet in de twee onderste gaatjes: die zijn met elkaar verbonden.
+**TVS-diode (P6KE6.8CA):** op beide versies in de lege omvormerplaats, tussen min en plus: de twee gaatjes aan de kant van de schroefklem (IN − en +) of de twee rechtse (GND en 5V). Dat is hetzelfde zolang "CUT if regulator" niet doorgesneden is, en telkens vóór de zelfherstellende zekering. Niet tussen de twee plus-gaatjes: die zijn met elkaar verbonden.
 
 **C7 (0,1 µF)** filtert Option 3 (LDR2, IO2) naar GND. Ontbreekt hij, dan werkt het shield gewoon; het signaal op Option 3 kan wat meer ruis hebben. C6 doet hetzelfde voor RoomSense 5 (IO7), C1 voor RoomSense 6 (IO1).
 
