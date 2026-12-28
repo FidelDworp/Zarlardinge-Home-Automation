@@ -1067,7 +1067,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 
 ![De lintkabel voor deuren en poort](fotos/album/kast_access_lintkabel_deuren.jpg)
 
-*De lintkabel van de geplande bediening van deuren en poort, met de betekenis van elke draad: Sense is een deurcontact, Lock een slot, Gate de poort. Die bediening is nooit in gebruik genomen: de sloten hangen nu aan de modules van Athom. De lintkabel en het bordje erachter (de I2C-expander) worden weggenomen.*
+*De lintkabel van de geplande bediening van deuren en poort, met de betekenis van elke draad: Sense is een deurcontact, Lock een slot, Gate de poort. Die bediening is nooit in gebruik genomen: de sloten hangen nu aan de modules van Athom. De lintkabel en het bordje erachter (de I2C-expander) zijn weggenomen op 28 december 2026.*
 
 ![De klemmenbordjes van de wasplaats](fotos/album/kast_waspl_klemmen.jpg)
 
@@ -1082,7 +1082,7 @@ Elke kamer krijgt dezelfde basis. Wat verschilt, zet je aan in `/settings`.
 - De zekeringen zitten omgekeerd: in de kast staat 24 V bovenaan en 5 V onderaan.
 - De drivers voor N1 en W1 staan op de tekening, maar zijn in de kast niet te zien.
 - Van de bewegingsmelders zit W3 aangesloten. De stekker van W1 heeft een los uiteinde en de plaats van DN is leeg.
-- De dikke ACCESS-kabel (deuren en poort) en de gekleurde lintkabel zijn niet verbonden, want de sloten hangen nu aan de Athom-modules. De lintkabel wordt weggenomen, de ACCESS-kabel blijft liggen als reserve voor deurcontacten. De blote uiteinden moeten nog geïsoleerd worden.
+- De dikke ACCESS-kabel (deuren en poort) en de gekleurde lintkabel zijn niet verbonden, want de sloten hangen nu aan de Athom-modules. De lintkabel is weggenomen, de ACCESS-kabel blijft liggen als reserve voor deurcontacten. De blote uiteinden moeten nog geïsoleerd worden.
 - De kabel “16-TOUCH TRAP” staat niet op de tekening.
 - Op het plannetje van het huis staat 350 mA bij het buitenlicht. De drivers zijn 300 mA.
 
@@ -1449,7 +1449,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De zitplaats heeft nu een eigen zekeringblokje (5 V en 12 V, elk 10 A). Nog te doen: de drie dunne rode draden (5, 12 en 24 V) en hun min vervangen door dikkere, enkel van de strip tot aan het zekeringblokje rechts. De 12 V eerst. Daarna de zekering van zolder, bed en audio nakijken: de ledstrip op de zolders (3 m) trekt op vol vermogen 3,4 A, en er zit 3 A in.
 - [ ] **5 V splitsen in de verdeelkast badkamer:** de controllers en kleine strips krijgen een eigen omvormer van 24 V naar 5 V (5 A). De 5 V uit de kelder dient dan enkel nog voor de grote pixelstrips in de slaapkamer en op het plafond van de eetplaats (16 latten van 29 pixels). Zo zakken de controllers niet mee als de strips branden.
 - [ ] **Kast beneden in de living:** nakijken welke zekeringen er zitten, hoe dik de draden zijn en hoeveel volt er op de controller staat.
-- [ ] **Kast wasplaats en ACCESS:** de I2C-expander met zijn lintkabels wegnemen, de 16 draden van de ACCESS-kabel elk in een eigen klem zetten en nummeren (niet afknippen), en de stekker W1 isoleren.
+- [ ] **Kast wasplaats en ACCESS:** de 16 draden van de ACCESS-kabel elk in een eigen klem zetten en nummeren (niet afknippen), en de stekker W1 isoleren.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
 - [ ] **HVAC in gebruik nemen**, zodat de Photon S-HVAC kan verdwijnen.
 - [ ] **Smart Energy op echte metingen** zetten zodra de digitale meter er is.
