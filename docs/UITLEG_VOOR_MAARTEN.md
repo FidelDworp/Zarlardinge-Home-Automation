@@ -603,6 +603,31 @@ De HVAC-controller is de **uitvoerder** van de verwarming. Hij vraagt elke 10 se
 
 *Van dichtbij: de relaiskast van S-HVAC in de kelder van de SCHuur.*
 
+![De relaiskast van S-HVAC, open](fotos/album/s_hvac_relaiskast_open.jpg)
+
+*De relaiskast van S-HVAC, open (28 december 2026). De ledjes van de pomp, de badkamer, de eetplaats en de gastenkamer branden: die drie kamers vragen warmte.*
+
+| Relais | Etiket | Bedient |
+| --- | --- | --- |
+| IN1 | PUMP | pomp van de vloerverwarming |
+| IN2 | BK | badkamer |
+| IN3 | ZP | zitplaats |
+| IN4 | EP | eetplaats |
+| IN5 | KK | keuken |
+| IN6 | IK | inkom |
+| IN7 | WP | wasplaats |
+| IN8 | BB | gastenkamer |
+| Klein printje | ECO-WON, ECO-SCH | pompen die de warmte van de ECO-boiler naar de WONing of de SCHuur sturen |
+
+**De pomp volgt vanzelf.** Elk van de zeven kringen stuurt via een diode ook het relais van de pomp. Staat er één kring aan, dan draait de pomp mee.
+
+**Blijft een kamer koud?** Kijk naar haar ledje:
+
+- **Ledje uit:** de vraag om warmte komt niet aan. Kijk naar de thermostaat, de controller van die kamer of de berichten op de HVAC-pagina van de portal.
+- **Ledje aan:** de vraag komt aan. Zoek het dan bij de kring, de pomp of de boiler.
+
+**Let op:** in deze kast staat **230 V**. Kijk enkel naar de ledjes en raak niets aan zolang de stroom op staat.
+
 *Image: S-HVAC Photon controller kastje in de kelder*
 
 *Het kastje met de Photon van S-HVAC, ook in de kelder.*
