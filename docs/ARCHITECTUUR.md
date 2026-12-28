@@ -151,6 +151,13 @@ Afgelezen op foto's en bevestigd door Filip, behalve waar "te bevestigen" staat.
 ### DC-verdeling in de schuur (5 V, 12 V, 24 V)
 
 - **Kelder:** drie metalen voedingskastjes (5 V, 12 V, 24 V), gevoed via één kring van 230 V met een **automaat C20 ("ZLVS")** in de hoofdkast aan de keldertrap (geen 16 A, zoals hier vroeger stond). **Eerst daar afzetten** vóór je een kastje opent.
+- **Voedingen op voorraad (typeplaatjes gelezen 28/12/2026, nog niet getest):**
+  - 2× **TDK-Lambda LS100-24** (24 V, 4,5 A): merk met datasheet en veiligheidsnormen (EN 60950-1 / 62368-1), klasse I (aarding verplicht). Eerste keuze voor 24 V. Niet parallel zetten: kringen verdelen.
+  - **Häfele Loox 833.74.913** (12 V, 5 A, SELV, klasse II, GS-keurmerk): enkel voor een kleine, aparte ledkring.
+  - **SMPS-240-A020** (12 V, 20 A) en **JC-100-5** (5 V, 20 A): merkloos, CE-teken zonder vermelde norm. Enkel als tijdelijke noodreserve.
+  - **S-120-24** (24 V, 5 A): idem, en overbodig naast de Lambda's.
+  - **S-300-5** (5 V, 60 A): niet gebruiken in huis; veel te sterk voor kabels zonder eigen zekering.
+  - Spanningskeuze 110/220 V aan de zijkant nakijken vóór gebruik (niet nodig bij Lambda en Loox).
 - **Stijgleidingen:** per spanning een dubbele leiding van **6 mm²** (te bevestigen: het kunnen ook bundels van 2,5 mm² zijn) van de kelder naar de **DC-hoofdzekeringkast in de badkamer** erboven.
 - **Verdeelkast badkamer (nagekeken 27/12/2026):** links komen 5, 12 en 24 V uit de kelder toe, in het midden de zekeringen (**15 A** op 5 V, **20 A** op 12 V, **10 A** op 24 V), rechts vertrekken de leidingen naar de kamers. Ernaast twee zekeringblokjes: **zitplaats** (5 V en 12 V, elk 10 A) en **badkamer** (spots 24 V, 3 drivers van 700 mA, ±1,8 A: zekering 3 A, geplaatst 27/12; terras 24 V 2 A, drivers van 300 mA; zolder + bed + audio 12 V 3 A, controller BADK 5 V 3 A).
 - **Gemeten 27/12/2026:** verdeelkast 4,79 / 11,71 / 23,7 V; controllers badkamer 4,64 V, eetplaats 4,57 V, keuken 4,63 V (lampen uit) en 4,34 V (lampen aan).
