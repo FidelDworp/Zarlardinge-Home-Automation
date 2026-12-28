@@ -1489,6 +1489,7 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Spanningsval op de 5V-tak meten:** hoeveel stroom trekt die echt? Bij 20 A en 19 m zakt de spanning al ongeveer 0,45 V (9 %). Gemeten in de keuken op 27 december 2026: lampen uit 4,63 V en 11,36 V, alle keukenlampen aan 4,34 V en 10,63 V. De 5 V is er dus te laag voor een ESP32. Eetplaats 4,57 V en badkamer 4,64 V (Photon, die kan daartegen). Het verlies zit dus waarschijnlijk al vóór de kasten: in de verdeelkast van de badkamer staat 4,79 V, 11,71 V en 23,7 V. Nog te meten in de kelder.
 - [ ] **Zijn de metalen kasten van de voedingen in de kelder geaard?**
 - [ ] **Type en merk van de drie voedingen noteren**, en nakijken of ze een veilige scheiding hebben (SELV).
+- [ ] **Voedingen van 12 V en 5 V vervangen voor de keuring**, als er in de kelder merkloze hangen en na het meten van de stromen. Goede keuze: Mean Well HRP-200-12 (12 V, 16,7 A) en HRP-150-5 (5 V, 26 A), samen ongeveer €110 à €150 zonder btw, bij een erkende verdeler (RS, Farnell, TME). Voor 24 V liggen er twee TDK-Lambda LS100-24 klaar (elk 4,5 A).
 - [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de gastenkamer.
 - [ ] **Stroombegrenzing van de voedingen nakijken** (vooral de 5 V): blijft die onder wat de samengevoegde aders van 6 mm² aankunnen? Op de dikke kabels zit geen aparte zekering.
 
