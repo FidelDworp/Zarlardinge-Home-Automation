@@ -146,6 +146,10 @@ Op deze print zie je nog meer. De grote blauwe vlakte is een **massavlak**: kope
 
 **C7 (0,1 µF)** filtert Option 3 (LDR2, IO2) naar GND. Ontbreekt hij, dan werkt het shield gewoon; het signaal op Option 3 kan wat meer ruis hebben. C6 doet hetzelfde voor RoomSense 5 (IO7), C1 voor RoomSense 6 (IO1).
 
+![Shields voor ACCESS1 en de keuken](fotos/album/shields_access1_en_keuken_klaar.jpg)
+
+*Klaar om te programmeren (28 december 2026): links ACCESS1 op v1.0, met het rode brugje van VCC_5V naar Option 1. Rechts de keuken op v2.0. De zwarte diode naast de schroefklem is de TVS-diode. Voor het programmeren dient alleen de poort "UART" (op de onderkant heet die "COM"). De poort met het rode kruis wordt niet gebruikt.*
+
 ### Drie bussen op het shield: T-Bus, PiXel-bus en I2C
 
 Een **bus** is één draad (of een paar draden) waar je meerdere toestellen tegelijk aan hangt. De controller spreekt elk toestel aan met zijn eigen adres of plaats in de rij. Zo heb je veel sensoren of lampen met weinig pinnen. Op het shield zitten drie bussen, elk met de juiste weerstand erbij, zodat je er gewoon een toestel op kan steken.
