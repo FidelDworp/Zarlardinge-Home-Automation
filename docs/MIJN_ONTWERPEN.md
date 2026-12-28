@@ -126,6 +126,26 @@ Het programma houdt die twee altijd gelijk. Zet je in het schema een onderdeel o
 
 Op deze print zie je nog meer. De grote blauwe vlakte is een **massavlak**: koper aan de onderkant, aan GND. De groene rondjes zijn gaten voor pinnen, de kleine zijn **via’s**: doorverbindingen tussen boven- en onderkant. Is alles in orde, dan maak je uit de print de **Gerber-bestanden**. Die stuur je naar de fabriek.
 
+### Verschillen tussen shield v1.0 en v2.0
+
+![Shield v2.0 (groen) en v1.0 (blauw)](fotos/album/shield_v2_en_v1_naast_elkaar.jpg)
+
+*Links v2.0 (groen), rechts v1.0 (blauw), zonder stekkers. Op deze v1.0 is C7 losgekomen.*
+
+| | v1.0 (blauw) | v2.0 (groen, maart 2026) |
+| --- | --- | --- |
+| Onderdelen | Kaal geleverd. Vijf stuks zelf met de hand gesoldeerd | In de fabriek (JLCPCB) gesoldeerd |
+| Option 1 | "Extra", niet verbonden: brugje naar 5 V nodig voor 5V-sensoren | Vast op 5 V (VCC_5V) |
+| I2C-stekker | 4 pinnen: SCL, SDA, GND, 3V3 | 5 pinnen: ook 5 V |
+| Strook links | EXTRA | Zelfde pinnen, met SPI-namen erbij |
+| Op de foto niet gemonteerd | R4 (499 Ω, TX van de UART-stekker), C6 (0,1 µF), led met weerstand | Alles gemonteerd |
+
+**Gelijk op beide:** de pinnen van de ESP32 (dus dezelfde sketch), RoomSense 8 op 3,3 V, de pull-ups van 4,7 kΩ op T-Bus en I2C, twee zelfherstellende zekeringen van 500 mA (één in de 5 V, één in de 3,3 V naar de stekkers) en de lege plaats voor een omvormer met het baantje "CUT if regulator".
+
+**TVS-diode (P6KE6.8CA):** op beide versies in de twee **rechtse** gaatjes van de lege omvormerplaats, GND (boven) en 5V (onder). Dat is vóór de zelfherstellende zekering. Niet in de twee onderste gaatjes: die zijn met elkaar verbonden.
+
+**C7 (0,1 µF)** filtert Option 3 (LDR2, IO2) naar GND. Ontbreekt hij, dan werkt het shield gewoon; het signaal op Option 3 kan wat meer ruis hebben. C6 doet hetzelfde voor RoomSense 5 (IO7), C1 voor RoomSense 6 (IO1).
+
 ### Drie bussen op het shield: T-Bus, PiXel-bus en I2C
 
 Een **bus** is één draad (of een paar draden) waar je meerdere toestellen tegelijk aan hangt. De controller spreekt elk toestel aan met zijn eigen adres of plaats in de rij. Zo heb je veel sensoren of lampen met weinig pinnen. Op het shield zitten drie bussen, elk met de juiste weerstand erbij, zodat je er gewoon een toestel op kan steken.
