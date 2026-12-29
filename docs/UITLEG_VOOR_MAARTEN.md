@@ -1473,6 +1473,22 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Keuken, losse klem “12V 4A”:** hier staat altijd spanning op (11,7 V gemeten), ook zonder de zekeringen van de keuken. Waarschijnlijk hangt ze achter het aluminium aan de 6 mm²-kabel. Afdekken, en een zekering voorzien vlak bij die aftakking vóór ze gebruikt wordt.
 - [ ] **Verdeelkast badkamer:** de rode draden op de rechterstrips zitten na de zekeringen (15, 20 en 10 A). De zitplaats heeft nu een eigen zekeringblokje (5 V en 12 V, elk 10 A). Nog te doen: de drie dunne rode draden (5, 12 en 24 V) en hun min vervangen door dikkere, enkel van de strip tot aan het zekeringblokje rechts. De 12 V eerst. Daarna de zekering van zolder, bed en audio nakijken: de ledstrip op de zolders (3 m) trekt op vol vermogen 3,4 A, en er zit 3 A in.
 - [ ] **5 V per kast:** elke kast krijgt een eigen omvormertje dat uit 24 V of 12 V de 5 V voor de controllers maakt. Eerst de kast van de wasplaats en ACCESS (één voor beide), dan de keuken. Die twee krijgen 12 V van de rail in de keukenkast, elk via een eigen zekering van 2 A: zo blijven ze koeler dan op 24 V. De 5 V uit de kelder dient dan enkel nog voor de pixelstrips. Zo zakken de controllers niet mee als er lampen of strips branden.
+
+    **Waarom twee zekeringen?** Een zekering beschermt enkel wat erna komt.
+
+    - **2 A in de 5V-lijn (zit er al):** beschermt de draad van het printje naar de controller, en de controller zelf.
+    - **2 A in de 12V-lijn (nieuw, één per printje):** beschermt de draad van de 12V-klem naar het printje, en het printje. Zonder die zekering is daar enkel de 20 A van de verdeelkast in de badkamer. Bij een kortsluiting kan een dunne draad dan gloeien.
+
+    **Stappen voor de keuken en de wasplaats/ACCESS** (beide printjes hangen al in de keukenkast):
+
+    1. Automaat “ZLVS” aan de keldertrap af. Haal de 5V-zekeringen van de drie controllers eruit.
+    2. 12V-klem keuken → nieuwe zekering van 2 A, vlak bij de klem → IN+ van het printje. Dat twee keer, met draad van minstens 0,75 mm².
+    3. IN− en OUT− van beide printjes → GND-klem in de keukenkast.
+    4. Haal de rode draad die nu van de 5V-klem (kelder) naar de 5V-zekering loopt van die klem los, en zet hem op OUT+ van het juiste printje. Dat voor de keuken en voor de wasplaats/ACCESS. De zwarte draden blijven zitten. De 5V-klem zelf blijft voor de pixelstrips: nooit samen met OUT+ op één klem.
+    5. Kijk na of de min van de wasplaats van dezelfde GND-klem komt. Zo niet: de twee min-klemmen verbinden met 2,5 mm².
+    6. Automaat aan. Meet eerst OUT+ van elk printje: ongeveer 5,06 V. Pas dan de 5V-zekeringen terug insteken.
+    7. Alle lampen aan en 5 V meten op elke controller: tussen 4,9 en 5,1 V. Voel na een uur of de printjes niet te heet worden.
+
 - [ ] **Kast beneden in de living:** nakijken welke zekeringen er zitten, hoe dik de draden zijn en hoeveel volt er op de controller staat.
 - [ ] **Kast wasplaats en ACCESS:** de 16 draden van de ACCESS-kabel elk in een eigen klem zetten en nummeren (niet afknippen), en de stekker W1 isoleren.
 - [ ] **Zekeringen in de min:** met de keurder bespreken of ze blijven of een vaste verbinding worden.
