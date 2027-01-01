@@ -1510,6 +1510,15 @@ Je vindt er: experimenten in vier trappen (van een knipperend ledje tot een klei
 - [ ] **Voedingen van 12 V en 5 V vervangen voor de keuring**, als er in de kelder merkloze hangen en na het meten van de stromen. Goede keuze: Mean Well HRP-200-12 (12 V, 16,7 A) en HRP-150-5 (5 V, 26 A), samen ongeveer €110 à €150 zonder btw, bij een erkende verdeler (RS, Farnell, TME). Voor 24 V liggen er twee TDK-Lambda LS100-24 klaar (elk 4,5 A).
 - [ ] **Samen beslissen** of we bij elke kast een rij schakelaartjes zetten (een printje met gaten, een schakelaar over OUT en GND per PowerPixel), en of de kamers die nu nog op een Photon draaien gewone muurschakelaars krijgen, zoals in de gastenkamer.
 - [ ] **Stroombegrenzing van de voedingen nakijken** (vooral de 5 V): blijft die onder wat de samengevoegde aders van 6 mm² aankunnen? Op de dikke kabels zit geen aparte zekering.
+- [ ] **Voorstellingsvideo voor de keurder maken** (idee van 1 januari 2027), om een vriendelijke keurder te vinden die meedenkt. Eerst een draaiboek schrijven: scènes, wat filmen, wat zeggen. Verhaallijn:
+    1. Het principe: in de verlichting nergens 230 V, alleen 24, 12 en 5 V DC.
+    2. De bron: drie voedingen in metalen kasten in de kelder, één hoofdschakelaar aan de keldertrap.
+    3. De verdeling: de stijgleidingen van 6 mm² naar de DC-zekeringkast in de badkamer.
+    4. De kasten: elektronica op Trespa en voeding op gebogen aluminium, bewust gekozen tegen brandrisico.
+    5. Eerlijk over de zwakke punten en wat we eraan doen: groen-geel als min, de nieuwe merkvoedingen, de spanningsval op 5 V.
+    6. Kort het systeem in gebruik tonen.
+
+    Beelden: eerst zoeken in het eigen archief (Inventory-lijst van de YouTube-video's, kopieën op de Intenso-schijf), daarna de ontbrekende shots gericht filmen met een opnamelijst. Claude kan bruikbare fragmenten opzoeken in de bestanden en een ruwe montage maken met ffmpeg. Pas doen na het meten van de stromen en het vervangen van de voedingen, zodat de video de eindtoestand toont.
 
 ## Meer lezen
 
